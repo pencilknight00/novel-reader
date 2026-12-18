@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 2: Người phụ nữ nhìn trộm · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 2</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 2: Người phụ nữ nhìn trộm</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Mình cũng muốn lơ là việc học lắm chứ, nhưng mày có cho mình cơ hội lựa chọn đâu! Ngoài hai lựa chọn đầu, đoạn sau hoàn toàn chẳng do mình điều khiển nữa!</p>
+<p>Không đúng. Minami Yuuki ngồi dậy, xoa xoa cằm.</p>
+<p>Chẳng lẽ chính hai lựa chọn đầu đã dẫn tới kết quả phía sau?</p>
+<p>Cậu bắt đầu mô phỏng lại.</p>
+<p>Mấy dòng chữ phía trước vẫn y như lần trước, cậu lướt nhanh qua, dừng mắt ở lựa chọn đầu tiên.</p>
+<p>Bỏ đi lựa chọn thứ tư, ba lựa chọn còn lại thực ra đại diện cho ba khu vực hoạt động.</p>
+<p>Một là trường học, hai là ở nhà, ba là ngoài phố.</p>
+<p>Theo lời bình, cậu đã không chú ý tới sự tồn tại của Asano Nao, tức là việc đầu tiên cần làm là tìm ra Asano Nao.</p>
+<p>Trước hết loại bỏ lựa chọn 2, ở nhà thì làm sao tìm được ai.</p>
+<p>So với ngoài phố, đến trường tìm người vẫn đáng tin hơn, biết đâu Asano Nao là học sinh cùng trường.</p>
+<p>Cậu lại chọn 1.</p>
+<p>【Bạn phát hiện chỉ còn 15 phút, sắp muộn học đến nơi, bèn vội lau qua mặt, khoác đồng phục vào rồi chạy tới trường. Bạn bước vào lớp đúng lúc tiếng chuông vừa dứt.】</p>
+<p>Diễn biến đã khác!</p>
+<p>Rõ ràng chọn cùng một lựa chọn, vậy mà diễn biến lại thay đổi.</p>
+<p>Minami Yuuki cầm điện thoại lên nhìn, bây giờ là 8:16. Không ngờ trình mô phỏng này lại chạy theo thời gian thực.</p>
+<p>Cậu đọc tiếp.</p>
+<p>【Thầy giáo đã đứng trên bục giảng, đợi bạn ngồi xuống rồi mới bắt đầu giảng bài. Bạn cố gắng chăm chú nghe giảng, nhưng cơn đói khiến bạn không sao tĩnh tâm học được.】</p>
+<p>【Bạn chọn…】</p>
+<p>【1. Lén nhìn các bạn nữ; 2. Lén nhìn các bạn nam; 3. Lén chơi điện thoại; 4. Mô phỏng tự do】</p>
+<p>Thời gian không chỉ ảnh hưởng tới diễn biến, mà ngay cả các lựa chọn cũng bị ảnh hưởng!</p>
+<p>Vì không đủ thời gian, cậu trong mô phỏng chưa ăn sáng nên bụng đói, kéo theo lựa chọn chăm chú nghe giảng biến mất.</p>
+<p>Minami Yuuki nhìn tấm bảng, thầm nghĩ: nếu trình mô phỏng này mô phỏng theo thời gian thực, bám sát hoàn toàn thế giới hiện thực, vậy chẳng phải nó chứng minh một điều sao — trình mô phỏng có thể suy diễn tương lai?</p>
+<p>Cậu có thể dùng trình mô phỏng này để biết trước tương lai?</p>
+<p>Tạm thời chưa có bằng chứng, Minami Yuuki gác suy đoán này sang một bên, nhìn vào các lựa chọn.</p>
+<p>Đã muốn tìm Asano Nao thì đương nhiên phải chọn 1!</p>
+<p>【Để quên đi cơn đói, bạn len lén liếc các bạn nữ trong lớp. Bạn nhớ tới cái tên Asano Nao mà trình mô phỏng tình yêu nhắc tới, liệu Asano Nao có đang lẩn giữa đám bạn cùng lớp không?】</p>
+<p>【Đương nhiên là không thể. Bạn chỉ là người ngoài lề, chứ không phải kẻ lập dị. Bạn nhớ tên các bạn trong lớp, trong đó không có Asano Nao.】</p>
+<p>Minami Yuuki ngạc nhiên. Trong cuộc đời mô phỏng, cậu vẫn còn nhớ chuyện về trình mô phỏng ư?</p>
+<p>【Bạn nhìn chằm chằm Ichinose Shiori suốt một ngày. Thiếu nữ dáng người mảnh mai, mái tóc dài đen mượt càng tôn lên làn da trắng ngần. Cô là người mà nguyên chủ thầm thương trộm nhớ, bạn thấy gu của nguyên chủ cũng không tệ.】</p>
+<p>Mày tìm Asano Nao cho đàng hoàng vào chứ!</p>
+<p>【Tan học, bạn vừa nhung nhớ vùng tuyệt đối giữa tất và váy của Ichinose Shiori, vừa không quên tìm Asano Nao. Bạn suy nghĩ, có lẽ Asano Nao là học sinh lớp khác, khối khác.】</p>
+<p>【So với sự rụt rè của nguyên chủ, hành động của bạn táo bạo hơn nhiều. Bạn chọn…】</p>
+<p>【1. Đứng dưới tòa nhà lớp học hét to: "Asano Nao, tớ thích cậu!"; 2. Xông vào phòng giáo viên, tìm Asano Nao trong danh sách học sinh; 3. Đăng bài lên diễn đàn trường, nhờ cư dân mạng giúp đỡ; 4. Mô phỏng tự do】</p>
+<p>Tay phải của Minami Yuuki không chịu sự khống chế mà giơ lên, ngón trỏ chìa ra, nhắm thẳng lựa chọn 1!</p>
+<p>Cậu dùng tay trái giữ chặt tay phải lại.</p>
+<p>"Không được làm kẻ hóng trò vui đâu, cậu trong cuộc đời mô phỏng cũng là cậu đấy!" Cậu sốt ruột khuyên nhủ.</p>
+<p>Tay phải đã bị khuyên được, tay trái vội vàng nhấn 3.</p>
+<p>Tuy lựa chọn 2, xông vào phòng giáo viên tra danh sách, là cách hiệu quả nhất, nhưng đăng bài lên diễn đàn vẫn an toàn hơn, ít ra không bị giáo viên tóm.</p>
+<p>【Bạn về nhà, lên mạng tìm một đống câu chuyện cẩu huyết, chăm chỉ nghiền ngẫm, chắt lọc tinh hoa. Sau đó, bạn đăng nhập diễn đàn trường, soạn bài đăng — "Asano Nao, dám làm chuyện như vậy thì đừng có trốn tránh!"】</p>
+<p>【E ngại ảnh hưởng tới danh dự của Asano Nao, bạn không phát huy được toàn bộ công lực cẩu huyết, chỉ bịa ra một câu chuyện tình yêu sét đánh.】</p>
+<p>Minami Yuuki nhìn dòng chữ, trong đầu hiện lên cảnh mình ngồi trước bàn, hai tay gõ phím thoăn thoắt soạn bài đăng.</p>
+<p>"Trước tiên xin lỗi mọi người, thật ngại vì đã dùng tiêu đề này để câu mọi người vào đây. Mình thật sự hết cách rồi, mọi người có thể giúp mình tìm Asano Nao được không? Cô ấy là một kẻ trộm — đã trộm mất trái tim mình."</p>
+<p>"Tháng trước mình đứng ở trạm xe buýt trước cổng trường đợi người, cô ấy đi ngang qua cùng một người bạn. Mình chỉ nhìn cô ấy một cái thôi, vậy mà đã trúng chiêu. Trên người cô ấy tẩm một loại độc kỳ lạ, theo ánh mắt mình mà ngấm thẳng vào tim. Cô ấy khiến mình nóng bừng cả người, tim đập dồn dập, mắt không sao rời khỏi cô ấy được."</p>
+<p>"Đến lúc mình định thần lại thì cô ấy đã mất hút, nhưng mình nghe thấy người bạn kia gọi cô ấy là Asano Nao. Có ai biết cái tên này không?"</p>
+<p>"Đã một tháng rồi, ăn cơm mình nhớ cô ấy, đi ngủ mình nhớ cô ấy, lên lớp mình nhớ cô ấy, đến lúc nói chuyện với bạn bè còn gọi nhầm tên bạn thành tên cô ấy."</p>
+<p>"Xin mọi người đấy, giúp mình với!"</p>
+<p>Minami Yuuki rùng mình một cái, nội dung bài đăng sến súa quá mức.</p>
+<p>【Sau khi bài đăng được đăng lên, vô số cư dân mạng bị tấm chân tình của bạn làm cảm động. Họ bàn tán, lan truyền bài đăng khắp trường, phát động một phong trào rầm rộ — tìm kiếm Asano Nao.】</p>
+<p>【Asano Nao không phải người trong trường. Phong trào kéo dài vài ngày mà không thu được kết quả gì. Độ hot nhanh chóng hạ nhiệt.】</p>
+<p>Thế này mà cũng không tìm ra? Chẳng lẽ phải đăng lên diễn đàn thành phố? Nhưng mấy diễn đàn lớn kiểu đó đâu phải cứ viết một bài văn ngắn là gây sốt được. Huống hồ thời đại đô thị, người với người ít liên hệ với nhau, muốn tìm một người khó vô cùng.</p>
+<p>Minami Yuuki thấy hơi khó xử.</p>
+<p>【Bạn đợi một tuần, bài đăng hoàn toàn không còn ai trả lời. Bạn chọn…】</p>
+<p>【1. Bỏ cuộc; 2. Đăng lệnh truy nã trên dark web; 3. Thay đổi khu vực điều tra; 4. Mô phỏng tự do】</p>
+<p>Đăng lệnh truy nã là cái quái gì vậy!</p>
+<p>Có điều, hình như đó cũng là một cách. Minami Yuuki xoa xoa cằm.</p>
+<p>Cậu giơ tay, chọn 3.</p>
+<p>Tuy treo thưởng trên dark web tỉ lệ thành công khá cao, nhưng cậu không có nhiều tiền như vậy để treo thưởng.</p>
+<p>Chỉ đành chọn 3 thôi.</p>
+<p>【Bạn loại trường học ra khỏi danh sách điều tra.】</p>
+<p>【Không phải người trong trường thì còn có thể là ở đâu? Chẳng lẽ là người dưới quê? Bạn gọi điện cho em gái, nhờ em hỏi bố mẹ xem có biết cái tên Asano Nao không. Em gái hỏi bạn có quan hệ gì với người phụ nữ này, bạn qua loa cho xong chuyện.】</p>
+<p>【Một tiếng sau, em gái gọi điện lại cho bạn. Em đã hỏi sơ qua những người quen, không ai biết Asano Nao. Em gái lại gặng hỏi Asano Nao là ai, bạn qua loa không thành, trước cô em gái cứ hỏi dồn, bạn thẳng tay cúp máy. Em gái rất tức giận.】</p>
+<p>【Asano Nao không phải người dưới quê? Bạn lại rơi vào bối rối.】</p>
+<p>【Bạn phân tích: không phải ở trường, không phải dưới quê, vậy thì chỉ còn lại người ngoài xã hội. Nhưng nguyên chủ vẫn luôn khép kín, đến cửa hàng tiện lợi còn ít khi ghé, cậu ta đã tiếp xúc với Asano Nao ở đâu?】</p>
+<p>【Bạn quyết định thử vận may. Bạn chọn…】</p>
+<p>【1. Đến đồn cảnh sát báo án Asano Nao sàm sỡ bạn, mượn sức cảnh sát truy tìm; 2. Điều tra cửa hàng tiện lợi hay ghé; 3. Điều tra tòa chung cư; 4. Mô phỏng tự do】</p>
+<p>Minami Yuuki nắm chặt tay phải của mình. Nhịn đi, không được nhấn lựa chọn 1! Lựa chọn này chắc chắn là kết cục bi thảm!</p>
+<p>Cậu nhanh tay nhấn 3.</p>
+<p>【Bạn ngẫm nghĩ, nhân viên ở cửa hàng tiện lợi ngoại hình đều khá bình thường, không phù hợp yêu cầu "nữ giới chất lượng cao" của trình mô phỏng. Bạn thường đến cửa hàng tiện lợi vào đêm khuya, hiếm khi gặp khách khác, điểm giao nhau giữa bạn và Asano Nao hẳn không phải ở cửa hàng tiện lợi.】</p>
+<p>【Bạn chợt nhớ ra, còn một nơi bạn thường lui tới, đó chính là — tòa chung cư.】</p>
+<p>【Nơi bạn ở là một tòa chung cư mới xây, tổng cộng 13 tầng, mỗi tầng 9 phòng. Nhiều phòng như vậy, nhiều hộ như vậy, điều tra từng nhà một thì rất phiền phức. Cách tiện nhất, hiệu quả nhất là lấy danh sách cư dân từ chỗ quản lý. Nhưng quản lý không đời nào tiết lộ thông tin cư dân, bạn từng gặp người quản lý đó, là một kẻ khó chơi.】</p>
+<p>【Từ bỏ con đường này, bạn tìm ra một lối tắt có lẽ dẫn tới đáp án — điều tra biển tên. Biển tên, hay chính là tấm biển ghi họ. Ở Nhật, trước cửa nhà thường gắn một tấm biển ghi họ của gia chủ, bạn chỉ cần xem có họ Asano hay không là được.】</p>
+<p>【Bạn lập tức hành động, kiểm tra biển tên trên con đường mình hay đi trước, sau đó xem khắp cả tòa nhà. Bạn vẫn không thu hoạch được gì, trước tất cả các cửa phòng đều không có tấm biển nào ghi Asano.】</p>
+<p>Nhìn những dòng chữ, Minami Yuuki dường như thật sự trải qua toàn bộ quá trình tìm kiếm.</p>
+<p>Lúc mới bắt đầu tìm, cậu tưởng thắng lợi đã ở ngay trước mắt, hăng hái vô cùng. Tìm hết các cửa phòng hay đi ngang qua mà không thấy biển Asano, sự hưng phấn biến mất, mệt mỏi lộ ra. Đến khi tìm xong tất cả các cửa, cơn ê ẩm dưới chân và nỗi chán chường trong lòng cùng ập tới.</p>
+<p>Minami Yuuki thở dài, quả nhiên không đơn giản như vậy mà.</p>
+<p>【Bạn không nản lòng, hướng đi tìm biển tên không hề sai. Bạn mở rộng phạm vi tìm kiếm, cuối cùng cũng tìm thấy nhà Asano trong khu nhà riêng bên cạnh tòa chung cư.】</p>
+<p>【Nhà Asano là một căn nhà gỗ hai tầng. Bạn đi vòng quanh căn nhà một vòng, phát hiện cửa sổ phía sau nhà nhìn thẳng ra con hẻm nhỏ mà ngày nào bạn cũng đi qua trên đường tới trường.】</p>
+<p>Cuối cùng cũng tìm thấy rồi!</p>
+<p>Minami Yuuki siết chặt nắm tay, vô cùng phấn khích. Cảm giác này giống hệt như mắc kẹt ở một màn chơi giải đố rất lâu, cuối cùng cũng tìm ra cách vượt qua.</p>
+<p>Cậu đọc lại những dòng chữ một lượt, trong lòng tặc lưỡi chậc chậc.</p>
+<p>"Cửa sổ phía sau nhà Asano nhìn thẳng ra con đường ngày nào mình cũng đi học." Cậu không nhịn được bật cười, "Vậy là giải thích được tại sao mình không có ký ức gì về Asano Nao, mà Asano Nao lại biết và thầm thương mình rồi."</p>
+<p>"Chân tướng chỉ có một, Asano Nao chính là — kẻ nhìn trộm!"</p>
+<p>"Ngày nào cô ta cũng qua cửa sổ nhìn trộm mình đi học, mà việc nhìn trộm này còn phát triển thành tương tư đơn phương. Chậc chậc chậc, mình rõ ràng còn chẳng quen biết gì cô ta, đúng là một người phụ nữ biến thái!"</p>
+<p>Cậu càng hưng phấn hơn.</p>
+<p>"Tiếp theo diễn biến sẽ thế nào nhỉ? Đã là kẻ nhìn trộm thì có thể sẽ phát triển thành kẻ bám đuôi, rồi lại phát triển thành kẻ cưỡng ép, kẻ bắt cóc nhỉ! Mình trong mô phỏng đi quanh nhà cô ta xem xét, cô ta có phát hiện ra không? Nếu phát hiện ra, liệu có làm chuyện gì cực kỳ hung hăng không?"</p>
+<p>"Ví dụ như, vào một đêm trăng mờ gió lớn, cô ta khoác một chiếc áo có mũ trùm, chặn mình trong một con hẻm đầy rác, dí dao rọc giấy vào cổ họng mình, uy hiếp mình phải nghe lời cô ta!"</p>
+<p>"Hoặc là tiến thêm một bước nữa, mai phục trên con đường mình hay đi, dùng một chiếc khăn tay tẩm thuốc mê bịt mũi miệng mình, làm mình ngất đi, nhét mình vào vali mang về nhà, nhốt trong một tầng hầm tối om chỉ có một bóng đèn sợi đốt, ngày ngày trút những dục vọng xấu xa của mình lên người mình!"</p>
+<p>Mới chỉ tưởng tượng thôi, Minami Yuuki đã kích động vỗ đùi đen đét!</p>
+<p>Tuy ngoài đời gặp phải kẻ biến thái như vậy thì khá đáng sợ, nhưng đây là cảnh mô phỏng mà!</p>
+<p>Nỗi đau chưa bao giờ có thể đồng cảm. Là một kẻ thích hóng trò vui, Minami Yuuki rất mong chờ bản thân trong trình mô phỏng rơi vào cảnh ngộ mà ai nghe cũng hả hê.</p>
+<p>Đằng nào cũng chỉ là mô phỏng thôi, có phải hiện thực đâu!</p>
+<p>Khoan đã.</p>
+<p>Nụ cười trên mặt Minami Yuuki dần biến mất. Cậu sờ sờ mặt, cảm giác ngón tay ấn lên da mặt giúp cậu bình tĩnh lại, rồi cậu chống tay phải lên cằm suy nghĩ.</p>
+<p>Hình như… trình mô phỏng mô phỏng theo tình hình thực tế?</p>
+<p>Nghĩa là, ngoài đời thực, thật sự có một kẻ nhìn trộm biến thái đang để mắt tới mình?</p>
+<p>Không ổn không ổn không ổn, nguy to rồi!</p>
+<p>Cậu không muốn bị dí dao rọc giấy vào cổ họng, cũng không muốn bị nhốt vào tầng hầm chỉ có một bóng đèn sợi đốt!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-001.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-003.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li>Ichinose Shiori (一之濑诗织): cô bạn cùng lớp mà nguyên chủ thầm thích.</li>
+    <li>"Vùng tuyệt đối" (絶対領域): khoảng da đùi hở ra giữa tất cao và váy ngắn, thuật ngữ quen thuộc trong văn hóa anime.</li>
+    <li>"Kẻ hóng trò vui" (乐子人): người chỉ thích xem chuyện vui, kể cả khi mình là nạn nhân.</li>
+    <li>"Cẩu huyết" (狗血): tình tiết drama sến sẩm, giật gân, phi lý.</li>
+    <li>Biển tên (表札, hyōsatsu): tấm biển ghi họ gia chủ gắn trước cửa nhà ở Nhật.</li>
+  </ul>
+</section>
+
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

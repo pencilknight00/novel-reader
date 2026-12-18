@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 1: Người thầm thương chưa từng biết mặt · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 1</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 1: Người thầm thương chưa từng biết mặt</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Muốn trải nghiệm cảm giác yêu đương không? Muốn thật sự… được sống không?】</p>
+<p>【YES/NO】</p>
+<p>Minami Yuuki nhìn tấm bảng bán trong suốt lơ lửng trước mắt, đưa tay day day thái dương.</p>
+<p>Chuyện tấm bảng tạm gác sang một bên, cậu còn có việc quan trọng hơn cần xử lý.</p>
+<p>Cậu hất tấm chăn mỏng màu xanh lam, xỏ dép lê, bước trên sàn gỗ ra khỏi phòng ngủ, đi tới bồn rửa mặt cạnh hành lang lối vào.</p>
+<p>Trong tấm gương phía trên bồn, một thiếu niên chừng mười sáu, mười bảy tuổi đang đứng đó. Mày kiếm mắt sao, mặt trắng như thoa phấn, đẹp tựa Phan An.</p>
+<p>Có điều, sắc mặt thiếu niên hơi nhợt nhạt, đôi môi thiếu huyết sắc, chẳng biết là do người không khỏe hay trời sinh đã vậy.</p>
+<p>Cái đó không quan trọng. Quan trọng là… đây không phải dung mạo vốn có của Minami Yuuki.</p>
+<p>Cậu đã xuyên không.</p>
+<p>Hít một hơi thật sâu cho căng lồng ngực, Minami Yuuki chậm rãi thở ra, trấn an trái tim đang đập dồn dập.</p>
+<p>Những chuyện kiếp trước chẳng có gì đáng lưu luyến, không nhắc cũng được. Cậu bắt đầu lục lọi ký ức còn sót lại trong cơ thể này.</p>
+<p>Trình độ khoa học kỹ thuật và văn hóa của thế giới này không khác gì kiếp trước của Minami Yuuki, các quốc gia lớn cũng khớp cả, chỉ có vài chi tiết là khác biệt.</p>
+<p>Chẳng hạn như đảo quốc cậu đang sống tuy vẫn gọi là Nhật Bản, nhưng tên các thành phố thì khác hoàn toàn. Trung tâm kinh tế của Nhật Bản nơi cậu đang ở không phải Tokyo, mà là thành phố Misaki.</p>
+<p>Chủ nhân cơ thể này tên là Minami Yuuki, trùng tên với cậu ở kiếp trước. Ở Nhật, Minami là một họ khá nổi tiếng, có những người nổi tiếng như Minami Haruka, Minami Kotori.</p>
+<p>Đứng trước gương không tiện hồi tưởng chuyện cũ, Minami Yuuki quay lại phòng ngủ, ngồi xuống trước bàn học, sắp xếp lại ký ức của cơ thể này.</p>
+<p>Minami Yuuki, mười sáu tuổi, sinh ra ở tỉnh Ino. Ông bà là nông dân, bố làm ở sở cảnh sát, mẹ là nhân viên một công ty nhỏ, có một cô em gái vừa lên cấp hai. Một gia đình bình thường.</p>
+<p>Tỉnh Ino là nơi nhỏ bé. Trước sự đòi hỏi quyết liệt của nguyên chủ, bố mẹ đã nhờ vả quan hệ, chuyển trường cho cậu lên thành phố Misaki, thuê cho cậu một căn hộ đơn để cậu một mình lên Misaki đi học.</p>
+<p>Còn mục đích nguyên chủ tới Misaki là — muốn trải nghiệm thanh xuân màu hồng.</p>
+<p>Nói trắng ra là muốn ở chốn Misaki phồn hoa này quen thật nhiều bạn gái, tha hồ vui chơi hưởng lạc.</p>
+<p>Thế nhưng, ngay ngày đầu đi học, nguyên chủ đã bị chê cười vì kiến thức nông cạn, từ đó thu mình lại, hiện đang ở trạng thái "người ngoài lề" tuyệt hảo.</p>
+<p>Vậy cũng tốt. Vì là người ngoài lề nên không có bạn bè; vì nhà ở tỉnh Ino nên người thân không ở bên cạnh. Nói cách khác, Minami Yuuki không cần tốn chút sức lực nào để duy trì các mối quan hệ của nguyên chủ.</p>
+<p>Sắp xếp xong ký ức, cậu đưa mắt trở lại tấm bảng bán trong suốt trước mặt.</p>
+<p>【Muốn trải nghiệm cảm giác yêu đương không? Muốn thật sự… được sống không?】</p>
+<p>【YES/NO】</p>
+<p>Chiếc ghế dưới mông rất cứng. Minami Yuuki siết chặt bàn tay, móng tay ấn vào lòng bàn tay, truyền tới cảm giác đau nhói.</p>
+<p>Nếu cậu chưa phát điên, thì đây chính là hiện thực.</p>
+<p>Trong tiểu thuyết, người xuyên không nhất định phải có bàn tay vàng. Xem ra, đây chính là bàn tay vàng của cậu.</p>
+<p>Tuy không hiểu yêu đương thì dính dáng gì đến chuyện "thật sự được sống", nhưng mà, YES! Cậu đưa tay nhấn.</p>
+<p>Trên bảng, những dòng chữ đen dần méo mó, co lại thành một chấm đen, rồi tản ra, ghép lại thành một đoạn văn mới.</p>
+<p>【Trình Mô Phỏng Tình Yêu, rất hân hạnh được phục vụ quý khách】</p>
+<p>Minami Yuuki nhíu mày. Chỉ là một trình mô phỏng thôi à? Mà lại còn mở đầu bằng hai chữ "tình yêu".</p>
+<p>So với yêu đương, cậu hứng thú với tiền và quyền lực hơn.</p>
+<p>【Khi sử dụng trình mô phỏng này, quý khách có thể chọn một nữ giới cụ thể để tiến hành mô phỏng tình yêu】</p>
+<p>【Nội dung mô phỏng sẽ hiển thị dưới dạng văn bản và cảnh tượng ký ức】</p>
+<p>【Quá trình mô phỏng chia làm ba giai đoạn lớn: Giai đoạn theo đuổi, Giai đoạn yêu say đắm, Giai đoạn biến cố/ấm áp】</p>
+<p>【Sau khi mô phỏng kết thúc, hệ thống sẽ chấm điểm và đưa ra nhận xét, giúp quý khách nhìn nhận lại mối tình này】</p>
+<p>【Xin lưu ý, không phải nữ giới nào cũng có thể được chọn làm đối tượng mô phỏng. Đối phương cần thỏa mãn các điều kiện sau:】</p>
+<p>【1. Có mối liên hệ nhất định với quý khách ngoài đời thực】</p>
+<p>【2. Là nữ giới chất lượng cao】</p>
+<p>【Nhấn để tiếp tục】</p>
+<p>Chỉ được chọn những cô gái có liên hệ với mình ngoài đời thực? Tức là không thể chọn công chúa điện hạ hay nữ hoàng nước khác rồi. Minami Yuuki hơi tiếc nuối.</p>
+<p>Cứ thử xem sao.</p>
+<p>Cậu đưa tay chạm nhẹ vào tấm bảng. Đầu ngón tay truyền tới một cảm giác mềm mại, khẽ khàng, như vừa chạm vào mặt nước.</p>
+<p>Trên bảng, chữ lại thay đổi.</p>
+<p>【Trình Mô Phỏng Tình Yêu】</p>
+<p>【Người chơi liên kết: Minami Yuuki】</p>
+<p>【Số lượt mô phỏng còn lại: 5 (Số lượt mô phỏng sẽ hồi phục theo thời gian, cũng có thể chủ động thu thập)】</p>
+<p>【Đối tượng có thể mô phỏng: Minami Ruri, Minami Kokoa, Minami Kobato, Asano Nao】</p>
+<p>Thế này thì ghê thật. Vừa nãy cậu còn lo, yêu cầu của trình mô phỏng cao như vậy, liệu có rơi vào cảnh không có đối tượng nào để mô phỏng không, ai ngờ lại có tận bốn người!</p>
+<p>Để mình lục lại ký ức xem bốn người này là ai nào!</p>
+<p>Minami Kokoa, em gái ruột.</p>
+<p>Minami Ruri, em họ.</p>
+<p>Minami Kobato, em họ.</p>
+<p>Asano Nao, không quen.</p>
+<p>"…"</p>
+<p>Mấy người đầu toàn là em gái, nỗi bi ai khó tả này thôi thì bỏ qua đi. Đến cuối cùng mới có một người không phải em gái, thế mà sao mày lại không quen người ta hả!</p>
+<p>Thôi, không quen thì không quen vậy.</p>
+<p>Day day trán, Minami Yuuki nhấn vào 【Asano Nao】.</p>
+<p>【Đã chọn [Asano Nao], có bắt đầu mô phỏng không?】</p>
+<p>【Có/Không】</p>
+<p>Minami Yuuki nhấn "Có".</p>
+<p>【Trong quá trình mô phỏng có thể xuất hiện trạng thái tinh thần mơ hồ, khuyến nghị di chuyển đến nơi an toàn】</p>
+<p>Minami Yuuki chui lại vào cái chăn vẫn còn hơi ấm.</p>
+<p>【Bắt đầu mô phỏng】</p>
+<p>【Số lượt mô phỏng còn lại: 4】</p>
+<p>【Đối tượng mô phỏng: Asano Nao】</p>
+<p>【Quan hệ ban đầu: Tương tư đơn phương】</p>
+<p>Tương tư đơn phương là sao? Trong ký ức của nguyên chủ đúng là có một người mà cậu ta đơn phương thầm thích, nhưng đâu phải Asano Nao.</p>
+<p>Chẳng lẽ… là Asano Nao đơn phương thích mình?</p>
+<p>Minami Yuuki có nằm mơ cũng không ngờ, cái trò mô phỏng tình yêu này lại còn đầy rẫy bí ẩn như vậy.</p>
+<p>【Bạn mở mắt ra, phát hiện mình đã xuyên đến thế giới song song, chuyển sinh thành một thiếu niên mười tám tuổi. Sau khi xác nhận thiếu niên có ngoại hình đẹp trai, gia cảnh tạm ổn, không mắc bệnh hiểm nghèo, là một cơ thể chất lượng tốt, bạn thở phào nhẹ nhõm.】</p>
+<p>【Một cuộc đời làm lại từ đầu, bạn cảm thán, trong lòng vui sướng.】</p>
+<p>【Mất mười phút, bạn sắp xếp xong ký ức của cơ thể này. Trong niềm hưng phấn, bạn lại có chút mơ hồ.】</p>
+<p>【Hãy chọn hành động tiếp theo của bạn…】</p>
+<p>【1. Thay đồng phục, đến trường; 2. Nằm lại vào chăn, ngủ tiếp; 3. Thay thường phục, ra ngoài dạo chơi; 4. Mô phỏng tự do】</p>
+<p>Mô phỏng tự do? Minami Yuuki nhìn lựa chọn cuối cùng, thử nhấn vào.</p>
+<p>Một khung thông báo bật lên.</p>
+<p>【Có tiêu hao 5 lượt mô phỏng để tiến hành Mô phỏng tự do không?】</p>
+<p>【Mô phỏng tự do: Chế độ đưa cơ thể nhập vào bối cảnh, độ tự do cao, độ trải nghiệm cao】</p>
+<p>Đắt quá, không mô phỏng nổi.</p>
+<p>Minami Yuuki gạt khung thông báo đi, chọn 1.</p>
+<p>Lựa chọn 2 và 3 đều là trốn học. Mới ngày đầu xuyên không mà đã trốn học thì sa đọa quá.</p>
+<p>Thôi cứ đi học đi.</p>
+<p>【Bạn quyết định đến trường xem thử. Bây giờ là 8:03, bạn còn 27 phút, dư dả thời gian.】</p>
+<p>【Trước khi ra khỏi nhà, bạn phát hiện cả hai bộ đồng phục đều chưa giặt, đành chọn bộ sạch hơn một chút mà mặc. Chuyện này khiến niềm vui của bạn giảm đi đôi phần.】</p>
+<p>【Nhờ bố mẹ thuê cho căn hộ gần trường, bạn chỉ mất mười phút đã tới nơi, bước vào lớp đúng lúc chuông vào học vang lên.】</p>
+<p>【Không ai bắt chuyện với bạn, các bạn học nhìn thấy bạn đều làm ngơ. Bạn thấm thía sâu sắc các mối quan hệ của nguyên chủ tệ đến mức nào.】</p>
+<p>【Ngồi vào chỗ, bạn chọn…】</p>
+<p>【1. Chăm chú nghe giảng; 2. Lén nhìn các bạn nữ trong lớp; 3. Lén nhìn các bạn nam trong lớp; 4. Mô phỏng tự do】</p>
+<p>Minami Yuuki chọn 1.</p>
+<p>【Bạn chăm chú nghe giảng cả ngày ở trường, về nhà tiếp tục học bài, thu hoạch được rất nhiều.】</p>
+<p>【Kiến thức của bạn đã tăng lên.】</p>
+<p>Theo những dòng chữ hiện lên, trong đầu Minami Yuuki hiện ra khung cảnh ký ức chính mình ngồi trước bàn học, cắm cúi khổ đọc.</p>
+<p>Sự bế tắc khi gặp bài khó, niềm hưng phấn khi giải được bài, niềm vui khi học lực tăng tiến, tất cả cùng ùa vào lòng cậu.</p>
+<p>Cậu có cảm giác như chính mình vừa trải qua một ngày miệt mài học tập.</p>
+<p>Đây chính là "cảnh tượng ký ức" đã nói lúc nãy à?</p>
+<p>Mà khoan, đây chẳng phải là trình mô phỏng tình yêu sao? Cứ thế mà hết một ngày à?</p>
+<p>【Ngày thứ hai, bạn học suốt một ngày】</p>
+<p>【Ngày thứ ba, bạn học suốt một ngày】</p>
+<p>Tim Minami Yuuki thót một cái, dấy lên dự cảm chẳng lành.</p>
+<p>Quả nhiên, trong phần mô phỏng tiếp theo, cậu vẫn ở trạng thái "tai không nghe chuyện ngoài song cửa, một lòng chỉ đọc sách thánh hiền".</p>
+<p>【Bạn chăm chỉ học tập suốt một học kỳ.】</p>
+<p>【Kết quả thi cuối kỳ được công bố, bạn lọt vào top 10 của lớp, top 50 toàn trường. Bạn nghe thấy các bạn học bàn tán về mình, trầm trồ trước thành tích học tập của bạn, bạn cảm nhận được niềm vui của việc học.】</p>
+<p>【Kỳ nghỉ hè, bạn không hề lơi lỏng, dùng tiền tiêu vặt đăng ký một lớp học thêm.】</p>
+<p>【…】</p>
+<p>【Sau khi tốt nghiệp, bạn nhận được giấy báo trúng tuyển của Đại học Waseda, học phủ tư thục số một. Bạn hơi tiếc nuối, nếu không tốn quá nhiều thời gian vào những việc vặt vãnh thường ngày, biết đâu bạn đã đỗ được học phủ công lập số một — Đại học Misaki.】</p>
+<p>【Kết thúc mô phỏng】</p>
+<p>"???"</p>
+<p>Yêu đương đâu? Đã hứa là yêu đương cơ mà? Cứ thế mà xong rồi à?</p>
+<p>Minami Yuuki thấy khó mà chấp nhận nổi, cậu đọc tiếp những dòng chữ bên dưới.</p>
+<p>【Tổng kết lần này】</p>
+<p>【Giai đoạn đã trải qua: Giai đoạn theo đuổi】</p>
+<p>【Điểm số: 1】</p>
+<p>【Lời bình: Bạn quá tập trung vào việc học, bỏ quên sự tồn tại của cô ấy】</p>
+<p>【Phần thưởng: Bạn nhận được một lượng nhỏ kinh nghiệm học tập】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <span class="btn">‹ Chương trước</span>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-002.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li>Tên riêng để theo cách đọc tiếng Nhật: 南悠希 là Minami Yuuki, 浅野奈绪 là Asano Nao, 南心爱 là Minami Kokoa, 南琉璃 là Minami Ruri, 南小鸠 là Minami Kobato; 御崎市 là thành phố Misaki, 井野县 là tỉnh Ino.</li>
+    <li>"Phan An": mỹ nam nổi tiếng thời Tây Tấn, thường dùng để khen con trai đẹp.</li>
+    <li>"Tai không nghe chuyện ngoài song cửa, một lòng chỉ đọc sách thánh hiền": câu cổ chỉ người chỉ biết vùi đầu học hành.</li>
+  </ul>
+</section>
+
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

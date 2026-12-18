@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 6: Bạn dọn vào ở nhà Asano · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 6</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 6: Bạn dọn vào ở nhà Asano</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Minami Yuuki bất giác ngẩng đầu, liếc về phía nhà Asano ngoài đời thực.</p>
+<p>Rèm cửa xanh thẫm kéo kín mít, không nhìn thấy cảnh vật bên ngoài, càng không thấy được nhà Asano. Rèm rất mỏng, ánh nắng in lên đó một mảng sáng hình vuông.</p>
+<p>Minami Yuuki nghĩ, nếu con đường công lược trong trình mô phỏng suôn sẻ, liệu cậu có thể bê nguyên xi ra áp dụng ngoài đời thực không?</p>
+<p>Không, cậu vẫn còn trẻ, chẳng việc gì phải vội tìm bạn gái.</p>
+<p>Hơn nữa, mô phỏng vẫn chưa xong.</p>
+<p>Nằm lại cho ngay ngắn, cậu kéo kéo chăn, nhìn các lựa chọn trên bảng.</p>
+<p>Đọc truyện tranh? Ngắm bạn nữ? Hay đi ngủ?</p>
+<p>Chẳng có gì phải đắn đo do dự, đây là câu hỏi cho điểm.</p>
+<p>Minami Yuuki chọn 1.</p>
+<p>【Cơn đói trong bụng khiến bạn không tập trung học được, bạn lặng lẽ lấy truyện tranh từ trong cặp ra. Đây là một bộ truyện tranh tình cảm, kể về một thiếu niên có năng lực hoán đổi cơ thể và cô thiếu nữ bị cậu hoán đổi cơ thể.】</p>
+<p>【Bạn đọc truyện tranh suốt cả buổi ngày, kiến thức ACGN tăng lên.】</p>
+<p>【Tan học, bạn đến thẳng nhà Asano, bấm chuông cửa. Asano Nao hé cửa một khe nhỏ, qua khe cửa hỏi bạn có việc gì. Bạn trả lại cô ba cuốn truyện tranh, mượn tiếp những tập còn lại.】</p>
+<p>【Asano Nao bê ra trọn bộ, tổng cộng hai mươi bốn cuốn, bạn chỉ lấy ba cuốn.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>"Chị đọc xong hết rồi, cậu cứ mang về một lượt cũng được." Asano Nao nói với thiếu niên trước mặt.</p>
+<p>"Thế thì em sẽ phải đợi lâu lắm mới được tới chỗ chị trả truyện mất."</p>
+<p>Asano Nao ngẩn ra một lúc, ngẫm ra ý tứ trong lời Minami Yuuki, mặt cô đỏ bừng ngay tức khắc, trái tim lĩnh trọn một đòn chí mạng, ngượng đến mức suýt nữa thì bỏ chạy vào nhà.</p>
+<p>Cô nghĩ, Minami Yuuki nói câu này có phải mang ý nghĩa như cô tưởng không? Thiếu niên muốn gặp cô nhiều hơn sao?</p>
+<p>"Đùa thôi mà." Minami Yuuki vẫy vẫy cuốn truyện trong tay, "Mang nhiều thế này về phiền lắm, với lại em sẽ không nhịn được mà thức đêm đọc mất, như vậy không tốt cho sức khỏe. Đằng nào chị cũng không đi làm, cả ngày ở nhà, em lúc nào tới mượn cũng được."</p>
+<p>Thiếu niên chẳng hề kiêng dè nhắc tới tình trạng ru rú trong nhà của cô. Lạ một điều, lời thiếu niên không khiến cô thấy căng thẳng hay tự ti. Có lẽ vì vẻ mặt thiếu niên quá đỗi sảng khoái, sảng khoái tới mức khiến cô tin rằng cậu không hề có ý muốn lên lớp hay coi thường cô.</p>
+<p>"Mai gặp lại nhé, chị NEET." Minami Yuuki rời đi.</p>
+<p>【Asano Nao ôm gương mặt nóng bừng, nhìn theo bóng lưng bạn rời đi. Cô chưa từng mong chờ ngày mai tới như vậy. Cô cảm thấy bạn như một thiên thần, ông trời thương xót cô nên mới phái bạn giáng trần xuống bên cạnh cô.】</p>
+<p>Trên giường, Minami Yuuki xoa xoa cằm, khóe miệng cong lên.</p>
+<p>Quả nhiên, một NEET cỏn con căn bản không chống đỡ nổi thế công của mình! Cứ đà này phát triển tiếp, nhất định có thể thuận lợi hoàn thành một mối tình!</p>
+<p>【Tim cô đập dữ dội, cảm xúc dâng trào, không nhịn được mà cầm ảnh của bạn chui vào trong chăn.】</p>
+<p>"???"</p>
+<p>Cô lấy đâu ra ảnh của tôi, mà cô định làm cái gì hả!</p>
+<p>Ngoài nhìn trộm ra, cô vậy mà còn chụp lén!</p>
+<p>Minami Yuuki siết chặt nắm đấm, mối thù này cậu ghi sổ rồi. Cậu xưa nay luôn tin vào ăn miếng trả miếng, nhất định cũng phải để Asano Nao nếm thử nỗi nhục này!</p>
+<p>【Về đến nhà, bạn chọn…】</p>
+<p>【1. Đọc truyện tranh, chơi game; 2. Làm bài tập, chuẩn bị bài; 3. Ra ngoài dạo một vòng; 4. Mô phỏng tự do】</p>
+<p>Minami Yuuki cảnh giác hẳn lên. Các lựa chọn lần này trùng khớp cao với lần trước, e rằng lần này lựa chọn sẽ ảnh hưởng tới hướng đi tiếp theo của cuộc đời mô phỏng.</p>
+<p>Chọn đọc truyện tranh chơi game, cậu trong cuộc đời mô phỏng phần nhiều sẽ đắm chìm vào ACGN; chọn làm bài tập, cậu trong mô phỏng sẽ chia một phần sức lực cho việc học; chọn ra ngoài dạo một vòng thì chưa biết ảnh hưởng ra sao.</p>
+<p>Nếu là ngoài đời thực, Minami Yuuki sẽ chọn học. Học hành là con đường thăng tiến giai cấp tiện lợi nhất, hoàn thiện nhất.</p>
+<p>Nhưng đây là mô phỏng, mục tiêu của cậu không phải một cuộc đời thành công, mà là mối tình với Asano Nao.</p>
+<p>Cậu nhấn 1.</p>
+<p>【Bạn đọc hết ba cuốn truyện tranh, lại chơi game tới nửa đêm, cố nén cơn buồn ngủ, làm qua loa cho xong bài tập. Kiến thức ACGN của bạn tăng lên.】</p>
+<p>【Trong truyện tranh, mối tình ngọt ngào của các nhân vật chính khiến bạn mơ ước. Hứng thú với yêu đương của bạn tăng lên.】</p>
+<p>【Tám giờ sáng, bạn lại ghé nhà Asano. Asano Nao vẫn chỉ hé một khe cửa, có điều, khe cửa đã rộng hơn một chút.】</p>
+<p>【Ban ngày trên lớp, bạn giấu truyện trong ngăn bàn đọc trộm; chiều về nhà, bạn bật game lên chơi. Mỗi ngày bạn tới nhà Asano hai lượt, quan hệ giữa bạn và Asano Nao dần thân thiết. Đối diện với bạn, Asano Nao vẫn căng thẳng, nhưng đã có thể nói chuyện đàng hoàng.】</p>
+<p>【Trong bài kiểm tra nhỏ trên lớp, bạn chật vật lắm mới được điểm vừa đủ qua.】</p>
+<p>【Cầm bài kiểm tra, bạn có chút lo âu. Bạn hiểu rằng truyện tranh và game đã ảnh hưởng tới bạn, nhưng chúng lại là sợi dây nối bạn với Asano Nao.】</p>
+<p>【Sau khi suy nghĩ nghiêm túc, bạn chọn…】</p>
+<p>【1. Hừ, học hành chăm chỉ cũng chỉ để làm trâu ngựa cho bọn tư bản thôi, mấy tiết này không nghe cũng được!】</p>
+<p>【2. Người đàn bà đáng chết, làm loạn tâm cảnh của ta, từ hôm nay trở đi, ta với ngươi ân đoạn nghĩa tuyệt!】</p>
+<p>【3. Vậy mà vẫn qua môn được này, chẳng phải siêu đỉnh sao? Qua môn vạn tuế!】</p>
+<p>【4. Mô phỏng tự do】</p>
+<p>"Quả nhiên, lựa chọn lúc trước đã trực tiếp ảnh hưởng tới hướng đi cuộc đời mình trong mô phỏng." Minami Yuuki thở dài.</p>
+<p>Cá và tay gấu không thể có cả hai. Chọn một thứ, ắt phải bỏ đi vài thứ.</p>
+<p>Cậu cũng từng nghĩ, liệu có thể mượn truyện tranh với game của Asano Nao rồi chỉ giả vờ là đã đọc, thực ra dành thời gian để học không.</p>
+<p>Chị tưởng em đang đọc truyện chơi game, thật ra em đang chăm chỉ học bài đó!</p>
+<p>Nhưng một khi đã phát triển tới mức yêu đương với Asano Nao, chuyện này nhất định sẽ bại lộ.</p>
+<p>Bại lộ rồi, có thể Asano Nao sẽ không để tâm, nhưng cũng có thể khơi dậy lòng phản kháng của Asano Nao, khiến mối tình đứt gánh giữa đường.</p>
+<p>Asano Nao xếp hàng đầu. Cuộc đời nát thì cứ để nó nát, đằng nào cuộc đời này cũng chẳng phải của Minami Yuuki ngoài đời thực, mà là của Minami Yuuki trong mô phỏng.</p>
+<p>"Mình chọn 1!"</p>
+<p>【So với một tương lai mờ mịt xa xôi, bạn để tâm tới niềm vui trước mắt hơn. Bạn từ bỏ hoàn toàn việc học, mượn thêm thật nhiều truyện tranh và game từ Asano Nao. Mỗi ngày bạn tới nhà Asano bốn lượt, bạn và Asano Nao đã có những chủ đề ngoài chuyện đời thường, hai người bắt đầu bàn luận về truyện tranh và game.】</p>
+<p>【Cửa nhà Asano đã hoàn toàn rộng mở, bạn và Asano Nao trở thành bạn tốt.】</p>
+<p>【Kỳ thi cuối kỳ, bạn không qua môn, nhà trường thông báo cho phụ huynh. Bố mẹ không thể tin nổi, tại sao bạn, vốn luôn là học sinh giỏi, lại trở thành học sinh kém như vậy.】</p>
+<p>【Bạn từ nhà Asano trở về chung cư, phát hiện bố mẹ đang đứng trước cửa. Bạn biết có chuyện chẳng lành, nhưng không để tâm.】</p>
+<p>【Bố mẹ khẳng định chính môi trường ở Misaki đã làm hư bạn, họ muốn đưa bạn về nhà.】</p>
+<p>【Bạn nghĩ tới Asano Nao, từ chối yêu cầu của bố mẹ, cầu xin họ cho bạn thêm một cơ hội.】</p>
+<p>【Bố không chịu, mẹ thì nuông chiều bạn nên đồng ý lời thỉnh cầu. Họ quyết định cho bạn thêm một học kỳ.】</p>
+<p>Đến cả bố mẹ cũng phải tới, đúng là chẳng ra thể thống gì!</p>
+<p>Minami Yuuki tấm tắc khen.</p>
+<p>Cậu ngoài đời thực chẳng hề áy náy, còn hả hê ra mặt.</p>
+<p>【Kỳ nghỉ hè không nằm trong phạm vi thương lượng, bạn bị bố mẹ bắt về tỉnh Ino nghỉ hè, xa cách Asano Nao một tháng. Bạn muốn báo với Asano Nao một tiếng, nhưng không có cơ hội, hai người không có cách nào liên lạc với nhau. Trong một tháng này bạn biểu hiện rất tốt, bố mẹ bị bạn lừa, bạn quay trở lại thành phố Misaki.】</p>
+<p>【Đặt chân lên mảnh đất ngày nhớ đêm mong, trạm dừng đầu tiên của bạn không phải chung cư, mà là trước cửa nhà Asano. Bạn xách vali, bấm chuông cửa.】</p>
+<p>【Cánh cửa chưa bao giờ mở nhanh đến thế. Asano Nao mặc đồ thể thao, đội mũ len, bọc mình kín mít xuất hiện sau cánh cửa. Mắt cô long lanh ngấn lệ.】</p>
+<p>【Bạn giải thích với cô lý do mình biến mất, cô tha thứ cho việc bạn không từ mà biệt. Quan hệ giữa hai người trở lại như xưa, lại còn sâu đậm hơn nhờ lần xa cách ngắn ngủi này.】</p>
+<p>【Asano Nao nghiêng người tránh sang, mời bạn vào nhà, để bạn tự chọn truyện tranh và game.】</p>
+<p>【Bạn và Asano Nao ở trong nhà chọn truyện tranh suốt một đêm. Quan hệ của hai người tiến thêm một bước.】</p>
+<p>【Bạn đã hiểu vì sao Asano Nao được đánh giá là nữ giới chất lượng cao. Sau cặp kính dày cộp là đôi mắt đầy mê hoặc, bên trong bộ đồ thể thao rộng thùng thình là một cơ thể khiến người ta vui đến quên cả lối về.】</p>
+<p>【Bạn dọn vào ở nhà Asano.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-005.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-007.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li>"Trâu ngựa cho tư bản" (社畜): dân công sở bị bóc lột như súc vật, chữ gốc tiếng Nhật là shachiku.</li>
+    <li>"Cá và tay gấu không thể có cả hai" (鱼与熊掌不可得兼): câu của Mạnh Tử, nghĩa là hai điều tốt không thể có cùng lúc.</li>
+    <li>"Vui đến quên cả lối về" (乐不思蜀): điển tích Lưu Thiện sang Tấn mải vui quên cả nước Thục.</li>
+  </ul>
+</section>
+
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

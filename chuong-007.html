@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 7: Hôn lễ của hai người gặp trục trặc · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 7</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 7: Hôn lễ của hai người gặp trục trặc</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Tình cảm giữa bạn và Asano Nao ngày càng sâu đậm.】</p>
+<p>【Bạn càng hiểu Asano Nao hơn. Cô là người hay e thẹn, cho dù hai người đã quen thuộc tới từng tấc da thịt, cô vẫn đỏ mặt như một thiếu nữ chưa từng gặp mặt người lạ.】</p>
+<p>【Đồng thời, bạn cũng nhận thức rõ nỗi sợ hãi của Asano Nao đối với xã hội, đối với người lạ.】</p>
+<p>【Cô chưa bao giờ gọi đồ ăn ngoài, thực phẩm và đồ dùng hằng ngày đều do bên chuyển phát giao tới, bảo nhân viên giao hàng để ở bục trước cửa. Đợi nhân viên giao hàng đi rồi, đợi đêm khuya thanh vắng, cô mới ra lấy. Hơn nữa, cô cố hết sức giảm số lần nhân viên giao hàng tới tận cửa, mỗi lần mua cả đống đồ về tích trữ.】</p>
+<p>【Lại một buổi tối, bạn kể cho Asano Nao chuyện xảy ra hồi nghỉ hè, kể cả lời hứa giữa bạn với bố mẹ. Dưới sự giám sát của Asano Nao, mỗi ngày bạn dành ra hai tiếng để học.】</p>
+<p>【Thành tích học kỳ hai của bạn ở mức trung bình kém trong lớp, bố mẹ yên tâm rồi.】</p>
+<p>【Sau khi tốt nghiệp, bạn vào một trường đại học bình thường.】</p>
+<p>【Không còn Asano Nao giám sát, không còn lý do để học, bạn nhanh chóng bỏ đại học, dọn hẳn vào nhà Asano. Bà Tanaka đoán không sai, Asano Nao có một khoản tiền tiết kiệm lớn, chi tiêu dè sẻn một chút thì đủ để hai người sống phóng khoáng cả đời.】</p>
+<p>【Năm 22 tuổi, bạn và Asano Nao nộp đơn đăng ký kết hôn, trở thành vợ chồng. Không có hôn lễ, chỉ có một bữa tối gia đình bình thường. Người tham dự bữa tối chỉ có bố mẹ và em gái bạn, cùng bà nội của Asano Nao.】</p>
+<p>【Lẽ ra phải là một ngày vui, vậy mà chẳng có mấy không khí hân hoan. Bố mẹ bạn không ưa Asano Nao, chê cô là NEET. Họ lờ mờ nhận ra, nguyên nhân thành tích cấp ba của bạn sa sút, nguyên nhân bạn bỏ đại học, đều là vì Asano Nao. Điều này khiến họ càng có thành kiến lớn hơn với cô.】</p>
+<p>【Trước khi cưới, họ đã nói với bạn rất nhiều lần, mong bạn về lại tỉnh Ino, cưới một người con gái bình thường. Bạn kiên quyết từ chối họ.】</p>
+<p>【Em gái cũng không ưa người chị dâu này. Em không có ý kiến gì với bản thân Asano Nao, nhưng rất phẫn nộ vì cô đã làm hư anh trai mình.】</p>
+<p>【Bên bàn ăn, bố, mẹ và em gái gượng gạo làm ra vẻ vui cười. Nụ cười của họ cứng nhắc, diễn xuất đầy sơ hở, chẳng qua mắt được bất kỳ ai có mặt.】</p>
+<p>【Bà nội của Asano Nao luống cuống chân tay. Bà rất ưng bạn, cũng cho rằng chính cháu gái đã liên lụy tới bạn. Bà dùng đôi bàn tay gầy guộc làm đủ thứ cử chỉ, cố gắng làm không khí sôi nổi lên. Bà dùng giọng khàn khàn, vắt óc kể những chuyện thú vị cũ rích dưới quê, bật ra những tràng cười khô khốc.】</p>
+<p>【Bạn phát huy tài ăn nói của mình, tiếp quản chủ đề trên bàn ăn. Nhờ những câu chuyện duyên dáng liên tiếp của bạn, tiếng cười dần trở nên chân thành. Bạn thêm mắm dặm muối, dùng đủ mọi kỹ xảo, nhặt ra những mảnh đời tươi sáng, vui vẻ trong cuộc sống thường ngày giữa bạn và vợ, giữa bạn và Asano Nao, kể cho mọi người nghe.】</p>
+<p>【Em gái cởi mở trước, bật cười vui vẻ, tiếp đó là mẹ, cuối cùng, đến cả bố cũng nở nụ cười. Bố uống cạn chén rượu sake, theo ánh mắt ra hiệu của bạn, Asano Nao cầm bình rượu rót cho bố. Bố do dự một lát, rồi mỉm cười với cô.】</p>
+<p>【Không khí dần sôi nổi, tiếng cười vang khắp phòng khách. Asano Nao lấy hết can đảm, trò chuyện với bố mẹ và em gái bạn. Vẻ mặt cô vẫn hoảng hốt, giọng nói vẫn nhỏ nhẹ, nhưng so với trước đây đã tiến bộ rất nhiều. Khi bố mẹ và em gái nói chuyện với cô, giọng nói và nét mặt họ cũng dần dịu lại.】</p>
+<p>【Bà cụ Asano nhìn bầu không khí ấm dần lên, nở một nụ cười rạng rỡ. Bà nâng chén rượu, muốn so tửu lượng với bố bạn.】</p>
+<p>【Ba chén sau, bà ngã xuống đất, cơ thể co giật.】</p>
+<p>【Phòng khách rối loạn. Bố bạn lập tức ngồi xuống kiểm tra cơ thể cho bà cụ Asano. Bạn lập tức gọi cấp cứu.】</p>
+<p>【Xe cứu thương đưa bà cụ Asano đi. Bạn, bố, mẹ và em gái bước ra khỏi nhà, định đi theo tới bệnh viện.】</p>
+<p>【Asano Nao không bước tiếp, cô dừng lại trước cửa. Ngoài cửa, vì xe cứu thương mà rất nhiều người tụ tập. Cô nhìn đám đông, hai chân run lẩy bẩy.】</p>
+<p>【Bạn ôm lấy eo cô, ấn đầu cô tựa vào vai mình, bảo cô cứ nhắm mắt lại, đi theo bạn là được.】</p>
+<p>【Asano Nao bước chân đi. Nhưng đã muộn rồi, cả cô và bạn đều nhận ra, nỗi thất vọng lướt qua gương mặt người nhà bạn, sự thân thiết vừa nãy đã biến mất.】</p>
+<p>【Bà cụ Asano không sao, chỉ do quá kích động, cộng thêm tác dụng của rượu nên mới ngất đi. Bên giường bệnh, bác sĩ dặn dò qua vài điều cần chú ý rồi rời đi.】</p>
+<p>【Bố, mẹ và em gái chào tạm biệt bạn, họ phải về tỉnh Ino. Asano Nao chào họ, chỉ có mẹ bạn đáp lại cô.】</p>
+<p>【Bạn xuống tầng dưới đóng viện phí. Lúc quay lại, bà cụ Asano đã tỉnh, bà cụ còng lưng ngồi ở đầu giường, đôi mắt áy náy nhìn bạn. Asano Nao không ở bên giường, bạn tới nhà vệ sinh trong phòng bệnh, ôm lấy đôi vai đang khóc nấc của cô.】</p>
+<p>【Bà phải nằm viện một ngày để theo dõi, bạn và Asano Nao trở về nhà. Asano Nao nói lời xin lỗi với bạn, bạn an ủi cô.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Phòng ngủ không bật đèn, qua khe rèm lọt vào thứ ánh sáng chẳng mấy rõ ràng. Đêm nay không có trăng, đó là ánh đèn đường.</p>
+<p>Trên chiếc giường đôi, Minami Yuuki ôm lấy vai Asano Nao. Asano Nao áp mặt vào ngực cậu, cậu cảm thấy trên vai có hai dòng mát lạnh, là vợ cậu đang khóc.</p>
+<p>"Xin lỗi." Asano Nao thút thít khe khẽ.</p>
+<p>"Không liên quan tới em." Minami Yuuki vuốt ve sống lưng cô, an ủi.</p>
+<p>"Đều tại em cả."</p>
+<p>"Không tại em."</p>
+<p>"Tại em. Rõ ràng anh đã sắp xếp mọi chuyện suôn sẻ như vậy, nếu em bước ra khỏi cửa được thì bố với mọi người đã không ghét em…"</p>
+<p>"Không cần để ý tới họ. Kết hôn là chuyện của hai chúng ta, sau này cũng là cuộc sống của hai chúng ta."</p>
+<p>Minami Yuuki nâng mặt Asano Nao lên, không, phải là Minami Nao mới đúng. Hai người đã kết hôn, Nao đã bỏ họ Asano, mang cùng họ Minami với cậu.</p>
+<p>Nao không trả lời. Cô gạt tay Minami Yuuki ra, nằm úp lên chiếc gối bên cạnh.</p>
+<p>"Ngủ đi." Minami Yuuki vỗ vỗ lưng cô, "Mai còn đi đón bà về nhà, em còn phải an ủi bà cho tử tế, để bà đừng để bụng."</p>
+<p>Trong bóng tối, rất lâu không có tiếng đáp.</p>
+<p>Cả hai đều không ngủ được.</p>
+<p>Không biết đã qua bao lâu, giọng Nao chợt vang lên.</p>
+<p>"Anh không nên cưới em."</p>
+<p>"Em hối hận rồi à? Muộn rồi nhé!" Minami Yuuki cố ý dùng giọng tinh nghịch.</p>
+<p>Nao nhổm người dậy, hai tay chống xuống hai bên người Minami Yuuki. Trong bóng tối, gương mặt cô ẩn giữa mái tóc đen nhánh.</p>
+<p>Cô nói: "Anh không nên dính dáng tới em."</p>
+<p>Minami Yuuki đưa tay định chạm vào mặt cô, cô đột ngột quay đầu né tránh, những sợi tóc quất nhẹ lên mu bàn tay Minami Yuuki.</p>
+<p>"Hồi cấp ba thành tích của anh rất tốt. Nếu không phải vì em, anh lẽ ra đã đỗ một trường đại học trọng điểm, vào làm ở một công ty lớn, rồi… rồi có một người vợ xuất sắc."</p>
+<p>Cô nhìn chằm chằm vào mắt Minami Yuuki. Mái tóc rủ xuống như tấm rèm, bao bọc Minami Yuuki trong một phòng xưng tội chật hẹp chỉ có mình cô, nghe cô sám hối.</p>
+<p>"Chẳng phải em chính là một người vợ xuất sắc sao? Xuất sắc tới mức đêm nào anh cũng không kiềm chế nổi, cơ thể này mắt thấy ngày càng sa sút rồi đây." Minami Yuuki vòng tay ôm eo Nao, "Với lại, anh chỉ học giỏi ở dưới quê thôi, lên Misaki thì cũng bình thường lắm."</p>
+<p>"Em không nói chuyện đó, mà là… xuất sắc về mặt tinh thần, ít nhất không vì thấy đông người mà không dám ra khỏi nhà! Cũng không vì khách khứa đông mà không dám tổ chức hôn lễ!" Giọng Nao gần như là gào khẽ.</p>
+<p>Cô cúi đầu xuống, những sợi tóc lạnh buốt xõa trên mặt Minami Yuuki, có nước mắt men theo sợi tóc chảy xuống, lướt qua môi cậu.</p>
+<p>Minami Yuuki nhận ra, người vợ mới cưới của cậu đang rất nghiêm túc.</p>
+<p>Trước một cô nghiêm túc như vậy, lời an ủi chẳng khác gì qua loa lấy lệ. Cô đã suy nghĩ rất lâu, vài tiếng đồng hồ, vài ngày, vài tháng, hoặc cũng có thể là vài năm.</p>
+<p>Niềm tin sám hối của cô đã chín muồi, đã trọn vẹn, không thể làm lung lay, không thể phá vỡ.</p>
+<p>Chỉ có thể dùng một sự thật có sức công phá mạnh hơn để lật đổ nền móng niềm tin ấy.</p>
+<p>Trong tay Minami Yuuki lại vừa hay có một sự thật như vậy.</p>
+<p>"Có lẽ người nên nói xin lỗi là anh mới đúng." Cậu vén mái tóc trên mặt mình, nhìn gương mặt vợ ẩn sau làn tóc.</p>
+<p>Ánh sáng lọt qua rèm rất mờ, cậu chỉ nhìn thấy đường nét gò má Nao, nhưng qua tiếng nức nở chợt ngưng lại trong bóng tối, cậu biết vợ mình đang kinh ngạc nghi hoặc nhìn cậu.</p>
+<p>"Em còn nhớ lần đầu chúng ta gặp nhau không? Em nghĩ hồi đó anh thật lòng tới mượn em truyện tranh với game sao?" Minami Yuuki chậm rãi nói.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-006.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <span class="btn">Chương sau ›</span>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li>Xưng hô: sau khi thành vợ chồng, đổi sang "anh – em" thay cho "em – chị" lúc mới quen.</li>
+    <li>Bản gốc có một chỗ viết nhầm tên thành "浅野加奈" (Asano Kana), bản dịch đã sửa lại thành Asano Nao.</li>
+    <li>Ở Nhật, kết hôn chỉ cần nộp đơn đăng ký (婚姻届) ở cơ quan hành chính, nên có thể thành vợ chồng mà không tổ chức hôn lễ.</li>
+  </ul>
+</section>
+
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
