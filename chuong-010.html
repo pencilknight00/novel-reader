@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 10: Chị ơi, đói đói, cơm cơm · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 10</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 10: Chị ơi, đói đói, cơm cơm</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Tiếng chuông cửa vang lên lần thứ nhất, Asano Nao tưởng đó là ảo giác của mình. Dạo này cô không mua hàng trên mạng, nhân viên giao hàng không nên tới mới phải.</p>
+<p>Mãi đến khi tiếng chuông thứ hai vang lên bên tai, cô mới đành chấp nhận một sự thật: ngoài cửa có người tới thăm.</p>
+<p>Tiếng chuông trong trẻo xuyên qua sự tối tăm và trống trải của tầng một, nhuốm thêm chút âm u. Cô rùng mình một cái, đặt tấm ảnh Minami Yuuki trong tay xuống, chuẩn bị tinh thần, rồi đi xuống lầu.</p>
+<p>Cầu thang đã lâu năm không sửa sang, có một tấm ván kêu kẽo kẹt. Cô bật đèn phòng khách, đi tới trước cửa.</p>
+<p>Chuông cửa reo lần thứ ba.</p>
+<p>Cô ghé mắt vào sau cánh cửa, nhìn ra ngoài qua lỗ mắt mèo.</p>
+<p>Ngoài cửa, ánh đèn đường soi sáng gương mặt người tới. Dáng người cao gầy, đôi mắt long lanh, đôi môi hơi mỏng, đều là những bộ phận Asano Nao quen thuộc, những bộ phận ấy ghép lại thành một con người vừa quen thuộc lại vừa xa lạ.</p>
+<p>Sao cậu ấy lại ở đây! Asano Nao sợ đến mức lùi lại một bước dài. Lỗ mắt mèo như con mắt hung tợn của một loài dã thú nào đó, trừng trừng nhìn cô, khiến cô khiếp sợ.</p>
+<p>Chuyện chụp lén bị phát hiện rồi sao? Trưa nay lúc cậu ấy đi học có liếc về phía cửa sổ nhà mình một cái, lúc đó đã nhận ra rồi à?</p>
+<p>Mình rõ ràng đã làm theo hướng dẫn trên mạng, dựng ra căn phòng chụp lén được quảng cáo là tuyệt đối không bị phát hiện cơ mà!</p>
+<p>Asano Nao liên kết phán đoán hấp tấp của mình với sự bất thường của thiếu niên hôm nay. Thiếu niên tới trưa mới đi học, chẳng lẽ là vì cả đêm phiền não chuyện bị cô chụp lén, nhìn trộm nên mới ngủ quên?</p>
+<p>Nếu đúng như vậy, thì từ hôm qua thiếu niên đã phát hiện ra hành vi xấu xa của cô rồi.</p>
+<p>Bây giờ, thiếu niên sau hai ngày suy nghĩ, cuối cùng cũng hạ quyết tâm, tới tận cửa để nói chuyện phải trái với cô!</p>
+<p>Thiếu niên sẽ nói gì đây?</p>
+<p>Là "Đến giòi bọ còn sạch sẽ hơn cô, dừng ngay cái hành vi ghê tởm của cô lại", hay là "Tôi báo cảnh sát rồi, đồ bà già chết tiệt biến thái"?</p>
+<p>Dù là câu nào thì cũng chẳng phải điều Asano Nao muốn nghe. Cô sợ phải nghe thấy những lời như thế, đứng sau cánh cửa, mặc cho tiếng chuông cửa reo.</p>
+<p>Sau tiếng chuông thứ tư, Asano Nao gom được chút can đảm. Cô muốn qua lỗ mắt mèo quan sát nét mặt Minami Yuuki để đoán cảm xúc của cậu.</p>
+<p>Bóng dáng thiếu niên qua lăng kính mắt mèo có hơi méo mó, nhưng vẻ đẹp chẳng hề suy giảm. Asano Nao đã in mô hình 3D của bóng dáng này vào trong tâm trí, cô có thể vận dụng năng lực tính toán của não bộ để bù lại phần méo quang học kia.</p>
+<p>Không đúng, bây giờ đâu phải lúc nhìn trộm!</p>
+<p>Asano Nao véo đùi mình một cái. Xem nét mặt, xem nét mặt cậu ấy kìa!</p>
+<p>Tiếng chuông thứ năm ngừng lại. Thiếu niên không cho cô cơ hội đoán nét mặt, quay người đi về phía ngọn đèn đường sáng rỡ.</p>
+<p>Tới ven đường, trong vòng sáng mà đèn đường hắt xuống mặt đất, thiếu niên rút điện thoại từ túi quần ra. Chiếc điện thoại móc theo một chiếc khăn tay trắng ra ngoài, nhưng bản thân cậu không hề hay biết.</p>
+<p>Chiếc khăn tay lẻ loi rơi xuống đất, thiếu niên biến mất khỏi tầm mắt cô.</p>
+<p>Toàn bộ sự chú ý của Asano Nao đều dồn vào chiếc khăn tay ấy. Cô nuốt nước bọt, tim đập nhanh hơn.</p>
+<p>Muốn, muốn có chiếc khăn tay đó!</p>
+<p>Nhưng mà, chiếc khăn tay rơi ở ngoài kia, rơi ở ven đường.</p>
+<p>Sự rung động trong lòng lập tức tiêu tan. Cô không muốn ra ngoài, không muốn đi ra ven đường.</p>
+<p>Cô nghĩ, không chừng Minami Yuuki sẽ sớm phát hiện ra khăn tay bị rơi, rồi quay lại tìm.</p>
+<p>Khoan đã, vậy chẳng phải là nếu bây giờ cô không ra nhặt, chiếc khăn tay sẽ sớm rời xa cô sao!</p>
+<p>Cho dù Minami Yuuki không tự quay lại tìm, thì lũ trẻ hay các bà nội trợ đi ngang qua cũng có thể nhặt mất!</p>
+<p>Bảo vật của cô sẽ bị đám người qua đường chẳng biết hàng nhặt đi để phủ bụi, nhặt đi để chà đạp!</p>
+<p>Cạch —</p>
+<p>Bộ não cô còn chưa kịp đưa ra quyết định, bàn tay cô đã ấn tay nắm cửa xuống, mở cửa ra.</p>
+<p>Cửa đã mở rồi, đi nhặt bảo vật về thôi!</p>
+<p>Cô cẩn thận bước một bước, thò đầu ra khỏi khe cửa quan sát tình hình.</p>
+<p>Trăng mờ gió lớn, phía trên an toàn, phía trước an toàn, trái phải an toàn!</p>
+<p>Có thể hành động!</p>
+<p>Cô đẩy mạnh cửa ra, sải những bước dài thật nhanh mà không một tiếng động ra tới ven đường, như tên trộm điện thoại, nhanh và chuẩn xác nhặt chiếc khăn tay dưới đất lên, rồi lùi về trước cửa nhà mình.</p>
+<p>Cảm giác trơn mịn, mềm mại của chiếc khăn tay truyền tới lòng bàn tay, đã lâu lắm rồi tim cô không đập dữ dội như vậy.</p>
+<p>Nửa người đã bước vào trong nhà, một tay nắm lấy tay nắm cửa, cô cảm thấy mình đã vào tới vùng an toàn, không chịu nổi sự cám dỗ của chiếc khăn tay nữa, đưa nó lên trước mặt, đặt dưới mũi. Mùi gỗ long não xộc vào cánh mũi, khiến cô vui sướng.</p>
+<p>Nhưng nụ cười của cô nhanh chóng cứng đờ trên mặt.</p>
+<p>Từ trong bóng tối cạnh nhà cô, một bóng dáng quen thuộc bước ra.</p>
+<p>Minami Yuuki giơ điện thoại lên, camera chĩa thẳng vào Asano Nao.</p>
+<p>Nụ cười nở rộ trên mặt cậu khiến Asano Nao như rơi xuống vực sâu, như ngã vào nước đá. Băng giá và run rẩy cùng ập tới, chẳng rõ cái nào tới trước, cái nào là phần bổ sung cho cái nào.</p>
+<p>Toi rồi.</p>
+<p>Không chỉ bị phát hiện, mà còn bị quay video nữa!</p>
+<p>Bà ơi, cháu có lỗi với bà, bà phải kiên cường sống tiếp nhé. Bố mẹ ơi, con sắp xuống với bố mẹ rồi đây!</p>
+<p>Mặt trăng ló ra sau mây, ánh sáng lạnh lẽo chiếu lên mái những ngôi nhà xung quanh, từ xa vọng lại một tiếng còi xe chói tai.</p>
+<p>Minami Yuuki cầm điện thoại, đi tới trước cửa nhà Asano, xông thẳng về phía Asano Nao.</p>
+<p>Asano Nao vội lùi lại hai bước, nhường lối cửa. Cô quá sợ hãi, hoàn toàn không phản ứng được gì.</p>
+<p>Minami Yuuki bước vào trong nhà, đóng cửa lại.</p>
+<p>Lấy một đôi dép lê màu hồng trong tủ giày ra xỏ vào, cậu đi qua hành lang tới phòng khách. Chiếc sofa vải đã rất cũ, dây điện ti vi cuộn tròn một bên, chưa cắm điện.</p>
+<p>Sau sofa là phòng ăn, sau phòng ăn là gian bếp bán mở.</p>
+<p>Minami Yuuki ngồi xuống cạnh bàn ăn. Mặt bàn rất sạch, khắp nơi trong nhà đều rất sạch, Asano Nao là người ưa sạch sẽ.</p>
+<p>Lúc này, người phụ nữ mặc bộ đồ thể thao sạch sẽ ấy đang đứng sau lưng Minami Yuuki, cúi đầu khom lưng, run rẩy nơm nớp.</p>
+<p>Cô đưa chiếc khăn tay cho Minami Yuuki, bàn tay run bần bật.</p>
+<p>Chẳng cần lời lẽ thăm dò, chẳng cần nói rõ, giờ phút này, Minami Yuuki là kẻ chi phối, còn Asano Nao là kẻ bị chi phối.</p>
+<p>Không đưa tay nhận khăn, Minami Yuuki dùng ngón tay gõ gõ mặt bàn: "Em đói."</p>
+<p>Asano Nao không nhúc nhích. Câu nói của thiếu niên quá kỳ lạ, quá trái lẽ thường, nhất thời cô không phản ứng kịp.</p>
+<p>"Có gì ăn không?" Minami Yuuki lại hỏi.</p>
+<p>Asano Nao giật bắn mình, lắp bắp nói: "Cậu, cậu đợi một chút."</p>
+<p>Không dám chậm trễ, cô chạy lon ton vào phòng ngủ chính ở tầng một.</p>
+<p>Lúc đi ra, trên tay cô cầm một chiếc thẻ ngân hàng. Cô quỳ rạp theo tư thế dogeza, hai tay dâng chiếc thẻ ngân hàng cho Minami Yuuki.</p>
+<p>"Xin, xin cậu nhận cho, mật khẩu là 2130." Cô nói.</p>
+<p>Minami Yuuki không nhịn được bật cười.</p>
+<p>Cậu xoay người, đối diện Asano Nao, vắt chân chữ ngũ: "Chị đúng là tự giác tới đáng sợ đấy, không hổ là con biến thái đã nhìn trộm em, chụp lén em, còn nhặt khăn tay của em đưa lên mũi ngửi."</p>
+<p>"Thật sự xin lỗi. Tôi không dám nữa đâu!"</p>
+<p>"Em đâu có bảo chị phải sửa. Thẻ ngân hàng thì không cần đâu, chị làm cho em chút gì ăn được không? Em đói lắm."</p>
+<p>Asano Nao nửa tin nửa ngờ. Cô vào bếp, lấy cơm đã nấu sẵn trong tủ lạnh ra hâm nóng, chiên một đĩa tempura, rán một đĩa trứng cuộn, nấu một bát canh miso ăn liền.</p>
+<p>Thiếu niên ăn rất nhanh, xem ra cậu không nói dối.</p>
+<p>Điều này khiến đầu óc Asano Nao rối tung, không sao gỡ ra được tình hình hiện tại.</p>
+<p>"Cảm ơn chị đã đãi."</p>
+<p>Ăn xong, Minami Yuuki đặt đũa ngay ngắn lên bát, cảm ơn Asano Nao.</p>
+<p>Cậu thấy trên mặt Asano Nao vẫn còn đầy vẻ thấp thỏm, bèn trấn an cô:</p>
+<p>"Yên tâm đi, em không có ý truy cứu trách nhiệm của chị đâu. Chỉ là đói bụng nên qua ăn cơm thôi. Chỉ cần chị đừng dí dao rọc giấy vào cổ em, uy hiếp em làm nô lệ cho chị, đừng bắt em nhốt vào tầng hầm tối không thấy mặt trời là được."</p>
+<p>"À phải rồi." Minami Yuuki nói thêm, "Em cũng không có ý ghét chị đâu."</p>
+<p>Thiên thần, đúng là thiên thần mà! Asano Nao cảm động đến sắp khóc. Nếu lúc này Minami Yuuki lập ra một giáo phái, cô nhất định sẽ là tín đồ thành kính nhất, sẵn lòng quyên hết tiền tiết kiệm lẫn nhà cửa để ủng hộ giáo chủ!</p>
+<p>Nghĩ tới việc mình lại ôm những ý nghĩ đồi bại tới vậy, làm ra những chuyện dơ bẩn tới vậy với một thiên thần thánh khiết như thế, nỗi áy náy thiêu đốt trái tim cô.</p>
+<p>Sau này mỗi lần nhìn trộm, chụp lén xong, nhất định phải hướng về tấm ảnh Minami Yuuki sám hối một tiếng đồng hồ!</p>
+<p>"Vậy em về đây." Minami Yuuki nói.</p>
+<p>Bụng đã no, cơm canh rất ngon, cậu rất mãn nguyện.</p>
+<p>"Khăn tay." Asano Nao nhắc cậu đừng quên cầm chiếc khăn tay ở góc bàn.</p>
+<p>"À, chiếc khăn này là của em hồi nhỏ, bây giờ chẳng ai còn mang khăn tay nữa. Nó chỉ là mồi câu chị thôi, tặng chị đấy."</p>
+<p>Một niềm hạnh phúc bao la như bầu trời bao trùm lấy Asano Nao. Là chiếc khăn tay Yuuki-chan hồi bé từng dùng! Cô thật sự được sở hữu thánh vật này sao!</p>
+<p>"Sáng chị mấy giờ dậy?"</p>
+<p>"Bảy giờ."</p>
+<p>"Vậy mấy giờ ăn sáng?"</p>
+<p>"Khoảng bảy rưỡi, muộn nhất không quá tám giờ."</p>
+<p>"Em hiểu rồi, tạm biệt chị nhé."</p>
+<p>Tiếng bước chân Minami Yuuki đi qua hành lang, qua huyền quan, cửa nhà "cạch" một tiếng mở ra rồi "rầm" một tiếng khép lại.</p>
+<p>Trong nhà chỉ còn lại một mình Asano Nao.</p>
+<p>Nếu không phải chiếc khăn tay vẫn còn nằm ở góc bàn, đồ ăn trên bàn vẫn còn bốc hơi nóng, Asano Nao đã tưởng tất cả chỉ là giấc mơ đáng thương của mình.</p>
+<p>Cô nhớ lại đoạn đối thoại trước khi Minami Yuuki rời đi, ôm lấy gương mặt nóng bừng.</p>
+<p>Câu đó có nghĩa là gì? Sao cậu ấy lại hỏi giờ ăn sáng?</p>
+<p>Có phải như mình tưởng tượng không?</p>
+<p>Asano Nao vui sướng trước, rồi bắt đầu hoài nghi. Không phải hoài nghi lời Minami Yuuki là thật hay giả, mà là hoài nghi tai mình, hoài nghi miệng mình.</p>
+<p>Đoạn đối thoại ấy có thật không? Có phải mình nghe nhầm không?</p>
+<p>Mình có thật sự trả lời đúng là bảy rưỡi không? Có lỡ nói nhầm thành sáu rưỡi hay bảy giờ không?</p>
+<p>Lúc nãy lẽ ra phải lấy máy ghi âm ra thu lại mới phải!</p>
+<p>Mong chờ đan xen với hoài nghi bản thân, khiến cô vừa vui mừng, lại vừa lo âu.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-009.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-011.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li>Dogeza (土下座, bản gốc viết nhầm là 士下座): quỳ rạp, trán chạm đất, cách xin lỗi hoặc cầu xin hạ mình nhất ở Nhật.</li>
+    <li>"-chan" (酱): hậu tố thân mật trong tiếng Nhật. Nao gọi thầm "Yuuki-chan" trong lòng.</li>
+    <li>Xưng hô: Yuuki gọi Nao là "chị", xưng "em"; Nao vì quá sợ nên xưng "tôi", gọi Yuuki là "cậu".</li>
+  </ul>
+</section>
+
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
