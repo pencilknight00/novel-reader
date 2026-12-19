@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 32: Senju Kazumi online trở lại · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 32</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 32: Senju Kazumi online trở lại</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Buổi tối, Asano Nao nằm trong lòng bạn, hỏi bạn về kế hoạch tương lai. Bạn nói với cô, bạn muốn tu sửa hoặc xây lại căn nhà này, kiểu cổ hay phong cách thời đại đều được, rồi kết hôn với cô trong căn nhà này, đám cưới kiểu Nhật hay kiểu Tây đều được, sau hôn nhân sinh một đứa con, nếu là con gái thì càng tốt, tên là Rikka.】</p>
+<p>【Cô hỏi bạn về kế hoạch công việc, bạn quả thật chưa nghĩ đến điều này. Âm nhạc chỉ là mục tiêu của bạn, không phải quy hoạch nghề nghiệp. Nghề nghiệp luôn gắn với địa vị và tiền bạc, bạn không có theo đuổi gì ở hai mặt này. Bạn tin vào năng lực của mình, dù ở đâu bạn cũng làm được khá.】</p>
+<p>【Bạn thẳng thắn nói với Asano Nao, hỏi cô có phải đang lo cho tương lai của hai người không, bạn nói với cô, ngoài cô ra, mọi thứ khác đều không quan trọng.】</p>
+<p>【Asano Nao gối lên cánh tay bạn, nói cô tin bạn. Bạn lặp lại câu nói ấy bằng một cách khác, bạn kể về lần đầu hai người gặp nhau, nói rằng bạn đã có ý đồ từ lâu, hy vọng Asano Nao có thể hiểu.】</p>
+<p>【Bạn nhìn tia sáng trong mắt cô, nhìn hàng mi cô rung động, nhìn nhịp thở của cô nhấp nhô, trừ những lần trêu chọc nhìn là biết, bạn chưa từng lừa dối Asano Nao, bạn chắc chắn Asano Nao tin lời bạn nói.】</p>
+<p>【Học kỳ ba, bạn từ phòng tập của dàn nhạc về, bất ngờ phát hiện trong nhà có thêm một người khách, bạn chưa từng nghĩ người khách này sẽ trở lại nhà Asano.】</p>
+<p>【Trên sofa phòng khách, bên cạnh Asano Nao, Senju Kazumi mặc đồng phục mùa đông ngồi đó, thấy bạn, cô đứng dậy, chào bạn.】</p>
+<p>【Bạn vốn nghĩ cuộc chia tay lúc tốt nghiệp cấp ba đã là vĩnh viễn, không ngờ còn gặp lại cô. Bạn ngồi xuống phía bên kia của Asano Nao, hai người trò chuyện chuyện cũ, bầu không khí hơi ngượng ngùng dần trở nên nồng nhiệt theo lời nói, một năm xa cách không khiến hai người thay đổi nhiều. Hai người ngầm hiểu không nhắc đến lý do Senju Kazumi bỏ đi không một lời từ biệt.】</p>
+<p>【Qua cuộc trò chuyện, bạn hiểu lý do Senju Kazumi đến. Cô đi ngang qua nhà Asano, Asano Nao nhận ra cô ngay, mở cửa sổ gọi tên cô, gọi cô vào.】</p>
+<p>【Bạn nghi hoặc trong lòng, Asano Nao có dũng khí như vậy sao? Bây giờ có lẽ là có. Bạn tỏ ý hoan nghênh Senju Kazumi đến, hai người tổ chức một bữa tiệc đoàn tụ.】</p>
+<p>【Mọi thứ dường như lại quay về thời cấp ba, bạn, Asano Nao, Senju Kazumi, luôn tụ họp ở nhà Asano, bạn vẫn đọc sách, tập nhạc cụ, Senju Kazumi và Asano Nao có thêm một sở thích, họ cùng vào bếp, vừa làm bánh ngọt vừa thì thầm chuyện riêng.】</p>
+<p>【Mua nguyên liệu làm bánh trên mạng rất phiền, bạn thường cùng Senju Kazumi đi siêu thị mua sắm.】</p>
+<p>【Bạn phát hiện, chuyện hôm đó không ảnh hưởng đến tình cảm của hai cô gái, họ càng thân thiết hơn.】</p>
+<p>【Đồng thời, bạn còn phát hiện, số lần Senju Kazumi xuất hiện bên cạnh bạn tăng lên, khi bạn biểu diễn trong và ngoài trường, khi bạn diễn tập ở phòng tập đến khuya, khi bạn giết thời gian ở quán cà phê vì khoảng cách giữa hai tiết học không dài không ngắn, cô thường xuất hiện. Cô có một lý do có vẻ rất chính đáng: Asano Nao nhờ cô đến.】</p>
+<p>【Cuộc thi đã gần, bạn dốc toàn tâm toàn ý vào luyện tập của dàn nhạc, không còn sức để tìm hiểu nguyên nhân thay đổi của Senju Kazumi. Mỗi lần bạn gặp Senju Kazumi, về nhà bạn đều kể cho Asano Nao, muốn nhìn ra manh mối từ vẻ mặt cô.】</p>
+<p>【Bạn nghi ngờ Asano Nao tưởng bạn có bạn gái nhỏ bên ngoài, nên phái Senju Kazumi đi điều tra thu thập chứng cứ.】</p>
+<p>【Bạn cũng nghi ngờ Senju Kazumi, nghi ngờ cô là kẻ phá hoại tình yêu giữa bạn và Asano Nao, bạn cố ý chế giễu cô vài lần, muốn cô xa lánh bạn, nhưng cô luôn cười cho qua.】</p>
+<p>【Sự kiên cường của Senju Kazumi khiến bạn thương, nhưng bạn để tâm đến Asano Nao hơn. Asano Nao dạo này dường như hơi u sầu, nhưng ban đêm động tác của cô đầy sức lực, tinh thần dồi dào, không giống đang rơi vào trầm cảm.】</p>
+<p>【Bạn quyết định, sau cuộc thi lần này sẽ rời dàn nhạc, dành nhiều thời gian hơn ở bên Asano Nao.】</p>
+<p>Rút ngay bây giờ đi! Rồi hai mươi bốn tiếng một ngày canh bên cạnh Asano Nao!</p>
+<p>Nhìn những dòng chữ mô phỏng, Minami Yuuki sốt ruột trong lòng. Cậu biết, không thể trách bản thân trong cuộc đời mô phỏng, Minami Yuuki trong mô phỏng không thể nhìn thấy sự thay đổi của Asano Nao từ góc nhìn thượng đế, trong mô phỏng, chuỗi hành vi của cậu không có gì đáng trách.</p>
+<p>Với Minami Yuuki ngoài đời, mô phỏng chỉ là ảo, nhưng với Minami Yuuki trong mô phỏng, đó là cuộc đời của cậu, nên cậu không thể trước cuộc thi, đối mặt với sự thất vọng và giận dữ của đồng đội mà tùy hứng rời dàn nhạc.</p>
+<p>Có nên dùng mô phỏng tự do không?</p>
+<p>Cậu do dự, dùng mô phỏng tự do, cậu có thể thay đổi lựa chọn trong cuộc đời mô phỏng, cưỡng ép rời dàn nhạc, ở cạnh Asano Nao.</p>
+<p>Nhưng không chắc đó là lựa chọn đúng.</p>
+<p>Xem lần mô phỏng này diễn biến ra sao đã, dù sao sau khi kết thúc vẫn có thể đọc lại bản lưu của cuộc đời mô phỏng này.</p>
+<p>Trong lần mô phỏng này, Asano Nao đang nghĩ gì nhỉ?</p>
+<p>Cậu quay đầu, liếc nhìn chiếc bàn ăn màu gỗ nhạt.</p>
+<p>Chiếc ghế bên bàn trống không, Asano Nao đã lên lầu từ lâu.</p>
+<p>Cậu tiếp tục xem bảng mô phỏng.</p>
+<p>【Cuộc thi được tổ chức ở Kyoto, bạn phải đến Kyoto ở một tuần, bạn lo Asano Nao sẽ nhờ Senju Kazumi đi cùng bạn, một tuần thì quá dài. Asano Nao không làm vậy, Senju Kazumi chào tạm biệt bạn bình thường, bạn yên tâm.】</p>
+<p>【Sáng ngày lên đường, Asano Nao làm bữa sáng thịnh soạn cho bạn, tiễn bạn ra cửa, cho bạn cái ôm và nụ hôn tạm biệt.】</p>
+<p>【Cuộc thi diễn ra thuận lợi, Đại học Nghệ thuật Misaki vốn là học viện âm nhạc mạnh nhất, các bạn giành hạng nhất, chiếc cúp sẽ đặt trong phòng trưng bày của dàn nhạc, cúp không thuộc về thành viên nào, nhưng giấy chứng nhận của cuộc thi thì ai cũng có một bản.】</p>
+<p>【Bạn cầm giấy chứng nhận, vui mừng nhưng cũng thấy mệt, về đến thành phố Misaki, bạn quyết định xin nghỉ dài hạn trước, cùng Asano Nao nghỉ ngơi thật tốt một hai tuần.】</p>
+<p>【Từ cửa <span class="tip" tabindex="0" role="button" data-tip="(地铁) Cách gọi chung cho tàu điện đô thị, ở Nhật gồm cả tàu điện ngầm và tàu điện nội thị." data-n="1">tàu điện ngầm</span> đi ra, bạn đi qua con sông nhỏ có hoa anh đào trồng hai bờ, trời đã vào thu, hoa anh đào đã rụng sạch từ lâu. Bạn hơi nóng, mở áo khoác, để gió thu thổi lên người.】</p>
+<p>【Đi bộ sáu bảy phút, từ xa bạn đã thấy mái nhà Asano, tinh thần phấn chấn, tăng tốc bước chân.】</p>
+<p>【Trong tiếng chuông cửa êm tai, bạn chờ gương mặt quen thuộc hiện ra sau cánh cửa. Asano Nao đã đưa chìa khóa nhà cho bạn, nhưng bạn không bao giờ dùng, bạn thích nhìn cô rụt rè mở cánh cửa he hé, rồi bạn chui qua khe cửa, ôm lấy cô.】</p>
+<p>【Tiếng bước chân mãi không xuất hiện, cánh cửa mãi không mở. Bạn dùng chìa khóa mở cửa, ném ba lô xuống nền tiền sảnh, đá giày ra, bước lên sàn, nhanh chóng vào phòng khách.】</p>
+<p>【Asano Nao không ở phòng khách, không ở bếp, không ở phòng ngủ tầng một và tầng hai, nhà vệ sinh và phòng tắm cũng không có.】</p>
+<p>【Bạn nhắn LINE cho cô, gọi điện thoại, đều không có hồi âm.】</p>
+<p>【Buộc bản thân bình tĩnh, bạn tìm lại căn nhà một lượt, quần áo và đồ dùng sinh hoạt của Asano Nao không thiếu thứ gì, những món quà bạn tặng cô, trừ chiếc khăn tay, đều nằm trong ngăn tủ dưới gầm giường. Chiếc laptop mà cô luôn gập nắp, đặt trong phòng ngủ hoặc trên bàn ăn, lúc này đang mở, đặt trên chiếc sofa nơi bạn hay nằm mỗi khi vừa về nhà.】</p>
+<p>【Laptop ở trạng thái chờ, bạn vừa chạm vào, màn hình đã sáng, một thư mục mở trên màn hình, bên trong đặt bản thảo của 《NEET》, tiêu đề là——《Tập cuối》.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-031.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-033.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>tàu điện ngầm</b>: (地铁) Cách gọi chung cho tàu điện đô thị, ở Nhật gồm cả tàu điện ngầm và tàu điện nội thị.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
