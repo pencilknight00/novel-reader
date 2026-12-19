@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 97: Mô phỏng kết thúc viên mãn · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 97</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 97: Mô phỏng kết thúc viên mãn</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Khi Mayuri học lớp bốn, bạn và Yuuko từ chức công chức, cả nhà ba người về thành phố Misaki, Mayuri chuyển vào trường tiểu học nữ ở Misaki.】</p>
+<p>【Sau khi con gái mở lòng, cô bé dính bạn và Yuuko rất dữ, bạn và Yuuko đều hơi phiền cô.】</p>
+<p>【Bạn đưa cô đi gặp Asano Nao và Senju Kazumi, hai người mẹ nuôi này chung sống rất hòa hợp với Mayuri, thế là, mỗi cuối tuần, bạn đều ném Mayuri cho họ.】</p>
+<p>Nhìn giao diện mô phỏng, Minami Yuuki thầm kêu "giỏi thật".</p>
+<p>Trước đó con gái không ở bên cạnh, nghĩ đủ cách để con gái trở về, giờ con gái ở bên rồi, lại chê con gái phiền.</p>
+<p>【Bạn về Misaki, ngoài muốn để con gái có thêm tình thương của hai người mẹ, còn vì Yuuko. Sống ở Misaki, Honoka có thể thường đến nhà bạn.】</p>
+<p>【Bạn lại ôn thi công chức, thi đỗ chức vụ giáo dục ở thành phố Misaki.】</p>
+<p>【Năng lực, tình thương và ngoại hình xuất chúng của bạn khiến bạn như cá gặp nước trong công việc, nhanh chóng được cấp trên đánh giá cao, được trọng dụng, đường thăng tiến của bạn thuận buồm xuôi gió, bạn bắt đầu quen các nghị sĩ.】</p>
+<p>【Năm bạn 39 tuổi, nghị sĩ Shimada rất có ảnh hưởng trong ngành giáo dục hỏi bạn, có sẵn lòng ly hôn vợ hiện tại, cưới con gái ông không, bạn từ chối. Con đường thăng tiến của bạn trong hệ thống giáo dục vì thế bị cắt ngang.】</p>
+<p>【Cùng năm, nghị sĩ Ichinose ném cành ô liu cho bạn, mời bạn làm mưu sĩ của ông, giúp ông làm việc.】</p>
+<p>【Bạn quyết đoán từ chức ở hệ thống giáo dục, gia nhập gia tộc Ichinose. Ở đó, bạn gặp Ichinose Shiori đã mất liên lạc từ lâu. Điều khiến bạn kinh ngạc là, Ichinose Shiori lại mang dòng máu hoàng thất, giờ cô là <span class="tip" tabindex="0" role="button" data-tip="(门迹) Danh hiệu chức trụ trì của những ngôi chùa mà người đứng đầu xuất thân hoàng tộc hoặc quý tộc cao cấp." data-n="1">monzeki</span> của <span class="tip" tabindex="0" role="button" data-tip="(清显寺) Tên một ngôi chùa trong truyện (hư cấu), gợi nhắc tên &quot;Seiken&quot; trong &quot;Biển phì nhiêu&quot; của Mishima." data-n="2">chùa Seikenji</span>.】</p>
+<p>【Ichinose Shiori sống bên đèn xanh Phật cổ nói chuyện nhẹ nhàng với bạn về quá khứ, rồi hai người không liên lạc nữa.】</p>
+<p>【Ở nhà Ichinose, bạn học được nhiều kỹ năng chính trị, biết nhiều chuyện bí mật. Bạn nhanh chóng nổi bật trong đám mưu sĩ, trở thành cánh tay trái tay phải của nghị sĩ Ichinose.】</p>
+<p>【Năm bạn 47 tuổi, nghị sĩ Ichinose trở thành Thứ trưởng Bộ Nội vụ và Truyền thông, bạn thành thư ký của ông, lần đầu bạn tiếp cận trung tâm chính trị Nhật Bản.】</p>
+<p>【Tám năm sau, nghị sĩ Ichinose thăng làm Bộ trưởng Nội vụ và Truyền thông, bạn được sự ủng hộ của nhà Ichinose, trúng cử Hạ nghị sĩ.】</p>
+<p>【71 tuổi, bạn ở tuổi cao đảm nhận Thứ trưởng Bộ Giáo dục, Văn hóa, Thể thao, Khoa học và Công nghệ, sau khi Bộ trưởng Bộ Giáo dục từ chức vì scandal, bạn thăng làm Bộ trưởng, vào nội các.】</p>
+<p>【Với sự giúp đỡ của phe Ichinose, trong Bộ Giáo dục, bạn làm suy yếu mạnh thế lực của nghị sĩ Shimada từng đắc tội bạn.】</p>
+<p>【85 tuổi, bạn đã đảm nhiệm nhiều chức vụ quan trọng, tuyên bố không tranh cử nữa, rút lui khỏi chính trường.】</p>
+<p>【Quá trình tham gia chính trị của bạn có thể gọi là huyền thoại bình dân trỗi dậy, không scandal nào của bạn càng thành tiêu chuẩn của sự thanh liêm, nhiều người trẻ lấy bạn làm gương.】</p>
+<p>【Bạn không hứng thú với danh tiếng bên ngoài, những ngày nghỉ hưu, mỗi ngày bạn cùng Yuuko tham quan khắp nơi. Vì tuổi cao, hai bạn không thể du sơn ngoạn thủy, điều này làm bạn hơi tiếc.】</p>
+<p>【Bố mất năm bạn 77 tuổi, mẹ hai năm sau cũng rời cõi đời. Họ sống lâu hơn trước, bạn nắm quyền thế đã cho họ sự chăm sóc y tế hàng đầu.】</p>
+<p>【Honoka và Nakajima Youhei lần lượt qua đời năm bạn 68 tuổi, họ từ chối trải qua tuổi già trong bệnh viện.】</p>
+<p>【Mayuri đổi quốc tịch sang một nước Bắc Âu năm bạn 53 tuổi, kết hôn với Senju Kazumi.】</p>
+<p>"……?"</p>
+<p>Minami Yuuki đang yên bình xem tuổi già trong cuộc đời mô phỏng, không ngờ nhảy ra tin nổ thế này!</p>
+<p>Cô con gái này làm sao vậy? Tại sao lại kết hôn với Kazumi!</p>
+<p>Đó là bạn của bố con đấy!</p>
+<p>Còn Senju Kazumi nữa, lại ra tay với con gái của bạn tốt!</p>
+<p>Cậu đối được với tình bạn nhiều năm của chúng ta không!</p>
+<p>Cậu bóp sống mũi, tâm trạng phức tạp.</p>
+<p>Thôi, Mayuri và Kazumi đều là người nhà, phì nhiêu không chảy ra ruộng người ngoài, chắc coi là chuyện tốt.</p>
+<p>Nhắc mới nhớ, trước đó Miu cũng như vậy, Rikka thì vì chữ mô phỏng nhắc không nhiều nên không chắc. Một cô con gái có thể nói là trùng hợp, giờ lại thêm một Mayuri… là vấn đề huyết thống sao?</p>
+<p>Asano Nao và Ibuki Yuuko, đều giấu gen như vậy!</p>
+<p>Không ngờ các người lại là những người phụ nữ thế này!</p>
+<p>Minami Yuuki chẳng chút phản tư bản thân, cậu tiếp tục xem giao diện mô phỏng.</p>
+<p>【Sau hôn nhân, họ không rời nhà Asano, vẫn sống cùng Asano Nao.】</p>
+<p>【Bạn là người cởi mở, Yuuko không quan tâm thế tục, hai bạn đều không can thiệp cuộc sống của con gái, và chúc họ hạnh phúc vui vẻ.】</p>
+<p>【Asano Nao mất năm 96 tuổi, Senju Kazumi mất năm 97 tuổi, Minami Yuuko mất năm 101 tuổi, bạn mất năm 101 tuổi.】</p>
+<p>【Mayuri lần lượt tổ chức tang lễ cho mọi người, cô viết một cuốn hồi ký, nhớ lại cuộc đời mình, nhớ lại mọi người.】</p>
+<p>【Mô phỏng kết thúc】</p>
+<p>Kết thúc rồi.</p>
+<p>Minami Yuuki thở dài, rời giường.</p>
+<p>Ngoài cửa sổ, ráng chiều rực rỡ, mặt trời lặn trông to hơn ban ngày, ở giữa hai tòa nhà cao xa xa lộ một góc cam đỏ, sắp chìm xuống đường chân trời.</p>
+<p>【Tổng kết lần này】</p>
+<p>【Điểm số: 93】</p>
+<p>【Giai đoạn đã trải qua: Giai đoạn theo đuổi, Giai đoạn yêu say đắm, Giai đoạn ấm áp】</p>
+<p>【Lời bình: Bạn gỡ nút thắt trong lòng cô, để cô từ hành động yêu cảm nhận sự tồn tại của tình yêu, lại để cô từ sự trở về của tình yêu, xoa dịu vết thương của trái tim, hai bạn trải qua một đời mỹ mãn. Trước khi chết, bạn mang chút tiếc nuối nhẹ, tiếc bạn không thể tham gia cạnh tranh chức Thủ tướng nội các.】</p>
+<p>【Phần thưởng: Bạn nhận được [Điểm kỹ năng*1]】</p>
+<p>Minami Yuuki chậc một tiếng, Thủ tướng nội các Nhật Bản chính là thủ tướng thông thường, lần này mình đúng là chí hướng cao xa.</p>
+<p>Nhắc mới nhớ, trước đó 80 điểm thưởng cơ hội Trích xuất kỹ năng, có nên trích kinh nghiệm chính trị của đời này không?</p>
+<p>Vấn đề này lóe trong đầu Minami Yuuki rồi biến mất, so với cơ hội Trích xuất kỹ năng, cậu coi trọng hơn cơ hội mô phỏng tự do cùng được thưởng ở mốc 80 điểm.</p>
+<p>Ngoài ra, còn có——phần thưởng 90 điểm.</p>
+<p>Cậu sốt ruột xem tiếp, quả nhiên, chỉ cần đạt 90 điểm sẽ nhận được phim trong mơ.</p>
+<p>【Bạn đã hoàn thành một cuộc đời viên mãn (điểm số từ 90 trở lên)】</p>
+<p>【Bạn nhận được [Điểm kỹ năng*1]】</p>
+<p>【Bạn nhận được một phần thưởng bí ẩn】</p>
+<p>【Có nhận phần thưởng bí ẩn không?】</p>
+<p>【Xin lưu ý, phần thưởng bí ẩn sẽ được kích hoạt trong giấc ngủ của bạn】</p>
+<p>Minami Yuuki nhấp không, sắp đến bữa tối, ăn xong rồi nhận.</p>
+<p>Trời dần tối, thời gian đã không sớm, cậu vuốt ngón tay, định vuốt tắt giao diện mô phỏng, lại phát hiện một khung thông báo nữa bật ra.</p>
+<p>【Phát hiện bạn đã hoàn thành hai cuộc đời viên mãn, mở mục đổi đồ lưu niệm】</p>
+<p>Đồ lưu niệm?</p>
+<p>Minami Yuuki nhấp vào, đó là giao diện như danh mục hàng hóa điện tử.</p>
+<p>【Ảnh Yuuko (có thể tự chọn cảnh đã xảy ra trong cuộc đời mô phỏng): 3 lượt mô phỏng】</p>
+<p>【Ảnh Nao (……): 3 lượt mô phỏng】</p>
+<p>【Ảnh Miu: 5 lượt mô phỏng】</p>
+<p>【Ảnh Mayuri: 5 lượt mô phỏng】</p>
+<p>【Ảnh Rikka: 5 lượt mô phỏng】</p>
+<p>【Ảnh nhiều người: 50 lượt mô phỏng】</p>
+<p>Nhìn những tấm ảnh này, phản ứng đầu tiên của Minami Yuuki là vui mừng, tuy trong phim trong mơ cậu có thể thấy vợ con, nhưng quả nhiên ảnh chạm được ngoài đời vẫn hợp để ngắm hơn.</p>
+<p>Rồi, cậu thấy giá ghi sau mỗi tấm ảnh.</p>
+<p>Gian thương!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-096.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-098.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>monzeki</b>: (门迹) Danh hiệu chức trụ trì của những ngôi chùa mà người đứng đầu xuất thân hoàng tộc hoặc quý tộc cao cấp.</li>
+    <li id="n2"><b>chùa Seikenji</b>: (清显寺) Tên một ngôi chùa trong truyện (hư cấu), gợi nhắc tên "Seiken" trong "Biển phì nhiêu" của Mishima.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
