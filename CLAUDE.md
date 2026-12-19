@@ -14,6 +14,13 @@ Truyện hiện tại: 恋爱要在模拟后 (尺间萤火) → "Mô phỏng xon
 
 Dán nhiều chương một lúc: dịch **tuần tự** từng chương, không chia cho subagent (ưu tiên văn phong nhất quán), build + push một lần ở cuối.
 
+## Lấy chương tự động (69shuba)
+- Nguồn: https://www.69shuba.com/book/46074/ (mục lục). Chương 19 = https://www.69shuba.com/txt/46074/30830027; link chương kế lấy từ nút "下一章".
+- WebFetch/curl bị 403. Dùng Playwright nối vào Chrome của người dùng qua CDP: người dùng mở
+  `open -na "Google Chrome" --args --remote-debugging-port=9222 --user-data-dir="$HOME/.chrome-novel"` (profile riêng, giữ lại; hiện không cần VPN), vào được trang là xong.
+- Cài `playwright-core` trong thư mục scratchpad (không cài vào repo), `chromium.connectOverCDP('http://localhost:9222')`, tab có `69shuba`, `goto(url)`, `waitForSelector('.txtnav')`, lấy `innerText('.txtnav')`. Chỉ đụng tab 69shuba.
+- Kiểm tra có "(本章完)" ở cuối trước khi dịch; thiếu thì báo, không dịch bản thiếu. Dịch từng chương một theo quy trình trên.
+
 ## Cấu trúc
 - `src/chuong-XXX.txt`: bản dịch (nguồn sự thật). Sửa câu chữ ở đây rồi build lại.
 - `template.html`: giao diện trang đọc (cài đặt nền/phông/cỡ chữ, thanh tiến độ, tooltip chú thích, phím ←/→).
