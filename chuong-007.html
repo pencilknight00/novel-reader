@@ -80,6 +80,16 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 .sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
 .val{min-width:44px;text-align:center}
 
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
 #totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
 #totop.show{opacity:1;pointer-events:auto}
@@ -145,7 +155,7 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>【Thành tích học kỳ hai của bạn ở mức trung bình kém trong lớp, bố mẹ yên tâm rồi.】</p>
 <p>【Sau khi tốt nghiệp, bạn vào một trường đại học bình thường.】</p>
 <p>【Không còn Asano Nao giám sát, không còn lý do để học, bạn nhanh chóng bỏ đại học, dọn hẳn vào nhà Asano. Bà Tanaka đoán không sai, Asano Nao có một khoản tiền tiết kiệm lớn, chi tiêu dè sẻn một chút thì đủ để hai người sống phóng khoáng cả đời.】</p>
-<p>【Năm 22 tuổi, bạn và Asano Nao nộp đơn đăng ký kết hôn, trở thành vợ chồng. Không có hôn lễ, chỉ có một bữa tối gia đình bình thường. Người tham dự bữa tối chỉ có bố mẹ và em gái bạn, cùng bà nội của Asano Nao.】</p>
+<p>【Năm 22 tuổi, bạn và Asano Nao <span class="tip" tabindex="0" role="button" data-tip="Ở Nhật, kết hôn chỉ cần nộp đơn (婚姻届) ở cơ quan hành chính, nên có thể thành vợ chồng mà không tổ chức hôn lễ." data-n="1">nộp đơn đăng ký kết hôn</span>, trở thành vợ chồng. Không có hôn lễ, chỉ có một bữa tối gia đình bình thường. Người tham dự bữa tối chỉ có bố mẹ và em gái bạn, cùng bà nội của Asano Nao.】</p>
 <p>【Lẽ ra phải là một ngày vui, vậy mà chẳng có mấy không khí hân hoan. Bố mẹ bạn không ưa Asano Nao, chê cô là NEET. Họ lờ mờ nhận ra, nguyên nhân thành tích cấp ba của bạn sa sút, nguyên nhân bạn bỏ đại học, đều là vì Asano Nao. Điều này khiến họ càng có thành kiến lớn hơn với cô.】</p>
 <p>【Trước khi cưới, họ đã nói với bạn rất nhiều lần, mong bạn về lại tỉnh Ino, cưới một người con gái bình thường. Bạn kiên quyết từ chối họ.】</p>
 <p>【Em gái cũng không ưa người chị dâu này. Em không có ý kiến gì với bản thân Asano Nao, nhưng rất phẫn nộ vì cô đã làm hư anh trai mình.】</p>
@@ -211,12 +221,11 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <section class="notes">
   <h2>Ghi chú của người dịch</h2>
   <ul>
-    <li>Xưng hô: sau khi thành vợ chồng, đổi sang "anh – em" thay cho "em – chị" lúc mới quen.</li>
-    <li>Bản gốc có một chỗ viết nhầm tên thành "浅野加奈" (Asano Kana), bản dịch đã sửa lại thành Asano Nao.</li>
-    <li>Ở Nhật, kết hôn chỉ cần nộp đơn đăng ký (婚姻届) ở cơ quan hành chính, nên có thể thành vợ chồng mà không tổ chức hôn lễ.</li>
+    <li id="n1"><b>nộp đơn đăng ký kết hôn</b>: Ở Nhật, kết hôn chỉ cần nộp đơn (婚姻届) ở cơ quan hành chính, nên có thể thành vợ chồng mà không tổ chức hôn lễ.</li>
   </ul>
 </section>
 
+<div id="tipbox" role="tooltip"></div>
 <button id="totop" aria-label="Lên đầu trang">↑</button>
 
 <script>
@@ -279,6 +288,33 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
     try { localStorage.setItem(POS, y); } catch (e) {}
   }
   addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
   // ← → to change chapter
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;

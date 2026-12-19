@@ -80,6 +80,16 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 .sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
 .val{min-width:44px;text-align:center}
 
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
 #totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
 #totop.show{opacity:1;pointer-events:auto}
@@ -200,7 +210,7 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>Thói quen ăn uống của Nhật khác ở quê nhà kiếp trước của cậu rất nhiều, điểm khác biệt lớn nhất là — bữa sáng họ ăn cơm trắng.</p>
 <p>Trên bàn chính là một bữa sáng kiểu Nhật kinh điển.</p>
 <p>Cơm trắng, cá nướng, trứng cuộn dày, dưa chuột muối, canh miso đậu phụ.</p>
-<p>"Em xin phép ăn đây." Cậu cầm đũa lên.</p>
+<p>"<span class="tip" tabindex="0" role="button" data-tip="(いただきます, itadakimasu) Câu người Nhật nói trước bữa ăn." data-n="1">Em xin phép ăn đây</span>." Cậu cầm đũa lên.</p>
 <p>Asano Nao vội vàng cầm bát đũa theo. Ngoài bà ra, đã nhiều năm rồi cô chưa ngồi chung bàn ăn với ai. Nhìn Minami Yuuki ăn ngon lành, cô thấy ánh nắng chiếu qua cửa sổ cũng không còn gay gắt đến thế.</p>
 <p>Sự ấm áp ấy kéo dài được vài giây thì bị một thứ cảm xúc khác thế chỗ.</p>
 <p>Dáng ăn của Yuuki-chan tao nhã quá! Tiếng "rộp" khi cắn dưa chuột ngầu quá, chỗ lõm trên ngón tay kẹp đũa ngầu quá, yết hầu chuyển động khi nuốt ngầu quá!</p>
@@ -219,12 +229,11 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <section class="notes">
   <h2>Ghi chú của người dịch</h2>
   <ul>
-    <li>"Chứng nào tật nấy" (死性不改): bản tính khó dời, sửa mãi không được.</li>
-    <li>"Itadakimasu" (我开动了) được dịch là "Em xin phép ăn đây", câu người Nhật nói trước bữa ăn.</li>
-    <li>Bản gốc viết "khác với trong nước" (与国内差别很大), tức so với Trung Quốc, quê kiếp trước của nhân vật. Bản dịch để là "quê nhà kiếp trước".</li>
+    <li id="n1"><b>Em xin phép ăn đây</b>: (いただきます, itadakimasu) Câu người Nhật nói trước bữa ăn.</li>
   </ul>
 </section>
 
+<div id="tipbox" role="tooltip"></div>
 <button id="totop" aria-label="Lên đầu trang">↑</button>
 
 <script>
@@ -287,6 +296,33 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
     try { localStorage.setItem(POS, y); } catch (e) {}
   }
   addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
   // ← → to change chapter
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;

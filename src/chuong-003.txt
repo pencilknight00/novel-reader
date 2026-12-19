@@ -60,6 +60,5 @@ Cậu đưa tay, nhấn 2.
 【Bạn giả vờ hoảng sợ, viện cớ chưa làm xong bài tập rồi chuồn khỏi công viên. Bà Tanaka rất hối hận, cho rằng mình đã quá vội vàng.】
 
 ## Ghi chú
-- Tanaka Mako (田中真子): người hàng xóm sống cạnh nhà Asano. Người kể gọi là "bà Tanaka" (田中太太, cách gọi phụ nữ đã có chồng theo họ chồng), còn trong lời thoại Yuuki gọi "chị Tanaka" cho hợp với tuổi chưa tới ba mươi.
-- NEET / dân ru rú trong nhà (尼特族 / 家里蹲): người không đi học, không đi làm, cũng không học nghề, chỉ ở nhà.
-- "Mấy chục triệu yên": nguyên tác quy đổi ra nhân dân tệ (khoảng vài triệu tệ). Bản dịch đổi sang tiền Việt cho dễ hình dung.
+- NEET :: Người không đi học, không đi làm, cũng không học nghề (Not in Education, Employment or Training).
+- đổi ra tiền Việt :: Nguyên tác quy đổi ra nhân dân tệ (khoảng vài triệu tệ); bản dịch đổi sang tiền Việt cho dễ hình dung.

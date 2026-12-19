@@ -71,6 +71,4 @@ Muốn dùng máy quay quay lại quá.
 Đặt máy quay ở góc nào thì vừa đảm bảo nét, vừa quay lén được nhỉ?
 
 ## Ghi chú
-- "Chứng nào tật nấy" (死性不改): bản tính khó dời, sửa mãi không được.
-- "Itadakimasu" (我开动了) được dịch là "Em xin phép ăn đây", câu người Nhật nói trước bữa ăn.
-- Bản gốc viết "khác với trong nước" (与国内差别很大), tức so với Trung Quốc, quê kiếp trước của nhân vật. Bản dịch để là "quê nhà kiếp trước".
+- Em xin phép ăn đây :: (いただきます, itadakimasu) Câu người Nhật nói trước bữa ăn.

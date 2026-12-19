@@ -92,6 +92,6 @@ Cậu chọn lựa chọn bình thường nhất, lựa chọn 3.
 【Bạn bấm chuông cửa nhà Asano.】
 
 ## Ghi chú
-- "Đọc không khí" (空気を読む): thành ngữ tiếng Nhật, chỉ khả năng hiểu ý người khác mà không cần nói ra.
-- "Công lược" (攻略): thuật ngữ game, chỉ việc chinh phục một nhân vật hay một màn chơi. Trong truyện tình cảm nghĩa là cưa đổ đối tượng.
-- "Kiểm duyệt… à không, cảnh sát": tác giả đùa về việc truyện mạng Trung Quốc bị kiểm duyệt nếu có nội dung phạm tội.
+- đọc không khí :: (空気を読む) Thành ngữ Nhật: hiểu ý người khác mà không cần nói ra.
+- công lược :: (攻略) Thuật ngữ game, chỉ việc chinh phục một màn chơi hay một nhân vật; trong truyện tình cảm là cưa đổ đối tượng.
+- kiểm duyệt… à không, cảnh sát :: Tác giả đùa về việc truyện mạng Trung Quốc bị kiểm duyệt nếu có nội dung phạm tội.

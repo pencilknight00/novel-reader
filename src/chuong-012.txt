@@ -93,5 +93,4 @@ Trình Mô Phỏng Tình Yêu, khởi động!
 Cố gắng dùng hai lượt mô phỏng còn lại đánh ra một cái Happy End!
 
 ## Ghi chú
-- "Bỏ của chạy người" (破财免灾): chịu mất tiền để tránh tai họa.
-- "Lấy độc trị độc" (以毒攻毒) ở chương trước: Nao quên mất nỗi sợ ánh sáng vì còn bận ngượng khi bị Yuuki chạm vào.
+- bỏ của chạy người :: (破财免灾) Chịu mất tiền để tránh tai họa.

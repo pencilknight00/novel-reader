@@ -80,6 +80,16 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 .sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
 .val{min-width:44px;text-align:center}
 
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
 #totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
 #totop.show{opacity:1;pointer-events:auto}
@@ -171,7 +181,7 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>"Chị có đang nghe em nói không đấy?"</p>
 <p>"Có." Asano Nao rất muốn trả lời Minami Yuuki thật to, nhưng bộ não quá nhiệt cùng dây thanh quản đã lâu không dùng tới chỉ có thể phát ra tiếng nhỏ xíu.</p>
 <p>"Vậy chị không mở cửa là vì ghét em à?" Minami Yuuki hỏi dồn.</p>
-<p>Đương nhiên là không! Asano Nao gào lên trong lòng. Câu hỏi của thiếu niên như một con dao đâm vào tim cô, làm sao cô có thể ghét cậu được chứ? Đây đúng là nỗi oan tháng sáu tuyết rơi mà!</p>
+<p>Đương nhiên là không! Asano Nao gào lên trong lòng. Câu hỏi của thiếu niên như một con dao đâm vào tim cô, làm sao cô có thể ghét cậu được chứ? Đây đúng là <span class="tip" tabindex="0" role="button" data-tip="(六月飘雪) Điển tích Đậu Nga bị xử oan, trời đổ tuyết giữa tháng sáu, chỉ nỗi oan tày trời." data-n="1">nỗi oan tháng sáu tuyết rơi</span> mà!</p>
 <p>Cô muốn thanh minh cho mình, nhưng chỉ riêng việc giữ được lý trí trước mặt thiếu niên đã ngốn sạch toàn bộ năng lực tính toán của não bộ, cô hoàn toàn không nói nổi thành lời.</p>
 <p>Trong lòng cô sốt ruột, càng sốt ruột lại càng không mở miệng bình thường được.</p>
 <p>Toi rồi! Cô nhận ra mình đã im lặng rất lâu. Cô cúi gằm đầu, từ góc độ của cô chỉ có thể nhìn thấy đôi chân thiếu niên.</p>
@@ -198,7 +208,7 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>Minami Yuuki giả làm một thiếu niên vui vẻ cởi mở, xin đồ Asano Nao mà chẳng chút khoảng cách.</p>
 <p>Đây là chiến lược tấn công của cậu. Cậu không chỉ chuyên nghiệp khi làm con mồi, mà làm thợ săn cũng chuyên nghiệp không kém!</p>
 <p>Nhớ năm xưa, khi cậu còn ở Trái Đất… thôi, chuyện cũ không nhắc cũng được.</p>
-<p>Phương án lần này của cậu là đóng vai một mỹ thiếu niên mê ACGN, vì túi tiền eo hẹp nên tìm bà chị NEET hàng xóm mượn lương thực tinh thần, qua qua lại lại, phát triển quan hệ!</p>
+<p>Phương án lần này của cậu là đóng vai một mỹ thiếu niên mê <span class="tip" tabindex="0" role="button" data-tip="Anime, Comic, Game, Novel: anime, truyện tranh, game và tiểu thuyết." data-n="2">ACGN</span>, vì túi tiền eo hẹp nên tìm bà chị NEET hàng xóm mượn lương thực tinh thần, qua qua lại lại, phát triển quan hệ!</p>
 <p>Thật ra cũng chẳng hẳn là đóng vai. Cậu đúng là có hứng thú với ACGN, cũng có hứng thú với Asano Nao. Asano Nao là nữ giới chất lượng cao được trình mô phỏng công nhận, rốt cuộc là chất lượng cao tới mức nào đây?</p>
 <p>Asano Nao đã bình tĩnh hơn một chút. Thái độ chẳng hề khách sáo của Minami Yuuki ngược lại khiến cô thấy dễ chịu.</p>
 <p>Cô chống tay xuống sàn, đứng dậy.</p>
@@ -228,13 +238,12 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <section class="notes">
   <h2>Ghi chú của người dịch</h2>
   <ul>
-    <li>NEET (尼特族): người không đi học, không đi làm, không học nghề (Not in Education, Employment or Training).</li>
-    <li>"Nỗi oan tháng sáu tuyết rơi" (六月飘雪): điển tích Đậu Nga bị xử oan, trời đổ tuyết giữa tháng sáu, chỉ nỗi oan tày trời.</li>
-    <li>ACGN: Anime, Comic, Game, Novel, tức anime, truyện tranh, game và tiểu thuyết.</li>
-    <li>Xưng hô: Yuuki gọi Nao là "chị" (姐姐) và xưng "em", cố ý tỏ ra là cậu em hàng xóm vô tư; Nao gọi Yuuki là "cậu".</li>
+    <li id="n1"><b>nỗi oan tháng sáu tuyết rơi</b>: (六月飘雪) Điển tích Đậu Nga bị xử oan, trời đổ tuyết giữa tháng sáu, chỉ nỗi oan tày trời.</li>
+    <li id="n2"><b>ACGN</b>: Anime, Comic, Game, Novel: anime, truyện tranh, game và tiểu thuyết.</li>
   </ul>
 </section>
 
+<div id="tipbox" role="tooltip"></div>
 <button id="totop" aria-label="Lên đầu trang">↑</button>
 
 <script>
@@ -297,6 +306,33 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
     try { localStorage.setItem(POS, y); } catch (e) {}
   }
   addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
   // ← → to change chapter
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;

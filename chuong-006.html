@@ -80,6 +80,16 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 .sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
 .val{min-width:44px;text-align:center}
 
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
 #totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
 #totop.show{opacity:1;pointer-events:auto}
@@ -180,12 +190,12 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>【Trong bài kiểm tra nhỏ trên lớp, bạn chật vật lắm mới được điểm vừa đủ qua.】</p>
 <p>【Cầm bài kiểm tra, bạn có chút lo âu. Bạn hiểu rằng truyện tranh và game đã ảnh hưởng tới bạn, nhưng chúng lại là sợi dây nối bạn với Asano Nao.】</p>
 <p>【Sau khi suy nghĩ nghiêm túc, bạn chọn…】</p>
-<p>【1. Hừ, học hành chăm chỉ cũng chỉ để làm trâu ngựa cho bọn tư bản thôi, mấy tiết này không nghe cũng được!】</p>
+<p>【1. Hừ, học hành chăm chỉ cũng chỉ để làm <span class="tip" tabindex="0" role="button" data-tip="(社畜, shachiku) Dân công sở bị bóc lột như súc vật." data-n="1">trâu ngựa cho bọn tư bản</span> thôi, mấy tiết này không nghe cũng được!】</p>
 <p>【2. Người đàn bà đáng chết, làm loạn tâm cảnh của ta, từ hôm nay trở đi, ta với ngươi ân đoạn nghĩa tuyệt!】</p>
 <p>【3. Vậy mà vẫn qua môn được này, chẳng phải siêu đỉnh sao? Qua môn vạn tuế!】</p>
 <p>【4. Mô phỏng tự do】</p>
 <p>"Quả nhiên, lựa chọn lúc trước đã trực tiếp ảnh hưởng tới hướng đi cuộc đời mình trong mô phỏng." Minami Yuuki thở dài.</p>
-<p>Cá và tay gấu không thể có cả hai. Chọn một thứ, ắt phải bỏ đi vài thứ.</p>
+<p><span class="tip" tabindex="0" role="button" data-tip="Câu của Mạnh Tử: hai điều tốt không thể có cùng lúc." data-n="2">Cá và tay gấu không thể có cả hai</span>. Chọn một thứ, ắt phải bỏ đi vài thứ.</p>
 <p>Cậu cũng từng nghĩ, liệu có thể mượn truyện tranh với game của Asano Nao rồi chỉ giả vờ là đã đọc, thực ra dành thời gian để học không.</p>
 <p>Chị tưởng em đang đọc truyện chơi game, thật ra em đang chăm chỉ học bài đó!</p>
 <p>Nhưng một khi đã phát triển tới mức yêu đương với Asano Nao, chuyện này nhất định sẽ bại lộ.</p>
@@ -208,7 +218,7 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>【Bạn giải thích với cô lý do mình biến mất, cô tha thứ cho việc bạn không từ mà biệt. Quan hệ giữa hai người trở lại như xưa, lại còn sâu đậm hơn nhờ lần xa cách ngắn ngủi này.】</p>
 <p>【Asano Nao nghiêng người tránh sang, mời bạn vào nhà, để bạn tự chọn truyện tranh và game.】</p>
 <p>【Bạn và Asano Nao ở trong nhà chọn truyện tranh suốt một đêm. Quan hệ của hai người tiến thêm một bước.】</p>
-<p>【Bạn đã hiểu vì sao Asano Nao được đánh giá là nữ giới chất lượng cao. Sau cặp kính dày cộp là đôi mắt đầy mê hoặc, bên trong bộ đồ thể thao rộng thùng thình là một cơ thể khiến người ta vui đến quên cả lối về.】</p>
+<p>【Bạn đã hiểu vì sao Asano Nao được đánh giá là nữ giới chất lượng cao. Sau cặp kính dày cộp là đôi mắt đầy mê hoặc, bên trong bộ đồ thể thao rộng thùng thình là một cơ thể khiến người ta <span class="tip" tabindex="0" role="button" data-tip="(乐不思蜀) Điển tích Lưu Thiện sang Tấn mải vui quên cả nước Thục." data-n="3">vui đến quên cả lối về</span>.】</p>
 <p>【Bạn dọn vào ở nhà Asano.】</p>
 <p class="end">— Hết chương —</p>
   </article>
@@ -223,12 +233,13 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <section class="notes">
   <h2>Ghi chú của người dịch</h2>
   <ul>
-    <li>"Trâu ngựa cho tư bản" (社畜): dân công sở bị bóc lột như súc vật, chữ gốc tiếng Nhật là shachiku.</li>
-    <li>"Cá và tay gấu không thể có cả hai" (鱼与熊掌不可得兼): câu của Mạnh Tử, nghĩa là hai điều tốt không thể có cùng lúc.</li>
-    <li>"Vui đến quên cả lối về" (乐不思蜀): điển tích Lưu Thiện sang Tấn mải vui quên cả nước Thục.</li>
+    <li id="n1"><b>trâu ngựa cho bọn tư bản</b>: (社畜, shachiku) Dân công sở bị bóc lột như súc vật.</li>
+    <li id="n2"><b>Cá và tay gấu không thể có cả hai</b>: Câu của Mạnh Tử: hai điều tốt không thể có cùng lúc.</li>
+    <li id="n3"><b>vui đến quên cả lối về</b>: (乐不思蜀) Điển tích Lưu Thiện sang Tấn mải vui quên cả nước Thục.</li>
   </ul>
 </section>
 
+<div id="tipbox" role="tooltip"></div>
 <button id="totop" aria-label="Lên đầu trang">↑</button>
 
 <script>
@@ -291,6 +302,33 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
     try { localStorage.setItem(POS, y); } catch (e) {}
   }
   addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
   // ← → to change chapter
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;

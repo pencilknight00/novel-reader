@@ -102,6 +102,5 @@ Lúc nãy lẽ ra phải lấy máy ghi âm ra thu lại mới phải!
 Mong chờ đan xen với hoài nghi bản thân, khiến cô vừa vui mừng, lại vừa lo âu.
 
 ## Ghi chú
-- Dogeza (土下座, bản gốc viết nhầm là 士下座): quỳ rạp, trán chạm đất, cách xin lỗi hoặc cầu xin hạ mình nhất ở Nhật.
-- "-chan" (酱): hậu tố thân mật trong tiếng Nhật. Nao gọi thầm "Yuuki-chan" trong lòng.
-- Xưng hô: Yuuki gọi Nao là "chị", xưng "em"; Nao vì quá sợ nên xưng "tôi", gọi Yuuki là "cậu".
+- dogeza :: (土下座) Quỳ rạp, trán chạm đất, cách xin lỗi hay cầu xin hạ mình nhất ở Nhật. Bản gốc viết nhầm là 士下座.
+- Yuuki-chan :: "-chan": hậu tố thân mật trong tiếng Nhật, dùng cho trẻ nhỏ hoặc người rất thân.

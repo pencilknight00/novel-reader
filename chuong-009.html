@@ -80,6 +80,16 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 .sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
 .val{min-width:44px;text-align:center}
 
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
 #totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
 #totop.show{opacity:1;pointer-events:auto}
@@ -170,7 +180,7 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>Hết cách rồi, đây là yêu cầu của trình mô phỏng. Trong bốn người có thể mô phỏng hiện giờ, Asano Nao ngoài đời còn chưa gặp mặt, hai cô em họ Minami Ruri và Minami Kobato thì không thân lắm, chỉ có em gái ruột Minami Kokoa là nghe lời cậu.</p>
 <p>Muốn có quà để mở khóa lượt mô phỏng thì chỉ còn trông vào Kokoa thôi.</p>
 <p>"Em không thèm. Sao em phải gấp hạc giấy cho anh? Anh chỉ gọi cho em lúc cần nhờ vả thôi à!" Em gái lầm bầm.</p>
-<p>"Đây là lời thỉnh cầu cả đời của anh đấy." Giọng Minami Yuuki đầy thành khẩn, đương nhiên là giả vờ.</p>
+<p>"Đây là <span class="tip" tabindex="0" role="button" data-tip="(一生のお願い) Câu cửa miệng nửa đùa nửa thật của người Nhật, thường dùng khi nhờ việc cỏn con." data-n="1">lời thỉnh cầu cả đời</span> của anh đấy." Giọng Minami Yuuki đầy thành khẩn, đương nhiên là giả vờ.</p>
 <p>"Nói nghiêm trọng thế cơ à! Vậy thì… gấp giúp anh cũng không phải là không được." Thái độ của Minami Kokoa nhanh chóng mềm xuống.</p>
 <p>Trong ấn tượng của con bé, anh trai là một người kín miệng, nghĩ gì nói nấy. Một người kín miệng như vậy mà lại nói ra "lời thỉnh cầu cả đời", con bé tin tám phần, ngờ hai phần, cả người căng thẳng hẳn lên.</p>
 <p>Đáng tiếc, anh trai con bé đã biến thành một thiếu niên thời đại mới mồm mép tép nhảy, rất giỏi dỗ ngọt các cô bé.</p>
@@ -222,14 +232,14 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <p>Minami Yuuki khó hiểu đảo mắt nhìn quanh phòng. Căn hộ nghèo xơ xác, điện thoại máy tính đều không phải đời mới, nguyên chủ đã tiêu tiền vào đâu?</p>
 <p>Cậu lật lại ký ức, rồi rơi vào im lặng.</p>
 <p>Mày vậy mà đem hết tiền sinh hoạt đi donate cho nữ streamer!</p>
-<p>Lại còn là một streamer không lộ mặt, trên màn hình chỉ có một mô hình hoạt hình, một VTuber!</p>
+<p>Lại còn là một streamer không lộ mặt, trên màn hình chỉ có một mô hình hoạt hình, một <span class="tip" tabindex="0" role="button" data-tip="Streamer dùng nhân vật hoạt hình thay cho mặt thật." data-n="2">VTuber</span>!</p>
 <p>Ít nhất cũng phải để lại tiền mua bánh bao chứ! Đến cả NEET như Asano Nao người ta còn biết chi tiêu hợp lý!</p>
 <p>Thảo nào lúc mình vừa xuyên tới, sắc mặt cơ thể này lại tệ như vậy, hóa ra là suy dinh dưỡng!</p>
 <p>Giờ phải làm sao? Nhịn đói chắc chắn là không được. Xin tiền bố mẹ? Hay vay tiền em gái?</p>
 <p>Mới lên Misaki đã gây chuyện, nếu để bố mẹ biết, không chừng sẽ bắt cậu chuyển về quê. Cậu không muốn chấm dứt cuộc sống tự do này.</p>
 <p>Còn vay em gái thì, chưa nói tới chuyện mở lời thế nào, em gái cũng không có thẻ ngân hàng, chẳng lẽ bỏ tiền vào phong bì gửi lên cho cậu?</p>
 <p>Cân nhắc đi cân nhắc lại, Minami Yuuki thở dài.</p>
-<p>Đành phải đi ăn bám thôi.</p>
+<p>Đành phải đi <span class="tip" tabindex="0" role="button" data-tip="(吃软饭, &quot;ăn cơm mềm&quot;) Đàn ông sống nhờ tiền phụ nữ." data-n="3">ăn bám</span> thôi.</p>
 <p>Cậu nhìn về phía nhà Asano.</p>
 <p class="end">— Hết chương —</p>
   </article>
@@ -244,13 +254,13 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 <section class="notes">
   <h2>Ghi chú của người dịch</h2>
   <ul>
-    <li>Minami Kokoa (南心爱): em gái ruột của Yuuki, đang học cấp hai ở quê.</li>
-    <li>"Lời thỉnh cầu cả đời" (一生的请求): câu cửa miệng nửa đùa nửa thật trong tiếng Nhật (一生のお願い), thường dùng khi nhờ việc cỏn con.</li>
-    <li>VTuber (虚拟主播): streamer dùng nhân vật hoạt hình thay cho mặt thật.</li>
-    <li>"Ăn bám" (吃软饭, nghĩa đen "ăn cơm mềm"): đàn ông sống nhờ tiền phụ nữ.</li>
+    <li id="n1"><b>lời thỉnh cầu cả đời</b>: (一生のお願い) Câu cửa miệng nửa đùa nửa thật của người Nhật, thường dùng khi nhờ việc cỏn con.</li>
+    <li id="n2"><b>VTuber</b>: Streamer dùng nhân vật hoạt hình thay cho mặt thật.</li>
+    <li id="n3"><b>ăn bám</b>: (吃软饭, "ăn cơm mềm") Đàn ông sống nhờ tiền phụ nữ.</li>
   </ul>
 </section>
 
+<div id="tipbox" role="tooltip"></div>
 <button id="totop" aria-label="Lên đầu trang">↑</button>
 
 <script>
@@ -313,6 +323,33 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
     try { localStorage.setItem(POS, y); } catch (e) {}
   }
   addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
   // ← → to change chapter
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;

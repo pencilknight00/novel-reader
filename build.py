@@ -2,7 +2,8 @@
 """Build chuong-XXX.html + index.html from src/chuong-XXX.txt using template.html.
 
 src file format: line 1 = chapter title; one paragraph per line;
-optional '## Ghi chú' section with '- ' bullet lines at the end.
+optional '## Ghi chú' section at the end: '- term :: explanation' (tooltip on first
+occurrence of term in the text + listed at the end) or '- text' (listed only).
 """
 import glob, html, os, re
 
@@ -33,12 +34,39 @@ def link(i, cls, label):
         return f'<a class="btn" id="{cls}" href="{chapters[i][0]}.html">{label}</a>'
     return f'<span class="btn">{label}</span>'
 
+def render(body, notes):
+    """Escape paragraphs; wrap the first occurrence of each note term in a tooltip span.
+
+    A note line "term :: explanation" gets a tooltip; a note without "::" is listed at the end only.
+    """
+    paras = [esc(p, quote=False) for p in body]
+    items = []
+    for k, n in enumerate(notes, 1):
+        if " :: " not in n:
+            items.append(f"    <li>{esc(n, quote=False)}</li>")
+            continue
+        term, expl = (x.strip() for x in n.split(" :: ", 1))
+        t = esc(term, quote=False)
+        items.append(f'    <li id="n{k}"><b>{t}</b>: {esc(expl, quote=False)}</li>')
+        for j, p in enumerate(paras):
+            m = re.search(re.escape(t), re.sub(r"<[^>]*>", lambda x: "\0" * len(x.group()), p), re.I)
+            if m:
+                a, z = m.span()
+                paras[j] = (p[:a] + f'<span class="tip" tabindex="0" role="button" data-tip="{esc(expl)}" data-n="{k}">'
+                            + p[a:z] + "</span>" + p[z:])
+                break
+        else:
+            print(f"  ! note term not found in text: {term}")
+    return "\n".join(f"<p>{p}</p>" for p in paras), "\n".join(items)
+
+
 for i, (slug, title, body, notes) in enumerate(chapters):
+    body_html, notes_html = render(body, notes)
     page = (tpl.replace("{{TITLE}}", esc(title))
                .replace("{{SHORT}}", esc(title.split(":")[0]))
                .replace("{{BOOK}}", esc(BOOK))
-               .replace("{{BODY}}", "\n".join(f"<p>{esc(p, quote=False)}</p>" for p in body))
-               .replace("{{NOTES}}", "\n".join(f"    <li>{esc(n, quote=False)}</li>" for n in notes))
+               .replace("{{BODY}}", body_html)
+               .replace("{{NOTES}}", notes_html)
                .replace("{{PREV}}", link(i - 1, "prev", "‹ Chương trước"))
                .replace("{{NEXT}}", link(i + 1, "next", "Chương sau ›")))
     if not notes:
