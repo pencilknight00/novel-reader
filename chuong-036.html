@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 36: Mô phỏng kết thúc, mình đúng là vất vả rồi · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 36</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 36: Mô phỏng kết thúc, mình đúng là vất vả rồi</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Lá thư dừng đột ngột, bên dưới là địa chỉ và số điện thoại liên lạc của bệnh viện.】</p>
+<p>【Bạn chạm vào hai chỗ nhăn ở giữa tờ giấy trắng, đó là dấu vết nước mắt khô đi. Bạn kinh ngạc trước những gì kể trong thư, bạn gấp tờ giấy lại, run rẩy, cẩn thận cho nó vào lại phong bì.】</p>
+<p>【Mặt trời lên cao hơn, mấy bông tuyết trượt khỏi cành cây, gió cuốn chúng lên, đập vào hàng rào.】</p>
+<p>【Bạn đi gặp Yorihime Miu, con gái của bạn và Asano Nao. Cô yếu hơn bạn tưởng tượng, bạn nhờ quan hệ, chuyển cô sang Bệnh viện trực thuộc Đại học Misaki để chẩn đoán sâu hơn, bạn mời các danh y Âu Mỹ cùng bàn bệnh tình. Bạn chỉ có thể làm dịu bớt nỗi đau của cô.】</p>
+<p>【Thi thể Asano Nao được tìm thấy ở nơi cô ở trong làng Iori, tỉnh Yuuhi, bạn và Senju Kazumi tổ chức tang lễ cho cô, tang lễ chỉ có hai người.】</p>
+<p>【Về chuyện Yorihime Miu, Asano Nao tưởng mình giấu được Senju Kazumi, thực ra Senju Kazumi đã sớm đoán ra. Senju Kazumi không ngờ sự cố tình làm ngơ của mình lại gây ra kết quả như vậy, cô xin lỗi bạn, bạn không muốn nhắc lại chuyện cũ.】</p>
+<p>【Senju Kazumi chuyển sự áy náy sang Yorihime Miu, hễ rảnh là cô đi thăm Miu, có khi còn rủ cả con gái Touka. Mỗi tuần bạn đến phòng bệnh một lần, cơ thể Yorihime Miu đã không thể thổi nhạc cụ hơi nữa, bạn dạy cô chơi đàn organ điện tử, chơi guitar.】</p>
+<p>【Bạn và Kazumi không kể chuyện trong thư cho hai đứa con, trái tim yếu ớt của Yorihime Miu không chịu nổi kích thích quá lớn. Để Yorihime Miu không nghi ngờ tình cảm hai người dành cho cô, hai người nói Asano Nao là bạn tốt của họ.】</p>
+<p>【Cuộc đời bạn kết thúc ở tuổi chín mươi, vượt tuổi thọ trung bình của nam giới chín năm, cuộc đời Yorihime Miu kết thúc ở tuổi sáu mươi mốt, ít hơn tuổi thọ trung bình của nữ giới hai mươi sáu năm.】</p>
+<p>【Trước khi chết, bạn có hai điều tiếc nuối, một là Asano Nao, còn lại là âm nhạc. Thành tựu âm nhạc của bạn đáng kinh ngạc, bạn đã đào tạo ra rất nhiều nhạc sĩ nổi tiếng, nhưng bạn không thể bước vào điện đường của bậc đại sư, sánh vai với những nhân vật trong lịch sử, âm nhạc của bạn quá thợ, thiếu cảm xúc, thiếu phong cách riêng nổi bật.】</p>
+<p>【Senju Kazumi qua đời vào năm thứ hai sau khi bạn mất.】</p>
+<p>【Mô phỏng kết thúc】</p>
+<p>Nhìn dòng thông báo kết thúc, Minami Yuuki nằm trên sofa, rất lâu không đứng dậy.</p>
+<p>Cậu đã tìm ra nguyên nhân vì sao sau khi cậu và Asano Nao chia tay, mô phỏng vẫn tiếp tục: vì câu chuyện của họ chưa kết thúc.</p>
+<p>Cậu thà câu chuyện kết thúc ở đó còn hơn. Những cảm xúc phức tạp truyền đến từ cảnh tượng ký ức giờ vẫn quanh quẩn trong đầu cậu, khiến lòng cậu nghẹn ứ.</p>
+<p>Nỗi u uất ấy dần chuyển thành bất bình, khiến cậu <span class="tip" tabindex="0" role="button" data-tip="(怒从心头起，恶向胆边生) Thành ngữ trong truyện cổ: giận quá hóa liều, nảy ra ý định hung hãn." data-n="2">giận bốc lên từ tim, ác sinh từ mật</span>.</p>
+<p>Cậu đứng dậy khỏi sofa, nhìn về phía bếp, Asano Nao đã không còn ở đó, trên bàn ăn đặt một đĩa bánh quy. Cậu đi qua phòng khách, bước lên cầu thang, đến trước cửa phòng Asano Nao, nhấn tay nắm cửa.</p>
+<p>Ánh sáng từ hành lang chiếu vào căn phòng mờ tối của Asano Nao, chủ nhân căn phòng lúc này đang nằm trên giường, ngủ say.</p>
+<p>Minami Yuuki đứng cạnh giường cô, nhìn cô.</p>
+<p>Mình sắp trầm cảm đến nơi, chị lại đang ngủ? Sao chị ngủ nổi!</p>
+<p>Cậu véo má Asano Nao đang ngủ say, kéo sang hai bên.</p>
+<p><span class="tip" tabindex="0" role="button" data-tip="(带球跑路) Mô-típ tiểu thuyết ngôn tình Trung Quốc: nữ chính mang thai rồi bỏ đi, giấu nam chính chuyện đứa con." data-n="1">Mang bầu bỏ trốn</span> chứ gì!</p>
+<p>Đến chết mới nhớ ra liên lạc với em chứ gì?</p>
+<p>Hôm nay em phải dạy dỗ chị một trận cho ra trò!</p>
+<p>Asano Nao giật mình tỉnh khỏi giấc mơ, mặt ngơ ngác chịu hình phạt cho tội có thể có trong tương lai, trơ mắt nhìn Minami Yuuki "hành hung" mặt mình xong, hài lòng quay người bỏ đi.</p>
+<p>Cô ngồi dậy, ôm mặt, đầu óc xoay như chong chóng, cố làm rõ chuyện gì vừa xảy ra.</p>
+<p>Lần này, trừ trong mơ, cô thật sự chẳng làm gì cả mà! Chẳng lẽ nằm mơ cũng phải chịu phạt sao!</p>
+<p>Hay là, thật ra Yuuki-chan có khuynh hướng bạo lực?</p>
+<p>Cô càng nghĩ càng thấy có khả năng, cậu thiếu niên cứ đột nhiên sa sầm mặt, chạy đến bắt nạt cô.</p>
+<p>Làm thế nào bây giờ?</p>
+<p>Cô sờ lên má bị Minami Yuuki giày vò, lòng khổ sở vô cùng.</p>
+<p>Làm sao để Yuuki-chan dữ dội hơn nữa nhỉ?</p>
+<p>Cầu thang nhà Asano đã lâu không sửa, một tấm ván phát ra tiếng cọt kẹt, Minami Yuuki giẫm qua, xuống tầng một.</p>
+<p>Cậu ngồi lại sofa, lòng vẫn còn oán Asano Nao.</p>
+<p>Trong cuộc đời mô phỏng trước, em ở bên chị, chị vì con gái mà u uất qua đời, lần này em không có đó, chị lại nuôi con gái tử tế được, chị có ý kiến gì với em à?</p>
+<p>Nguyên nhân trong đó không khó tưởng tượng, rời khỏi Minami Yuuki, Asano Nao xem con gái như bản thay thế của Minami Yuuki, với bản thay thế của người mình yêu quý ấy, cô tự nhiên có khả năng chịu đựng cực mạnh, hơn nữa, nếu con gái rời cô, không còn ai chăm sóc, cô tất nhiên không thể buông thả.</p>
+<p>Khoan đã.</p>
+<p>Minami Yuuki xoa cằm, chợt thông suốt.</p>
+<p>Nghĩ kỹ lại, trong lần mô phỏng này, một vấn đề lớn đã được giải quyết rồi!</p>
+<p>Asano Nao có thể chung sống hòa bình với con gái!</p>
+<p>Cậu lật lên xem lại chữ mô phỏng, tìm ra nơi Asano Nao ẩn náu: làng Iori, tỉnh Yuuhi.</p>
+<p>Nếu cậu bắt đầu lại, đợi đến khi Asano Nao quen với sự tồn tại của con gái, rồi bất ngờ đánh úp làng Iori, cướp lại hai mẹ con, chẳng phải sẽ có một gia đình hạnh phúc sao!</p>
+<p>Tuyệt diệu!</p>
+<p>Thả Asano Nao một thời gian, để cô ở quê trưởng thành cho tốt! Rồi cậu đi thu hoạch!</p>
+<p>Minami Yuuki càng nghĩ càng thấy khả thi.</p>
+<p>Có điều, cậu đã hết lượt mô phỏng.</p>
+<p>Muốn có lượt mô phỏng, hoặc chờ nó từ từ hồi phục, hoặc nhận được món quà chứa đựng tình cảm.</p>
+<p>Những con hạc giấy em gái gấp đã trên đường, thứ Hai hoặc thứ Ba là nhận được, ngoài ra, còn có thể bảo Asano Nao tặng quà chứa tình cảm cho mình.</p>
+<p>Những việc này đều cần thời gian, vừa hay, mấy lần mô phỏng này mệt quá, cứ nghỉ ngơi mấy ngày cho khỏe.</p>
+<p>Xoa huyệt thái dương, Minami Yuuki mở trình mô phỏng.</p>
+<p>Cậu vẫn chưa xem tổng kết lần mô phỏng này.</p>
+<p>【Tổng kết lần này】</p>
+<p>【Giai đoạn đã trải qua: Giai đoạn theo đuổi, Giai đoạn yêu say đắm, Giai đoạn biến cố】</p>
+<p>【Điểm số: 79】</p>
+<p>【Lời bình: Sự rực rỡ của bạn khiến cô day dứt, cuối cùng cô chọn rời đi. Con gái là bức thư tình cô viết cho bạn, cũng là món quà tuyệt vời nhất bạn tặng cô.】</p>
+<p>【Phần thưởng: Bạn nhận được một ít kinh nghiệm âm nhạc】</p>
+<p>Lời bình của trình mô phỏng khá giống dự đoán của Minami Yuuki, điều đó cũng chứng thực phán đoán của cậu: Asano Nao đã có thể sống hòa thuận với con gái.</p>
+<p>Tiếp theo là chờ lượt mô phỏng hồi phục.</p>
+<p>Phần thưởng lần này lại không tốt lắm, Minami Yuuki vốn định dùng cơ hội Trích xuất kỹ năng đã được thưởng trước đó, để trích xuất năng lực âm nhạc luyện được trong cuộc đời này, mà bị trùng với một ít kinh nghiệm âm nhạc của phần thưởng.</p>
+<p>Cứ nhận trước đi, giữ lại cơ hội Trích xuất kỹ năng, biết đâu trong lần mô phỏng sau, cậu có thể đạt thành tựu âm nhạc cao hơn.</p>
+<p>Nhấp vào một ít kiến thức âm nhạc, Minami Yuuki nhắm mắt, thủ pháp thổi, đàn, kéo dây, tất cả tràn vào đầu cậu, nhạc phổ, nhạc lý, kiến thức bình luận kết tinh trong não.</p>
+<p>Một ít kinh nghiệm âm nhạc này là một phần nhỏ kiến thức và kinh nghiệm biểu diễn của mọi nhạc cụ cậu học được trong cuộc đời mô phỏng.</p>
+<p>Cậu cảm thấy, chỉ riêng một ít này đã đủ để cậu gia nhập câu lạc bộ âm nhạc của trường, và dễ dàng giành giải trong các cuộc thi cấp trung học.</p>
+<p>Không hổ là một ít tích lũy cả đời của mình!</p>
+<p>Đây đều là bản lĩnh mình vất vả học, vất vả luyện, mùa đông rét đậm <span class="tip" tabindex="0" role="button" data-tip="(三九、三伏) Hai thời kỳ lạnh nhất và nóng nhất trong năm theo lịch âm Trung Quốc; &quot;đông luyện ba cửu, hè luyện ba phục&quot; nghĩa là luyện tập chuyên cần bất kể thời tiết." data-n="3">ba cửu</span>, mùa hè nóng nực ba phục mà ra!</p>
+<p>Mình đúng là vất vả rồi!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-035.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-037.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>mang bầu bỏ trốn</b>: (带球跑路) Mô-típ tiểu thuyết ngôn tình Trung Quốc: nữ chính mang thai rồi bỏ đi, giấu nam chính chuyện đứa con.</li>
+    <li id="n2"><b>giận bốc lên từ tim, ác sinh từ mật</b>: (怒从心头起，恶向胆边生) Thành ngữ trong truyện cổ: giận quá hóa liều, nảy ra ý định hung hãn.</li>
+    <li id="n3"><b>ba cửu</b>: (三九、三伏) Hai thời kỳ lạnh nhất và nóng nhất trong năm theo lịch âm Trung Quốc; "đông luyện ba cửu, hè luyện ba phục" nghĩa là luyện tập chuyên cần bất kể thời tiết.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

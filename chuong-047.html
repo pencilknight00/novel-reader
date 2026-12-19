@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 47: Qua đêm ở nhà anh ấy cũng không sao · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 47</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 47: Qua đêm ở nhà anh ấy cũng không sao</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Người đầu tiên phát hiện chuyện của hai người là bà của Yorihime Miu.】</p>
+<p>【Bà cụ tám mươi tuổi hậu đậu, vụng về này, khi đưa đồ ăn vặt cho cô bé nhận lời nhờ của bà, lỡ nói thêm lời cảm ơn vì bữa ăn, cô bé không đỡ được lời cảm ơn của bà, chuyện thế là bại lộ.】</p>
+<p>【Mây mưa theo bão kéo đến cuối cùng cũng tan, sáng sớm, mặt trời đã lâu không thấy treo trên bầu trời xanh biếc, mây dày che mất phần lớn ánh nắng.】</p>
+<p>【Yorihime Miu uống thuốc dưới sự giám sát của Asano Nao, vội vã chạy ra khỏi nhà. Cô bé không để ý, bà cô bé đi theo sau cô bé, theo cô bé đi qua nhà cô bé nhận lương khống, ra khỏi khu nhà cửa của làng.】</p>
+<p>【Tầm nhìn rộng mở, trong con mương ven đường phản chiếu ánh nắng hơi mờ, ánh sáng đung đưa theo sóng nước.】</p>
+<p>【Yorihime Miu bước nhanh về phía trường, cô bé đã thấy biển hiệu tiệm tạp hóa, chỉ cần rẽ một khúc là tới.】</p>
+<p>【Lúc quay người, cô bé quen tay liếc nhìn xung quanh, thấy bà đang đứng dưới gốc cây.】</p>
+<p>【Bà cụ bị phát hiện bỏ cuộc theo dõi, đi thẳng đến trước mặt Yorihime Miu, hỏi cô bé đi đâu, mấy ngày nay rốt cuộc ở cùng ai.】</p>
+<p>【Yorihime Miu không giấu nổi, chỉ có thể nói chơi ở nhà bạn, cô bé không nhắc chuyện bị bạn sai khiến.】</p>
+<p>【Bà cụ đã nghe dân làng nhắc đến bạn. Đàn ông lớn tuổi độc thân, từ thành phố về quê nằm thẳng, ăn không ngồi rồi, đó là ấn tượng của bà về bạn.】</p>
+<p>【Trong mắt bà, bạn giống cháu gái bà, là NEET vô dụng, bà sợ Miu bị bạn ảnh hưởng, nên cứng rắn nói với Miu, không được qua lại với bạn, và bắt cô bé hứa.】</p>
+<p>Nhắm mắt lại, Minami Yuuki cảm nhận cảnh tượng ký ức.</p>
+<p>"Mau nói đi, sau này tuyệt đối không qua lại với hắn!" Bà cụ nắm cánh tay cháu chắt, vẻ mặt nghiêm nghị.</p>
+<p>Yorihime Miu cúi đầu, nhìn đàn kiến dưới đất, tỏ thái độ của mình.</p>
+<p>"Miu, con cũng biết mà, mẹ và bà đều không muốn con thành kẻ vô dụng chỉ biết ở nhà, nên con không thể ở cùng loại người này, con hiểu không?" Bà cụ đổi sang giọng nhẹ nhàng.</p>
+<p>Yorihime Miu bất động, dưới đất, một đàn kiến nâng xác một con bọ cánh cứng nhỏ, rầm rộ về tổ.</p>
+<p>"Được lắm, cho là con không nói thì bà hết cách sao!"</p>
+<p>Bà cụ giận bốc hỏa, từ trước đến nay Miu luôn là đứa trẻ ngoan hiểu chuyện, chưa bao giờ chống đối bà như vậy.</p>
+<p>Bà nhìn ngôi nhà phía trước, nhất định là thanh niên ru rú trong nhà đó đã làm hư Miu của bà!</p>
+<p>Bà sải bước về hướng đó.</p>
+<p>"Bà ơi, bà định làm gì?" Yorihime Miu thấy không ổn, vội chạy đến bên bà.</p>
+<p>"Bà định làm gì à? Bà phải đi mắng hắn một trận! Một thằng đàn ông độc thân, giữ một bé gái không quen biết ở nhà, như thế có ra gì không!"</p>
+<p>"Đừng, bà dừng lại!"</p>
+<p>Yorihime Miu đưa tay kéo bà. Chỉ nghĩ đến cảnh bà xông vào nhà chú Minami, mắng chú một trận, cô bé đã sợ lắm. Chú chắc chắn sẽ rất giận, nghĩ đến việc là do mình làm chú giận như vậy, cô bé áy náy đến mức sắp khóc.</p>
+<p>Bà cụ chẳng thèm để ý, hất bàn tay cô bé ra, bước chân đến ngôi nhà càng nhanh.</p>
+<p>"Cháu đồng ý rồi!" Yorihime Miu ôm lấy chân bà, "Sau này không đến nữa là được chứ gì!"</p>
+<p>Nước mắt chảy ra từ khóe mắt, cô bé vùi mặt vào chân bà, tiếng nức nở nhỏ hòa vào ánh nắng sớm mùa hè, mặt trời mờ mịt.</p>
+<p>"Không được!" Bà cụ im lặng một lúc, bỗng nói.</p>
+<p>Chưa kịp để Yorihime Miu hỏi sao vẫn không được, bà cụ nắm vai cô bé, đẩy cô bé lên trước: "Bà không ngờ con đến chỗ nó, nó không có vấn đề gì, con đi đi. Sau này ngày nào cũng đến, ở lại qua đêm cũng được."</p>
+<p>Yorihime Miu đang chuẩn bị khóc òa, nghe lời bà, tiếng khóc nghẹn lại trong cổ họng, cô bé dùng đôi mắt đẫm lệ nhìn về phía trước.</p>
+<p>Trước cửa tiệm tạp hóa, bóng dáng một thanh niên bước ra, anh nhét tay vào túi quần, vai tựa tường, dáng đứng chẳng ra gì, nhìn về phía họ.</p>
+<p>"Đi đi, đi đi, nhớ nghe lời chú ấy." Bà cụ lại đẩy Yorihime Miu một cái.</p>
+<p>Cô bé quay đầu nhìn bà, chắc chắn bà không nói ngược hay nói quái gở, rồi cất bước.</p>
+<p>Bà cụ đứng yên tại chỗ, nhìn bóng dáng nhỏ bé đang lau nước mắt, đến bên bóng dáng to lớn đang dựa tường, hai bóng dáng nắm tay nhau, vào trong nhà.</p>
+<p>Trong lòng bà, kinh ngạc, sợ hãi, vui mừng và nghi hoặc lẫn lộn. Bà nhớ lại tên của chàng thanh niên dân làng nhắc đến, đúng rồi, là Minami Yuuki, sao bà lại không nhớ ra ngay nhỉ?</p>
+<p>Bóng dáng ấy, bà từng nhìn từ xa ở thành phố Misaki, từng quan sát kỹ trong tập ảnh cháu gái giấu đi, đó chính là cha của Miu, bạn trai của Nao.</p>
+<p>Sao hắn lại đến làng Iori? Hắn biết tin từ đâu? Hắn đến để làm gì? Hỏi tội? Đưa Miu đi? Hay là… đến tìm Nao?</p>
+<p>Chuyện này, nói với Nao thế nào đây?</p>
+<p>Bà cụ đứng rất lâu, quyết định coi như mình không biết gì, chuyện của người trẻ, để họ tự giải quyết.</p>
+<p>Bà đi về.</p>
+<p>Mây dần mỏng đi, mặt trời từ từ nhô lên, bỏ dáng lười biếng buổi sớm, tỏa nắng gay gắt. Những người nhân lúc nắng chưa nóng ra ngoài dạo, lại lầm bầm chửi rủa trở về nhà.</p>
+<p>Minami Yuuki ngồi trên chiếu tatami phòng khách, nhìn Yorihime Miu vẫn đang lau nước mắt trước mặt.</p>
+<p>Cô bé vừa bị dọa không nhẹ, đã nức nở rất lâu.</p>
+<p>"Cháu thế này, còn nướng thịt cho chú được không?" Minami Yuuki cố ý thở dài.</p>
+<p>"Bà vừa nói với cháu là đừng đến chỗ chú nữa đấy nhé! Cháu buồn đến thế này mà chú chỉ nghĩ đến ăn thôi sao! Cháu làm gì có tâm trạng nấu ăn!" Yorihime Miu lau nước mắt bằng khăn giấy, nhíu khuôn mặt nhỏ bất mãn lườm cậu.</p>
+<p>"Cháu nói cũng đúng, vậy phần <span class="tip" tabindex="0" role="button" data-tip="(米泽牛肉) Một trong ba loại bò wagyu nổi tiếng nhất Nhật (Yonezawa, tỉnh Yamagata), thịt có vân mỡ đẹp." data-n="1">thịt bò Yonezawa</span> kia không ăn nữa, mình ăn mì cốc vậy." Minami Yuuki đứng dậy, làm bộ định đến tiệm tạp hóa lấy mì cốc, cậu liếc nhìn cô bé bằng khóe mắt.</p>
+<p>Cô bé chạy ra sau lưng cậu, nắm lấy vạt áo cậu.</p>
+<p>"Thịt bò Yonezawa?" Cô bé ngẩng khuôn mặt còn vệt nước mắt, căng thẳng nhìn chằm chằm Minami Yuuki.</p>
+<p>"Đúng vậy."</p>
+<p>"Thịt bò Yonezawa loại vân mỡ ạ?"</p>
+<p>"Phải, tiếc là cháu giờ không có tâm trạng nấu."</p>
+<p>"Có ạ! Thịt bò ở đâu! Vỉ nướng ở đâu! Còn nồi lẩu nữa! Cháu còn muốn làm thêm một phần <span class="tip" tabindex="0" role="button" data-tip="(寿喜锅) Món lẩu thịt bò áp chảo rồi nấu với nước sốt ngọt mặn, ăn kèm trứng sống." data-n="2">sukiyaki</span>!"</p>
+<p>Cô bé nhanh chóng chạy vào bếp, khóe mắt còn vương giọt nước, môi đã cười lên.</p>
+<p>Bận rộn một lúc, cô bé chuẩn bị xong xuôi, bưng lên bàn.</p>
+<p>"Ngon quá!"</p>
+<p>Cô bé ăn một miếng thịt bò nướng, rồi ăn một miếng thịt bò luộc chấm trứng sống, vui đến mức lắc lư người.</p>
+<p>"Đừng chỉ ăn một mình, gắp cho chú một ít." Minami Yuuki ngáp một cái. Nguyên liệu cao cấp, cậu ăn ngán từ lâu rồi.</p>
+<p>Yorihime Miu gắp thịt bò đã nướng, đã luộc, đặt vào đĩa của Minami Yuuki, cằn nhằn:</p>
+<p>"Chú có phải ngày càng lười không, đến gắp thức ăn cũng phải để cháu làm, vài hôm nữa chẳng lẽ lại bắt cháu đút cho chú ăn sao?"</p>
+<p>"Tại Miu hết, nuôi chú thành vô dụng, cháu phải chịu trách nhiệm đấy!"</p>
+<p>"Hả——? Là lỗi của cháu à?"</p>
+<p>Yorihime Miu hơi hoảng.</p>
+<p>Cô bé ăn sáng ở nhà, một lúc đã không ăn nổi nữa, chỉ có thể trông Minami Yuuki ăn, còn phải gắp thức ăn gắp thịt cho cậu.</p>
+<p>"Chú có quen bà cháu không ạ?" Cô bé nghĩ đến sự thay đổi thái độ của bà.</p>
+<p>Bà vừa thấy chú đã từ chỗ muốn chia rẽ họ chuyển thành ủng hộ họ.</p>
+<p>"Quen chứ, chú đã nói với cháu rồi mà, nếu bị tra hỏi thì cứ nói tên và dáng vẻ chú, hoặc dẫn họ đến gặp chú."</p>
+<p>Minami Yuuki lười động đũa, nằm cạnh Miu, há miệng, để cô bé đút.</p>
+<p>"Thế này sẽ bị sặc đấy."</p>
+<p>"Yên tâm, tin vào kỹ thuật của chú!"</p>
+<p>Yorihime Miu gắp miếng thịt bò, thận trọng dùng bàn tay đỡ hờ bên dưới, để nước sốt rơi xuống không làm bẩn sàn. Cô bé đặt thịt bò vào miệng Minami Yuuki.</p>
+<p>Minami Yuuki không nói dối, kỹ năng nằm ăn của cậu rất cao siêu.</p>
+<p>"Tại sao bà nhìn thấy chú lại thay đổi nhiều như vậy, bà còn nói cháu có thể ở nhà chú, trước đây bà rõ ràng nói chiều tối thế nào cũng phải về nhà." Yorihime Miu rất khó hiểu. Bà luôn quan tâm quá mức đến cô bé, sao lần này lại buông lỏng cô bé thế?</p>
+<p>"Vì… bà có một điểm yếu nằm trong tay chú!"</p>
+<p>"Hóa ra là vậy!"</p>
+<p>Liên tưởng đến trải nghiệm của chính mình, Yorihime Miu lập tức tin.</p>
+<p>Cô bé lờ mờ cảm thấy, mình đã nắm được một kỹ thuật hoàn toàn mới!</p>
+<p>Đúng rồi, chỉ cần nắm được điểm yếu là được!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-046.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-048.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>thịt bò Yonezawa</b>: (米泽牛肉) Một trong ba loại bò wagyu nổi tiếng nhất Nhật (Yonezawa, tỉnh Yamagata), thịt có vân mỡ đẹp.</li>
+    <li id="n2"><b>sukiyaki</b>: (寿喜锅) Món lẩu thịt bò áp chảo rồi nấu với nước sốt ngọt mặn, ăn kèm trứng sống.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

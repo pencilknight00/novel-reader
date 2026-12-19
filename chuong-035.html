@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 35: Lá thư cuối cùng · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 35</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 35: Lá thư cuối cùng</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Phong bì do người đưa thư mang đến, bạn vốn tưởng là thiệp mời hay hóa đơn gì đó. Khoảnh khắc cầm lá thư, bạn biết mình đoán sai.】</p>
+<p>【Giữa phong bì phồng lên một chỗ, phần còn lại rất mỏng, qua cảm giác trên tay, bạn đoán bên trong có một mảnh lụa và một tờ giấy viết thư mỏng.】</p>
+<p>【Senju Kazumi không có ở nhà, một tiếng trước cô đến một câu lạc bộ người cao tuổi, những bà cụ học vấn cao như họ bỗng dưng quan tâm đến việc giáo dục trẻ em ở cô nhi viện, thường đến làm giáo viên tình nguyện, tháng trước cô còn kéo bạn đi dạy một buổi nhạc.】</p>
+<p>【Lúc trẻ Senju Kazumi khá ngờ nghệch, hay lủi thủi một mình, giờ tóc bạc phơ lại hăng hái giao thiệp, trái ngược với cô, bạn bây giờ ngoài viết thư qua lại với vài người bạn cùng tuổi nắm tiếng nói trong giới, thì lười viết với người khác một chữ, nói với người khác một câu.】</p>
+<p>【Người như bạn không nên có thư gửi đến, nhưng trên thư quả thật viết tên bạn. Bạn nghi là Senju Kazumi tham gia hoạt động gì đó đã để lại tên bạn, lá thư này thật ra gửi cho cô.】</p>
+<p>【Do dự một lát, bạn quyết định mở ra xem.】</p>
+<p>Minami Yuuki nhắm mắt, cảnh tượng ký ức hiện ra dưới mí mắt khép chặt.</p>
+<p>Giữa mùa đông giá rét, ánh bình minh mờ nhạt chiếu lên những bụi cây trơ trụi trong vườn hoa, Minami Yuuki đã già chậm rãi bước vào đình, ngồi bên chiếc bàn tròn, dùng bàn tay đầy nếp nhăn xé phong bì.</p>
+<p>Trong phong bì, một túi niêm phong trong suốt đựng hai thứ: một tờ giấy viết thư và một chiếc khăn tay.</p>
+<p>Chiếc khăn tay tuy trắng tinh, nhưng viền góc đã sờn nghiêm trọng.</p>
+<p>Bao năm qua, Minami Yuuki đã sờ qua rất nhiều loại vải cao cấp, cầm lên là ông biết đây là hàng rẻ.</p>
+<p>Nhất thời ông không nhận ra chiếc khăn, đến khi trải khăn ra, thấy chữ "Minami" thêu bằng chỉ xanh mảnh ở góc, ông chợt nhớ ra, đây là chiếc khăn tay hồi nhỏ của ông, đây là chiếc khăn ông tặng một người phụ nữ hơn bốn mươi năm trước.</p>
+<p>Đôi tay đã trải qua sáu mươi năm tháng, vẫn có thể vững vàng bấm phím đàn, gảy dây đàn, nâng ống kèn ngang, giờ run rẩy trong ánh nắng mùa đông.</p>
+<p>Gấp khăn tay lại, bỏ về túi niêm phong, ông lấy tờ giấy ra, mở.</p>
+<p>Nét chữ hơi nguệch ngoạc hiện ra trước mắt ông.</p>
+<p>「Xin lỗi.」</p>
+<p>Mở đầu lá thư, một lời xin lỗi đột ngột, lẻ loi hiện trên giấy.</p>
+<p>Điều đó không làm trái tim Minami Yuuki mềm đi chút nào, ngược lại càng khiến ông oán trách.</p>
+<p>Đã chọn bỏ đi thì giờ gửi thư làm gì? Xin lỗi cái gì?</p>
+<p>「Tuần trước, nhân viên công ty điện lực lại đến, giục tôi đóng khoản phí nợ đã lâu. Số tiền cuối cùng của tôi đã mua một chiếc chăn len, tôi cùng đường rồi.」</p>
+<p>Minami Yuuki cau mày, ông không ngờ cuộc sống tuổi già của Asano Nao lại rơi vào tình cảnh này. Trong cuộc đời mô phỏng trước, tiền tiết kiệm của cô rõ ràng đủ cho hai người dùng đến khi già. Bị người khác lừa sao? Hay tiêu xài bừa bãi?</p>
+<p>Ông không ngại giúp đỡ Asano Nao về vật chất, hay nói đúng hơn, ông nóng lòng muốn lấy đó làm cớ để Asano Nao xuất hiện trước mặt mình.</p>
+<p>Tình cảm bốn mươi năm trước vốn đã bị hơn bốn mươi trận tuyết mùa đông vùi vào góc trong lòng, đống tuyết dày dặn, vững chắc. Nhưng ngay khoảnh khắc thấy chiếc khăn tay, lớp tuyết lạnh tích tụ suốt nửa đời người này đã lặng lẽ tan chảy.</p>
+<p>Ông vội vã đọc tiếp, muốn thấy một địa chỉ, một cách liên lạc.</p>
+<p>「Tôi không sắm một bộ quần áo mới, không sắm một món đồ nội thất mới, game, manga và tiểu thuyết đã không mua từ bốn mươi năm trước. Tôi bán lại những thứ trước kia, bán lại những thứ bà để lại cho tôi, tôi không dám bán từng món, cậu biết điều này là sự dày vò thế nào với tôi. Tôi nhờ một cửa hàng thu mua đồ cũ, bán trọn gói.</p>
+<p>Tôi không có tiền đóng tiền điện, ba ngày trước, ở cái đuôi của đợt rét đậm, công ty điện lực đã cắt điện nhà tôi.</p>
+<p>Tôi thắp nến, trên chiếc bàn lạnh như băng cứng, viết thư này cho cậu. Người tôi lạnh như băng, huyệt thái dương đau nhói, dùng bắp thịt cứng đờ, bộ não chậm chạp thế này để viết một lá thư như vậy khiến tôi khổ sở vô cùng.</p>
+<p>Nhưng nếu tôi không viết cho cậu, tôi còn tìm được cách nào nữa? Trước kia cậu là tất cả của tôi, bây giờ cậu cũng vẫn là tất cả của tôi!」</p>
+<p>Minami Yuuki dựng cổ áo khoác lên, rét đậm đã qua, nhưng nhiệt độ vẫn rất thấp, nhất là những đêm có gió lạnh. Ông không thể tưởng tượng, không có điện, không dùng được điều hòa, phải chịu cái lạnh thấu xương đến mức nào mới sống sót qua những ngày này.</p>
+<p>Ông muốn túm cổ áo Asano Nao hỏi sao không gửi thư sớm hơn.</p>
+<p>「Tôi vốn không muốn làm phiền cậu, cậu đang đọc lá thư này, có lẽ đầy giận dữ, có lẽ chẳng bận tâm, có lẽ đã quên người như tôi. Cơn giận của cậu thiêu đốt trái tim tôi, sự thờ ơ của cậu khiến tôi buồn, sự lãng quên của cậu phủ định ý nghĩa tồn tại của tôi.</p>
+<p>Nhưng tôi buộc phải viết lá thư này, cậu là hy vọng cuối cùng của tôi, tôi chìm nổi trong bể khổ, chỉ có cậu mới kéo được tôi một tay.</p>
+<p>Tôi sẽ nói hết mọi chuyện với cậu, những gì cậu đã biết tôi sẽ không nói nữa, tình trạng cơ thể không cho phép tôi viết quá nhiều, mỗi viết một đoạn tôi phải đứng dậy xoa nóng cơ thể.</p>
+<p>Đến giờ tôi vẫn nhớ rõ, cậu là ba giờ chiều ngày hai mươi lăm tháng Ba, đến căn hộ phía sau nhà tôi. Cậu đi một mình, đeo một chiếc ba lô lớn màu xám, xách một chiếc vali lớn màu bạc.</p>
+<p>Hôm đó tôi vào phòng sách lấy manga, lúc kéo chặt rèm cửa, vô tình liếc ra ngoài cửa sổ, thì thấy bóng dáng cậu, cậu đứng phía sau nhà tôi, ngay dưới cửa sổ tôi. Tay trái cậu kéo vali, tay phải che trán thành một mảng bóng râm, ngẩng đầu nhìn quanh, cậu đang tìm căn hộ của mình.</p>
+<p>Tôi bị hành lý cậu mang theo thu hút, cậu trông như vừa tốt nghiệp cấp hai, mà đã có thể một mình mang hành lý đến thành phố hoàn toàn xa lạ này.</p>
+<p>Lúc đó tôi vừa chơi xong game mới phát hành, đang ở trạng thái không có gì làm, tôi để tâm, luôn tìm cậu ngoài cửa sổ. Trong lúc chính tôi cũng không nhận ra, tôi đã ở trước cửa sổ phòng sách cả ngày.</p>
+<p>Khi ấy tôi hai mươi tuổi, chưa từng để ý một chàng trai nào đến vậy, quan sát một chàng trai tỉ mỉ như vậy, cho đến khi cậu đi ngang cửa sổ tôi. Tôi viết những điều này là muốn cậu hiểu, tình yêu của tôi từ khoảnh khắc nảy mầm đã hoàn toàn thuộc về cậu.</p>
+<p>Ngòi bút tôi không viết ra nổi tình cảm tôi dành cho cậu, cơ thể tôi cũng không cho phép tôi nói nhiều. Chữ tôi nguệch ngoạc lắm đúng không? Thật xin lỗi, tôi khẩn cầu cậu đọc hết.</p>
+<p>Có lẽ cậu đã sớm nhận ra, tôi có kế hoạch rời xa cậu từ lâu, kế hoạch đó được lập vào một buổi tối bình thường, hôm ấy chúng ta ra ngoài đi dạo, gặp bạn cùng dàn nhạc của cậu, sự cung kính của họ với cậu khiến tim tôi nhói đau, tôi chắc chắn, ở bên cậu, tôi chỉ kéo cậu xuống vực sâu của cuộc đời thất bại.</p>
+<p>Sau khi rời cậu, tôi về căn nhà bà ngoại quá cố để lại, bà đến chăm sóc tôi. Bà cả đời tất bật, trước tiên mất con trai và con dâu, rồi đứa cháu gái duy nhất lại thành ra thế này, bà chắc hẳn đã chịu dày vò khôn xiết, nhưng tôi không để ý đến bà.</p>
+<p>Bà mất ba mươi năm trước, một người dì họ xa bên nhà nội lo đám tang, là bà đã liên hệ sẵn khi còn sống.</p>
+<p>Tôi không bỏ tiền, cũng không dự, tang lễ ở quê bà, tôi không thể đến, mọi thứ tối giản, dùng số tiền tiết kiệm ít ỏi của bà. Tôi không thể bỏ tiền, tôi đã tính rồi, tiền của tôi eo hẹp, vừa đủ chi tiêu.</p>
+<p>Tôi không ngờ sau đó lại xảy ra biến cố như vậy.</p>
+<p>Hôm qua, bệnh viện gọi điện cho tôi, đến hạn đóng khoản phí tiếp theo. Tôi không gom nổi tiền nữa, thứ còn lại của tôi chỉ có căn nhà ở thành phố Misaki.</p>
+<p>Tôi không thể động đến căn nhà đó, có lẽ cậu vẫn sẽ về, dùng chìa khóa mở cửa, nằm trên chiếc sofa cậu hay ngồi, vuốt ve chiếc bàn gỗ chúng ta từng dùng bữa, ngắm chiếc giường vui vẻ của chúng ta, đó là niềm an ủi của tôi, chỉ nghĩ đến khả năng này thôi, lòng tôi đã run lên vì vui.</p>
+<p>Nhưng tôi không còn tiền, căn nhà của bà ở quê đã bị bà bán, tiền đều cho tôi.</p>
+<p>Tôi phải đóng viện phí, tôi không thể trì hoãn, không thể để bệnh viện cắt điều trị như công ty điện lực, cắt điều trị của con gái chúng ta.</p>
+<p>Đứa con gái đáng thương mà tôi yêu quý, tôi có lỗi với con, tóc con giống tôi, mắt con giống tôi, vai con giống tôi, bàn tay con giống tôi, chính vì con giống tôi quá nhiều, con mới rơi vào tình cảnh này!</p>
+<p>Xin lỗi, trên giấy có thêm mấy chỗ nhăn nhỉ, xin tha lỗi cho tôi, tôi không còn sức thay giấy khác để viết, không còn dũng khí viết lại lần nữa.</p>
+<p>Tiếp tục nói về con gái chúng ta, con là mảnh vỡ của cậu mà tôi trộm được từ cậu.</p>
+<p>Cả người con chỉ có đôi môi giống cậu, đôi môi ấm áp như nắng có thể cong lên khi vui, tôi chạm vào nó vô số lần, hôn nó khi con chưa biết gì, muốn qua nó mà chạm đến cậu.</p>
+<p>Đôi khi, tôi ghen tị với con vì có đôi môi này, chỉ vì có nó mà con có thể khác tôi.</p>
+<p>Tôi không chịu nổi sự yếu đuối trong lòng, không chịu nổi sự ra đi của bố mẹ, không chịu nổi sự chế giễu của bạn học, chạy về nhà, sống mơ màng, còn con, có một người mẹ nực cười chỉ mang đến cho con sự giễu cợt, vẫn kiên cường hoàn thành việc học.</p>
+<p>Tôi không đặt tên con là Rikka, một mặt tôi hổ thẹn khi dùng cái tên này, mặt khác sợ khi cậu và con lướt qua nhau, vì cái tên quen thuộc mà nhận ra con, con là mảnh vỡ duy nhất còn lại của cậu, dù là cậu cũng không được cướp con khỏi tay tôi!</p>
+<p>Tôi không dùng họ Asano, mà dùng họ của bà trước khi lấy chồng: <span class="tip" tabindex="0" role="button" data-tip="Họ Asano Nao dùng cho con gái: họ của bà Nao trước khi lấy chồng (依媛)." data-n="1">Yorihime</span>.</p>
+<p>Con gái chúng ta tên là Yorihime Miu.</p>
+<p>Có lẽ cậu hơi quen với cái tên này, kỳ nghỉ hè hai mươi năm trước, Miu về nhà nói với tôi, ở học viện con rất vui, một giáo sư họ Minami rất quan tâm con.</p>
+<p>Tôi đứng sững tại chỗ, Miu lay vai tôi, tôi mới hoàn hồn. Tôi không lộ vẻ gì, hỏi tin tức về vị giáo sư đó, con vui vẻ kể hết mọi chuyện với tôi.</p>
+<p>Từ miệng con, tôi nghe thấy tên cậu, lòng tôi rối như tơ vò. Bao năm nay, tôi cố tình tránh tên cậu, tôi không bao giờ xem tin tức giới âm nhạc, tôi không ngờ cái tên này lại xuất hiện từ miệng Miu.</p>
+<p>Miu từ nhỏ đã là đứa trẻ thông minh, thời đi học thành tích của tôi chỉ ở mức trung bình, còn con lần nào cũng đứng nhất, chắc chắn con đã nhận được tài năng phi phàm từ cậu.</p>
+<p>Tôi ích kỷ và độc đoán muốn con giống cậu hơn, tôi đăng ký cho con học nhạc, cho con vào câu lạc bộ nhạc kèn. Con thi đỗ Đại học Nghệ thuật Misaki, cùng trường với cậu.</p>
+<p>Tôi không ngờ cậu lại dạy ở trường đó.</p>
+<p>Khi Miu còn nhỏ, mỗi lần tôi canh bên cửa sổ đợi con về, mỗi lần nửa đêm tỉnh mộng, tôi đều lo Miu sẽ theo sự dẫn dắt của huyết thống, gặp cậu ở đâu đó, nắm tay cậu, rời xa tôi. Dù sao, con là mảnh vỡ của cậu mà tôi trộm được từ cậu.</p>
+<p>Đến khi Miu lớn, ảo ảnh như vậy đã lâu không xuất hiện lại, tôi không ngờ nó đã ẩn náu trong hiện thực, đến lúc này giáng cho tôi một đòn nặng nề!</p>
+<p>Tôi thấy sự ngưỡng mộ trong mắt Miu, con gái đáng ra phải ngưỡng mộ cha, tôi tin rằng, chỉ cần cậu vẫy tay, Miu sẽ rời khỏi bên tôi, đến ở cạnh cậu!</p>
+<p>Tôi trằn trọc trở mình, tôi từng tưởng tượng cảnh này, trong những cảnh ấy, tôi cứng rắn đưa Miu đi, chạy đến một góc mà cậu không biết! Trong mọi cảnh tôi tưởng tượng đều như vậy! Không có ngoại lệ!</p>
+<p>Nhưng khi ấy tôi do dự, tôi không biết mình có nên trói buộc Miu như thế không, Miu đã rời cậu mười tám năm, số phận cho con gặp cậu, chẳng lẽ tôi còn phải chia rẽ hai người, để con trở về cuộc sống mười tám năm không có cha sao?</p>
+<p>Trong sự do dự ấy, đầu tôi hiếm hoi nảy ra một ảo tưởng tốt đẹp. Tôi nghĩ, tôi có thể giấu mình đi, chỉ cần Miu không nhắc đến tôi, có lẽ cậu sẽ không đoán ra Miu là con gái cậu, như vậy, Miu vẫn thuộc về tôi, hơn nữa, tôi có thể qua Miu mà biết tin tức của cậu.</p>
+<p>Tim tôi đập dữ dội, tôi phấn chấn cả đêm, đến sáng mới thiếp đi mê mệt.</p>
+<p>Là lỗi của tôi!</p>
+<p>Đây là hình phạt cho việc tôi mơ tưởng thứ không nên mơ!</p>
+<p>Trưa tôi tỉnh dậy, gọi Miu, căn nhà trống trải không ai đáp, tôi đến phòng Miu, lòng tôi chìm xuống đáy.</p>
+<p>Miu ngã giữa giường và tủ âm tường, tay ôm ngực, hai mắt nhắm chặt, môi trắng bệch.</p>
+<p>Nếu sáng hôm đó tôi không ngủ say như vậy, tôi đã nghe thấy tiếng động của Miu, đã đưa con gái chúng ta đến bệnh viện sớm hơn!</p>
+<p>Miu từ khi sinh ra tim đã có vấn đề, tên bệnh bác sĩ nói tôi không nhớ rõ. Giờ đầu tôi đau dữ dội, tôi thật muốn dùng một cái búa đập vỡ hộp sọ, nhưng tôi không thể, tôi còn phải viết xong thư này cho cậu.</p>
+<p>Đứa con gái đáng thương của chúng ta, từ khi sinh ra đã phải uống thuốc, cơ thể bé nhỏ của con bị nhét vào vô số viên thuốc trắng và viên nang màu, con lớn lên trong sự đau đớn của bệnh tật và vị đắng của thuốc.</p>
+<p>Tiền tiết kiệm bố mẹ để lại cho tôi, tiền bồi thường công ty trả tôi, nhuận bút của cuốn sách đó, phần lớn tiền tiết kiệm của bà và tiền bán căn nhà quê, đều dành để mua thuốc cho Miu.</p>
+<p>Tôi vốn đã tính rồi! Vốn đã tính rồi! Số tiền còn lại của tôi đáng lẽ đủ để con uống thuốc đến chín mươi tuổi!</p>
+<p>Bây giờ không đủ, tiền của tôi đã hết, vì sáng hôm đó tôi ngủ quá say, không nghe thấy tiếng động của Miu!</p>
+<p>Tôi gọi xe cứu thương, đưa Miu vào bệnh viện, tôi đã lỡ mất thời điểm cấp cứu tốt nhất, Miu còn sống, nhưng phần đời còn lại chỉ có thể trải qua trong sự chăm sóc của bệnh viện.</p>
+<p>Tiền của tôi đã hết.</p>
+<p>Căn nhà này đã rất cũ nát, có gió từ không biết chỗ nào lùa vào, quất vào lưng tôi, tôi đã không còn cảm nhận được sự tồn tại của đôi chân, răng tôi đang đánh lập cập.</p>
+<p>Tôi không có tiền đóng tiền điện, tôi không cần đóng tiền điện, nhưng Miu của tôi, con gái chúng ta, cần đóng tiền thuốc, tiền chăm sóc, tiền nằm viện… Tôi đã không còn tiền. Nhiệt độ trong bệnh viện thế nào rồi? Chiếc chăn len tôi mua mạng, Miu đã nhận được chưa?</p>
+<p>Tôi là người vô dụng, tôi không kiếm ra tiền, cậu từng dạy tôi viết sách, nhưng tôi đã không viết nổi gì nữa, nếu tôi có tiền, tôi có thể thuê nhà cạnh bệnh viện, thuê đội chăm sóc tại gia chăm Miu, Miu sẽ không phải chỉ ở bệnh viện!</p>
+<p>Tôi viết thư cho cậu, cầu xin cậu, xin cậu chăm sóc Miu, xin cậu trả viện phí, thông tin bệnh viện tôi viết ở phía dưới cùng.</p>
+<p>Nếu có thể, xin cậu giấu Kazumi, tôi có lỗi với cô ấy, cô ấy hoàn toàn không biết chuyện của Miu.</p>
+<p>Tôi có lỗi với cậu, có lỗi với Miu, có lỗi với bà, có lỗi với Kazumi…</p>
+<p>Khi cậu nhận được lá thư này, tôi chắc chắn đã chết trong một góc căn nhà, người phụ nữ đã chết này cầu xin cậu, hãy cứu con gái của hai ta.」</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-034.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-036.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>Yorihime</b>: Họ Asano Nao dùng cho con gái: họ của bà Nao trước khi lấy chồng (依媛).</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
