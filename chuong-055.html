@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 55: Nao: Mình ổn rồi! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 55</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 55: Nao: Mình ổn rồi!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Minami Yuuki cảm thấy Asano Nao hơi kỳ lạ.</p>
+<p>Bữa sáng hôm nay thiên về kiểu Tây, bánh mì lát là món chính, có salad rau, thịt xông khói nướng và xúc xích nướng, còn có một hộp nước ép.</p>
+<p>Cậu vốn tưởng, Asano Nao đang lo bữa sáng kiểu Tây có hợp khẩu vị cậu không.</p>
+<p>Nhưng dù cậu quét sạch bữa sáng trên bàn, bày tỏ sự yêu thích, Asano Nao vẫn lén lút, thận trọng liếc cậu bằng khóe mắt, khóe môi nở nụ cười khó hiểu.</p>
+<p>Thường ngày, tần suất Asano Nao nhìn lén cậu không cao thế này, cũng không nở nụ cười kiểu mê trai.</p>
+<p>Minami Yuuki tựa lưng vào ghế, cắm ống hút vào hộp nước ép hút, nhìn chằm chằm người phụ nữ trước mặt.</p>
+<p>Nhận ra ánh nhìn của cậu, Asano Nao cúi đầu, tập trung ăn cơm như một con chuột đồng.</p>
+<p>"Chị bỏ thuốc kích tình vào bữa sáng à?" Minami Yuuki nhìn cô bằng ánh mắt nhìn phạm nhân.</p>
+<p>"Khụ khụ khụ khụ!" Asano Nao bịt miệng, lời của cậu thiếu niên quá đột ngột, quá không dành cho trẻ vị thành niên, cô giật mình, bị sặc một ngụm cơm.</p>
+<p>Mặt cô đỏ bừng, một nửa vì ho, một nửa vì xấu hổ.</p>
+<p>"Em không có." Cô khẽ giải thích.</p>
+<p>"Vậy sao chị trông như bị mê trai thế? Như cô vợ sắp đến đêm tân hôn, vừa lén nhìn chồng, vừa nở nụ cười hạnh phúc khi nghĩ đến sự thân mật sắp đến?" Minami Yuuki hỏi dồn.</p>
+<p>"Em không có."</p>
+<p>Khoảnh khắc lời thoát ra, Asano Nao cảm thấy nhiệt độ trên mặt tăng lên nhiều, không cần nhìn cô cũng biết má mình lại đỏ hơn.</p>
+<p>Thế này chẳng phải là thừa nhận sao!</p>
+<p>Cô muốn véo mạnh mặt mình, trách nó phản bội mình, tự tiện làm lộ nội tâm.</p>
+<p>Xét theo nghĩa hẹp, điều Minami Yuuki nói không phải điều cô nghĩ, nhưng xét theo nghĩa rộng, lời Minami Yuuki lại đúng là nói lên nội tâm cô.</p>
+<p>Cô nhìn Minami Yuuki, nghĩ đến giấc mơ đêm qua, nghĩ đến hạnh phúc và niềm vui trong mơ, không nhịn được lại cười. Cô quả thật vì nghĩ đến sự thân mật sắp đến mà thấy hạnh phúc, nở nụ cười.</p>
+<p>Giấc mơ đêm qua quá thật, quá chi tiết, hình ảnh còn rõ mồn một, tình cảm vẫn đọng trong lòng, trong mơ, cô như thật sự đã kết thành vợ chồng với Minami Yuuki, có hai cô con gái ngoan, sống một cuộc đời hạnh phúc.</p>
+<p>Cô tin đó là lời tiên tri, là điềm báo thần linh ban cho cô.</p>
+<p>Không lâu nữa, cô và cậu thiếu niên sẽ rơi vào lưới tình.</p>
+<p>Lần này, cô sẽ cố gắng đối mặt, ít nhất sẽ không như trong mơ mà bỏ đi một mạch. Họ chắc chắn sẽ hạnh phúc viên mãn hơn trong mơ.</p>
+<p>"Chị phủ nhận với khuôn mặt đỏ thế này, thật sự chẳng có sức thuyết phục gì." Minami Yuuki hỏi tiếp.</p>
+<p>Asano Nao không thể nói sự thật với cậu thiếu niên trước mặt, nếu cô nói, cô mơ thấy tương lai của họ, cậu thiếu niên chắc chắn sẽ bị cô dọa nhỉ? Biết đâu còn nghi ngờ trạng thái tinh thần của cô, tuy trạng thái tinh thần của cô vốn không bình thường lắm.</p>
+<p>"Hạc giấy đã gấp xong rồi!"</p>
+<p>Cách đổi chủ đề của cô rất gượng, nhưng chỉ cần chủ đề đủ hấp dẫn, sự thô vụng của bước chuyển sẽ không nổi bật.</p>
+<p>Hạc giấy là chuyện Minami Yuuki quan tâm nhất hiện giờ, cô đã thành công.</p>
+<p>Nhìn bóng lưng Asano Nao lên lầu lấy hạc giấy, Minami Yuuki hơi lo, không biết hạc giấy hiệu quả ở chỗ Kokoa, đến chỗ Asano Nao còn hiệu lực không.</p>
+<p>Đợi cậu uống xong hộp nước ép trên tay, Asano Nao bưng một chiếc hộp đựng đồ màu trắng đi xuống.</p>
+<p>Nhận hộp đựng đồ, Minami Yuuki mở nắp, những con hạc giấy đủ màu xếp ngay ngắn bên trong, chiếc hộp trơn tôn lên sự sặc sỡ của hạc giấy, khiến mắt sáng lên, tâm trạng vui vẻ.</p>
+<p>【Bạn nhận được món quà chứa đựng tình cảm của [Asano Nao]】</p>
+<p>【Lượt mô phỏng +3】</p>
+<p>Có tới ba lượt mô phỏng!</p>
+<p>Minami Yuuki lấy một con hạc giấy ra, hạc giấy chỉn chu, không thua phần Kokoa gấp.</p>
+<p>Về số lượng, phần trước mặt và phần của Kokoa cũng không có khác biệt rõ rệt.</p>
+<p>"Chị gấp mất bao lâu?" Minami Yuuki ngẩng đầu hỏi.</p>
+<p>Asano Nao không ngờ gặp câu hỏi này, cô nghĩ một lúc, nói ra thời gian ước tính: "Hơn ba tiếng một chút."</p>
+<p>Thời gian cũng không khác phần của Kokoa nhiều.</p>
+<p>Vậy khác biệt chính là ở tâm ý sao? Tâm ý của Kokoa chỉ bằng một phần ba của Asano Nao?</p>
+<p>"Em rất thích." Minami Yuuki đậy nắp hộp đựng đồ, nói với Asano Nao.</p>
+<p>Món quà của mình được cậu thiếu niên mình thích công nhận, Asano Nao vui mừng khôn xiết.</p>
+<p>"Vậy tiếp theo cũng nhờ chị nhé." Minami Yuuki nói, "Hai ngày nữa là kỷ niệm một tuần chúng ta quen nhau rồi, chị chuẩn bị thêm ít hạc giấy làm quà kỷ niệm nhé!"</p>
+<p>"Vâng."</p>
+<p>Từ "kỷ niệm" mang ý nghĩa gắn kết và đồng hành lâu dài, chỉ nghe mấy chữ thôi Asano Nao đã thấy hạnh phúc và vui mừng.</p>
+<p>Nói ra, cô và Yuuki-chan đã quen nhau lâu thế rồi sao? Mấy hôm nữa lại đến ngày kỷ niệm. Là một năm hay mười năm?</p>
+<p>Đầu óc cô bỗng tỉnh táo.</p>
+<p>Nghĩ thế nào đi nữa, cô và Yuuki cũng chưa quen nhau đến một năm!</p>
+<p>Cô nhớ lại lời Minami Yuuki vừa nói, ngày kỷ niệm này là… kỷ niệm một tuần quen nhau?</p>
+<p>Tại sao một tuần cũng kỷ niệm!</p>
+<p>Chẳng lẽ đây là xu hướng bây giờ sao? Nghĩ kỹ lại, trong thời đại con người ngày càng lạnh nhạt, xã hội hiện đại ngày càng nguyên tử hóa, quen nhau một tuần đã rất lâu, là duyên phận lớn, sao có thể không có một ngày kỷ niệm!</p>
+<p>"Chỉ cần gấp hạc giấy là được sao?" Asano Nao ánh mắt nghiêm túc, cô quyết định phải coi trọng và nghiêm túc đối đãi ngày lễ này.</p>
+<p>"Thế là được rồi, em rất thích hạc giấy." Minami Yuuki không ngờ lừa được Asano Nao dễ dàng như vậy.</p>
+<p>Đạt được mục đích, cậu bưng hạc giấy đứng dậy: "Vậy em đi trước, phải đặt hạc giấy về căn hộ đã. Tối gặp, chị Nao."</p>
+<p>Minami Yuuki đã bước ra khỏi cửa, Asano Nao vẫn ở lại chỗ cũ, cô ôm mặt, khóe môi không ngừng nở nụ cười ngốc nghếch.</p>
+<p>Yuuki-chan gọi tên mình rồi!</p>
+<p>Nằm trên sofa, Asano Nao ôm chiếc gối tựa, lồng ngực đầy hạnh phúc.</p>
+<p>Quả nhiên trong mơ không sai, quan hệ của cô và Yuuki-chan tiến triển rất thuận lợi!</p>
+<p>Tiếp theo, chắc là cốt truyện Yuuki-chan mượn tiền cô đi học nhạc nhỉ? Cậu ấy còn lập lời thề mỗi tháng tặng cô một món quà.</p>
+<p>Qua năm nay, Yuuki-chan sẽ dọn đến nhà cô, sống chung với cô!</p>
+<p>Senju Kazumi sẽ thành một đoạn xen kẽ, nhưng vấn đề không lớn, Yuuki-chan sẽ ngưng tụ tình cảm vững chắc với cô, cậu ấy hoàn toàn không để ý đến phụ nữ khác!</p>
+<p>Đợi Yuuki-chan lên đại học, Miu có thể chào đời rồi!</p>
+<p>Cô ôm chiếc gối tựa chặt hơn, mặt đỏ bừng, trong lòng nảy ra một ý nghĩ xấu xa.</p>
+<p>Có thể… cho Miu ra đời sớm một chút không?</p>
+<p>Cô vùi mặt vào gối tựa, cả người co thành một cục, lòng xấu hổ vô cùng, thân thể nóng bức khó chịu.</p>
+<p>Đặt gối tựa xuống, cô đóng hết cửa sổ phòng khách, kéo rèm kín mít, lấy chiếc máy quay từ trên tủ phía đối diện bàn ăn, lấy một gói khăn giấy, ngồi lên chiếc ghế Minami Yuuki hay ngồi.</p>
+<p>Lúc này, Minami Yuuki, người mà cô tưởng sẽ không để ý đến bất kỳ người phụ nữ nào ngoài cô, đang đi cùng Ibuki Yuuko trên đường đến trường.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-054.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-056.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

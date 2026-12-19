@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 57: Đã đến lúc bắt đầu một vòng mô phỏng mới! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 57</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 57: Đã đến lúc bắt đầu một vòng mô phỏng mới!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>"Em không thân với đàn chị Ibuki, biết không nhiều." Senju Kazumi do dự một lúc, quyết định nói hết những gì mình biết.</p>
+<p>"Nghĩa là em biết một số chuyện của cô ấy?" Minami Yuuki hơi mừng.</p>
+<p>Cậu chỉ hỏi bâng quơ, thử vận may, tiện tìm chủ đề nói chuyện với Senju Kazumi. Không ngờ vận may của cậu không tệ, Senju Kazumi lại biết chuyện của Ibuki Yuuko.</p>
+<p>Senju Kazumi nhìn cậu, niềm vui trong lời nói của cậu thiếu niên như cơn gió lạnh thấu xương mùa đông, thổi tắt ngọn lửa trong lồng ngực cô nhen lên vì sự xuất hiện của cậu.</p>
+<p>"Em và đàn chị Ibuki học cùng trường quốc trung, hồi đó… chị ấy khá nổi tiếng." Hai bàn tay cô đặt trên bàn nắm vào nhau, cô chậm rãi nói.</p>
+<p>Quốc trung thường chỉ cấp hai.</p>
+<p>"Nổi tiếng?" Minami Yuuki nghĩ, với ngoại hình của Ibuki Yuuko, nổi tiếng là bình thường, nhưng nhìn sự do dự thoáng qua trên mặt Senju Kazumi, kiểu nổi tiếng này dường như không mang nghĩa tốt.</p>
+<p>"Đàn chị Ibuki rất đáng yêu, dù là thầy cô hay bạn học, nam sinh cũng như nữ sinh, đều rất chú ý đến chị ấy. Mọi người cho rằng chị ấy là người kỳ quặc, vì cách ăn mặc của chị ấy luôn thay đổi."</p>
+<p>Senju Kazumi nhớ lại một lúc, đưa ví dụ: "Có thời gian chị ấy đeo kính, có thời gian cắt tóc ngắn, có thời gian uốn nhuộm tóc, có thời gian cặp sách treo nhiều búp bê dễ thương, có thời gian rõ ràng không bị thương mà lại đeo băng gạc che mắt…, sự thay đổi của chị ấy luôn đột ngột không có điềm báo, mà qua một thời gian lại trở về trạng thái bình thường. Cộng thêm chị ấy không có bạn, với ai cũng nhạt nhạt, nên không ai hiểu nổi chị ấy."</p>
+<p>Đột nhiên thay đổi cách ăn mặc sao? Minami Yuuki nghĩ đến chuyện tuần trước gặp Ibuki Yuuko, cô ngồi xe lăn.</p>
+<p>"Chỉ vậy thì chắc chưa nổi tiếng như Kazumi nói." Cậu hỏi dồn.</p>
+<p>"Chủ yếu là vì…"</p>
+<p>Lời của Senju Kazumi rất do dự, cô dừng lại, sắp xếp lời nói một lúc.</p>
+<p>Cô nói tiếp: "Hồi em lớp tám nghe nói, mẹ chị ấy qua lại với một nam sinh của trường, nam sinh đó chụp nhiều ảnh thân mật với mẹ chị ấy, lan truyền khắp trường."</p>
+<p>"Thân mật cỡ nào?"</p>
+<p>"Chỉ là ảnh hẹn hò bình thường thôi!" Mặt Senju Kazumi hơi đỏ.</p>
+<p>Sự e thẹn trong lòng cô vốn đủ làm cả gương mặt cô đỏ ửng, nhưng chủ đề họ đang nói là Ibuki Yuuko, hóa thành một đám mây u ám, che phủ nội tâm cô, ngăn sự lan rộng của vệt đỏ.</p>
+<p>"Còn tin đồn nào khác không, tính cách chị ấy, sở thích gì đó." Minami Yuuki hỏi tiếp.</p>
+<p>"Không còn nữa, mọi người đều nói chị ấy rất khó gần, tuy bắt chuyện cũng đáp bình thường, nhưng chỉ dừng ở trả lời bình thường thôi."</p>
+<p>"Vậy à." Minami Yuuki sắp xếp thông tin.</p>
+<p>Thường đột ngột đổi phong cách cá nhân, mẹ từng quen bạn học, bản thân cực kỳ lạnh nhạt.</p>
+<p>"Minami, bạn Koike đến rồi." Senju Kazumi thấy người ngồi trước mình từ cửa bước vào, nhắc Minami Yuuki.</p>
+<p>Minami Yuuki đứng dậy: "Cảm ơn. Để tránh hiểu lầm có thể có, anh nói thêm một câu, hiện anh không có ý định tiếp cận Ibuki Yuuko, trong thời gian ngắn, anh chắc không hẹn hò với ai. Với lại, hôm qua anh đã nói rồi, cứ gọi anh là Yuuki là được."</p>
+<p>Cậu vẫy tay, về chỗ ngồi của mình.</p>
+<p>Lời cậu để lại hóa thành làn gió xuân, thổi tan mùa đông giá lạnh trong lòng Senju Kazumi, mối tình ngây ngô mùa xuân lại trở về trong nhịp tim cô.</p>
+<p>Cô gái sờ khuôn mặt nóng bừng của mình, lén nhìn Minami Yuuki.</p>
+<p>Tốt quá, Yuuki-kun không phải để ý đàn chị Ibuki!</p>
+<p>Đàn chị Ibuki đáng yêu như vậy, tuy người rất nhỏ nhưng tính cách rất ngầu, nếu là đàn chị Ibuki thì nghĩ thế nào mình cũng không thắng được!</p>
+<p>Chỉ cần Yuuki-kun không chủ động xuất kích, anh ấy và đàn chị Ibuki sẽ không có tiến triển.</p>
+<p>Đàn chị Ibuki lạnh nhạt như vậy, không thể ngược lại chủ động tiếp cận Yuuki-kun!</p>
+<p>Ổn rồi!</p>
+<p>Senju Kazumi đầy ý chí chiến đấu.</p>
+<p>Chuông vào học vang, giáo viên bộ môn vừa ngáp vừa bước vào lớp, các tiết học cả ngày bắt đầu.</p>
+<p>Minami Yuuki dùng lòng bàn tay chống cằm, nhàm chán nghe giảng.</p>
+<p>Kiến thức lớp mười đơn giản, không ít phần trùng với những gì cậu từng học ở kiếp trước, tiếc là kiến thức cấp ba kiếp trước của cậu đã trả lại cho nhà trường từ lâu, đành phải hơi lấy tinh thần ra nghe cho nghiêm túc.</p>
+<p>Gặp phần cậu đã hiểu mà giáo viên vẫn lặp lại, cậu dời mắt, nhìn sang Ichinose Shiori ở hàng đầu.</p>
+<p>Cô gái mà nguyên chủ thầm thương này dung mạo đoan trang, rất có thể cũng là đối tượng mô phỏng, phải nghĩ cách tiếp xúc thử.</p>
+<p>Các tiết buổi sáng trôi qua, đến giờ nghỉ trưa.</p>
+<p>Một phần nhỏ học sinh đi căng tin ăn, những học sinh còn lại lấy hộp cơm đủ màu của mình ra, sau khi hâm bằng lò vi sóng, mùi thơm của cơm canh lan tỏa trong lớp.</p>
+<p>Senju Kazumi cũng thuộc phe cơm hộp, Minami Yuuki bê ghế qua, ăn cùng cô.</p>
+<p>Buổi chiều có một tiết thể dục, học sinh thay đồ thể thao ở phòng thay đồ, rồi đến sân thể dục.</p>
+<p>Minami Yuuki tham gia trận bóng rổ của các nam sinh. Cậu không định kết giao sâu với các nam sinh trong lớp, nhưng cũng không định cô độc như nguyên chủ.</p>
+<p>Ít nhất cũng phải phát triển hai ba tai mắt trong lớp, có động tĩnh gì, tin đồn gì, cậu có thể biết kịp thời.</p>
+<p>Thể thao thường gắn liền với tình bạn, với môn đối kháng đồng đội như bóng rổ, quả đúng là vậy.</p>
+<p>Kỹ thuật bóng rổ của Minami Yuuki bình thường, nhưng cậu cao, lợi thế thể hình lớn, cộng thêm tâm thái bình hòa, luôn kiến tạo cho đồng đội. Các đồng đội vốn hơi không muốn dẫn cậu, sau một trận đấu, thân thiết vỗ lưng cậu.</p>
+<p>Các nữ sinh đứng xem bóng bên cạnh cũng thay đổi cách nhìn về cậu rất nhiều.</p>
+<p>Minami Yuuki dung mạo xuất chúng, trước đó quá ủ rũ, tự ném mình ra ngoài lề, có mấy nữ sinh đụng tường ở cậu, các nữ sinh mới xa lánh cậu.</p>
+<p>Giờ thấy Minami Yuuki tươi sáng vui vẻ, họ lại đặt ánh mắt lên cậu.</p>
+<p>Có nữ sinh mạnh dạn đưa cho cậu chai nước.</p>
+<p>Trên sân, các nam sinh đội địch của Minami Yuuki nhìn cảnh cậu vừa có nữ sinh chú ý vừa có đồng đội thân thiết, lòng đầy nghi hoặc.</p>
+<p>Các cậu rõ ràng thua trận, sao còn ra vẻ thắng giải trong manga! Rõ ràng chúng tôi mới thắng!</p>
+<p>Đây chính là cảm giác thắng trận, thua đời sao!</p>
+<p>"Kết bạn LINE đi."</p>
+<p>Sau khi về phòng thay đồ, Minami Yuuki tìm các nam sinh cùng chơi bóng trao đổi tài khoản mạng xã hội, kể cả các nam sinh đội địch.</p>
+<p>Không chỉ nữ sinh thích những chàng trai đẹp, các nam sinh gặp người cùng giới có ngoại hình đẹp cũng có thiện cảm. Về lớp, trong LINE của Minami Yuuki đã có gần hết nam sinh trong lớp.</p>
+<p>Hết tiết thứ sáu, Minami Yuuki đeo cặp, từ chối lời mời của mấy nữ sinh, cùng Senju Kazumi ra cửa.</p>
+<p>"Hôm nay Yuuki-kun cảm giác khác mọi khi." Senju Kazumi nhìn cậu.</p>
+<p>Sự năng động của Minami Yuuki khiến cô hoang mang, cô cảnh giác nhìn các nữ sinh bị cơ thể thanh xuân của cậu thiếu niên thu hút lại, sợ họ cướp mất bảo vật mà cô canh giữ.</p>
+<p>"Không thể cứ làm người ngoài lề mãi, chưa nói gì khác, ở trường không có mấy người nói chuyện thì chán lắm."</p>
+<p>"Vậy à."</p>
+<p>"Có điều, người thật sự định làm bạn thì chỉ có Kazumi thôi."</p>
+<p>Mặt Senju Kazumi lập tức đỏ lên, sự bất an trong mắt cô bị niềm vui bất ngờ thay thế.</p>
+<p>"Đến cửa tàu điện ngầm rồi, mai gặp!" Minami Yuuki chào tạm biệt cô, bước nhanh đến nhà Asano.</p>
+<p>Nghe thông tin Senju Kazumi cho, cậu càng tò mò về Ibuki Yuuko.</p>
+<p>Mau ăn xong bữa tối, rồi về nhà bắt đầu vòng mô phỏng mới!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-056.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-058.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
