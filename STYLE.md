@@ -20,7 +20,7 @@ Tác giả: 尺间萤火 (Xích Gian Huỳnh Hỏa). Bối cảnh: Nhật Bản 
 - Giữ ngoặc 【】, mỗi bảng một dòng; nếu bản gốc thiếu 】 thì bổ sung.
 - Đánh số lựa chọn thống nhất: `【1. ...; 2. ...; 3. ...; 4. Mô phỏng tự do】`.
 - Người kể trong bảng gọi nhân vật chính là "bạn"; hệ thống tự xưng/gọi người dùng là "quý khách".
-- Thuật ngữ: 恋爱模拟器 = Trình Mô Phỏng Tình Yêu; 自由模拟 = Mô phỏng tự do; 模拟次数 = lượt mô phỏng; 追求期/热恋期/变故期/温情 = Giai đoạn theo đuổi / yêu say đắm / biến cố / ấm áp; 评分 = Điểm số; 评语/点评 = Lời bình; 结算 = Phần thưởng; 记忆场景 = cảnh tượng ký ức; 属性点 = điểm thuộc tính; 技能点 = điểm kỹ năng; 体质/力量/灵敏/魅力/精神 = Thể chất/Sức mạnh/Nhanh nhẹn/Mị lực/Tinh thần; 前身 = nguyên chủ; 攻略 = công lược.
+- Thuật ngữ: 恋爱模拟器 = Trình Mô Phỏng Tình Yêu; 自由模拟 = Mô phỏng tự do; 模拟次数 = lượt mô phỏng; 追求期/热恋期/变故期/温情 = Giai đoạn theo đuổi / yêu say đắm / biến cố / ấm áp; 评分 = Điểm số; 评语/点评 = Lời bình; 结算 = Phần thưởng; 记忆场景 = cảnh tượng ký ức; 属性点 = điểm thuộc tính; 技能点 = điểm kỹ năng; 体质/力量/灵敏/魅力/精神 = Thể chất/Sức mạnh/Nhanh nhẹn/Mị lực/Tinh thần; 前身 = nguyên chủ; 攻略 = công lược; 技能提取 = Trích xuất kỹ năng; 幸福人生 = cuộc đời hạnh phúc; 吹奏部 = câu lạc bộ nhạc kèn; 归家部 = câu lạc bộ về nhà; 私塾 = trường tư thục (lớp học thêm); 宅急便 = Takkyubin.
 
 ## Tên riêng (đọc kiểu Nhật)
 | Gốc | Dịch |
@@ -35,6 +35,8 @@ Tác giả: 尺间萤火 (Xích Gian Huỳnh Hỏa). Bối cảnh: Nhật Bản 
 | 御崎市 / 御崎大学 | thành phố Misaki / Đại học Misaki |
 | 井野县 | tỉnh Ino |
 | 早稻田大学 | Đại học Waseda |
+| 千寿一美 | Senju Kazumi (bạn nữ cùng lớp) |
+| 御崎艺术大学 | Đại học Nghệ thuật Misaki |
 Tên mới: dùng cách đọc tiếng Nhật thông dụng; ghi vào phần Ghi chú.
 
 ## Xưng hô
