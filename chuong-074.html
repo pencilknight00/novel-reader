@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 74: Mẹ đàn chị nhỏ con · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 74</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 74: Mẹ đàn chị nhỏ con</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Ibuki Yuuko không phải giận hành động của bạn, cô từng đứng ở cùng chỗ với bạn, nhìn xuống từ <span class="tip" tabindex="0" role="button" data-tip="(天井) Khoảng thông tầng nhìn từ trên xuống, thường thấy ở thư viện, trung tâm thương mại." data-n="1">giếng trời</span>, từ góc độ này, có thể thấy đỉnh giá sách mà góc nhìn thông thường không thấy.】</p>
+<p>【Mỗi lần quan sát như vậy, ánh mắt cô luôn bất giác bị các góc cạnh sắc bén của giá sách thu hút, trong đầu cô sẽ hiện ra tiếng va đập trầm đục giữa xương mình và góc cạnh đó, và cảnh giá sách đổ chôn cô. Cô thích sách, bị sách chôn là một bức tranh sơn dầu khiến lòng rung động.】</p>
+<p>【Thấy bạn nhìn xuống bên lan can, hình ảnh luôn phát trong đầu cô lại hiện lên, nhưng ở cuối hình ảnh ấy, từ dưới giá sách rỉ ra máu đỏ tươi, máu ánh lên màu đỏ yêu dị, làm cô sinh sợ hãi, cô bỗng nhận ra, vẻ đẹp bị sách chôn mà cô tưởng, thật ra ẩn chứa đau đớn.】</p>
+<p>【Cô vì thế sinh giận, không phải nhắm vào bạn, mà nhắm vào chính cô mà cô thấy trên người bạn.】</p>
+<p>【Cô gái nắm tay bạn, kéo bạn xuống tầng một.】</p>
+<p>【Cô hơi sợ bạn, vì bạn mang nỗi đáng sợ của cái chết đến cho cô. Cô vốn không sợ cái chết, giờ hơi sợ rồi.】</p>
+<p>【Cô quyết định tránh xa bạn, nếu không, bộ giáp bện từ vẻ thanh nhã xem nhẹ cái chết cô đang mặc sẽ không còn tồn tại.】</p>
+<p>【Cô nói với bạn, không muốn gặp bạn nữa. Bạn không giận, bạn quyết định bắt đầu giai đoạn tiếp theo của kế hoạch.】</p>
+<p>【Chiều hôm sau tan học, bạn về nhà, chụp một tấm ảnh gửi cho cô, trong ảnh là đầu bút sắc nhọn của chiếc bút máy. Hai phút sau, cô xuất hiện ngoài cửa nhà bạn.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Ibuki Yuuko mặc đồng phục thủy thủ trắng, trong thời buổi các trường cấp ba đều chuộng đồng phục kiểu Tây, đồng phục thủy thủ gần như đã thành đại từ của học sinh cấp hai, thân hình nhỏ bé của cô gái phối với bộ đồng phục thủy thủ đáng yêu, như cô bé vừa vào cấp hai.</p>
+<p>Cô bé này cởi đôi giày da nhỏ, đôi tất đen ôm ra hình dáng ngón chân nhỏ tròn của cô dẫm lên sàn gỗ nâu, cô không chút khách sáo bước vào phòng ngủ của Minami Yuuki, cầm chiếc bút máy trên bàn học bỏ vào túi.</p>
+<p>"Trộm cắp?" Minami Yuuki ngồi trên giường, nhìn cô gái.</p>
+<p>"Là tịch thu hung khí." Ibuki Yuuko quét mắt quanh bàn, lại cất cả con dao rọc bút chì của Minami Yuuki.</p>
+<p>"Không có bút máy thì bút nước cũng được, bút máy trên bàn mất rồi, cửa hàng tiện lợi cũng mua được một cây với giá rất rẻ."</p>
+<p>"…Không được đi mua."</p>
+<p>"Sao em phải nghe lời đàn chị?"</p>
+<p>"Vì là mẹ con?"</p>
+<p>"Phát ngôn này thật là ghê gớm."</p>
+<p>"Hôm nghỉ hè đó cậu thừa nhận, còn gọi chị là mẹ Yuuko."</p>
+<p>"Hóa ra vậy, lời đùa hôm đó của em đã gây ra hậu quả xấu sao?"</p>
+<p>"Cho nên không được đi mua, nghe rõ chưa?"</p>
+<p>Ibuki Yuuko bước đến bên Minami Yuuki, đưa tay chọc vào eo cậu, bắt cậu trả lời mình.</p>
+<p>Sức cô gái rất nhỏ, những ngón tay mềm mại của cô qua lớp áo ngắn tay mỏng, lướt qua bên eo Minami Yuuki, mang đến cảm giác nhồn nhột.</p>
+<p>Minami Yuuki quay đầu, nhìn vẻ mặt nghiêm túc của cô gái.</p>
+<p>"Nhưng mà, không nghe lời mẹ cũng là chuyện bình thường nhỉ?" Cậu nói.</p>
+<p>"Không được nổi loạn." Ibuki Yuuko lại chọc eo cậu, lần này dùng sức hơn.</p>
+<p>"Nếu đàn chị là mẹ tốt thì em sẽ không nổi loạn đâu."</p>
+<p>"Là mẹ tốt."</p>
+<p>"Tốt xấu không phải chỉ nói là được, phải xem hành động." Minami Yuuki nằm xuống giường, "Em đói rồi."</p>
+<p>Ibuki Yuuko nhanh chóng bước khỏi phòng, năm phút sau, cô bưng một cốc sữa nóng xuống, đặt trước mặt Minami Yuuki.</p>
+<p>"…Sao lại là sữa."</p>
+<p>Trước sự nghi ngờ của Minami Yuuki, Ibuki Yuuko rất bối rối: "Đói chẳng phải nên pha sữa bột sao?"</p>
+<p>"Xin hãy nâng tuổi của em lên một chút, làm một bàn cơm mang qua."</p>
+<p>"Tốn tiền sẽ bị ngoại mắng."</p>
+<p>Minami Yuuki nghĩ sao bỗng có thêm bà ngoại, cậu nhanh chóng hiểu ra, đó là chỉ Ibuki Honoka. Đã Ibuki Yuuko là mẹ, vậy Honoka tự nhiên thành bà ngoại.</p>
+<p>"Vậy dùng tiền tiêu vặt của đàn chị."</p>
+<p>"Không có tiền tiêu vặt."</p>
+<p>Câu trả lời của Ibuki Yuuko không ngoài dự đoán của Minami Yuuki. Hơn nửa năm nay, mỗi lần cậu thấy cô gái mua sắm, đều là đồ người lớn ăn hoặc dùng. Chiếc cặp vải cô đi học còn là mẫu hồi cấp hai.</p>
+<p>"Ngăn kéo bên phải bàn học có tiền, đàn chị cứ lấy tùy ý, sau nhớ trả em là được."</p>
+<p>Ibuki Yuuko nghe nửa đầu, đang bước về phía bàn học, Minami Yuuki nói nửa sau, bước chân cô dừng lại.</p>
+<p>"Phải trả sao?" Cô hỏi Minami Yuuki.</p>
+<p>"Hả? Chỉ là cho đàn chị mượn, đương nhiên phải trả."</p>
+<p>"Nhưng là nấu cơm cho cậu ăn."</p>
+<p>"Người dùng tiền của mình nuôi con mới là mẹ tốt, nếu là dùng tiền của con nuôi con, chẳng phải thành mẹ xấu bóc lột con sao? Đàn chị muốn thành mẹ tốt đúng không?"</p>
+<p>Ibuki Yuuko lắc đầu.</p>
+<p>"Vậy nên, số tiền này là em cho đàn chị mượn, như vậy, coi như là tiền của chính đàn chị."</p>
+<p>Ibuki Yuuko vẫn còn do dự.</p>
+<p>"Không cần rối thế, sau khi đàn chị đi làm, chút tiền này nhanh chóng trả được. Đàn chị cũng không muốn thành mẹ xấu nhỉ? Em không nghe lời mẹ xấu đâu."</p>
+<p>Minami Yuuki lại khuyên cô, Ibuki Yuuko cuối cùng mở ngăn kéo, lấy tiền ra.</p>
+<p>"Đi thôi, mình cùng đi siêu thị." Minami Yuuki nhảy khỏi giường, theo cô gái ra cửa.</p>
+<p>Ibuki Yuuko quay đầu nhìn mặt cậu thiếu niên, ánh nắng chiều từ ngoài hành lang chiếu vào, bóng sáng đỏ cam rơi lên gương mặt tươi cười của cậu thiếu niên. Cậu trông rất vui.</p>
+<p>Như vậy chắc sẽ không nghĩ đến chuyện dùng đầu bút sắc nhọn đâm thủng cổ nữa nhỉ?</p>
+<p>Ánh mắt Ibuki Yuuko nhìn xuống, vượt qua đôi môi hồng của cậu thiếu niên, chiếc cằm cứng cỏi như tượng, rơi xuống chiếc cổ trắng của cậu.</p>
+<p>"Nhìn con mình đến mê mẩn rồi à? Mẹ Yuuko đã có tư cách làm mẹ tốt rồi." Minami Yuuki trêu cô.</p>
+<p>Thang máy đến, Ibuki Yuuko ấn nút đi xuống, nghĩ, mẹ Yuuko sao?</p>
+<p>Trong đầu cô lóe lên hình ảnh hồi nhỏ, mình đuổi theo sau Honoka. Lúc đó bố mẹ còn chưa ly hôn, Honoka thường nắm tay cô, dịu dàng nhìn cô.</p>
+<p>Cửa thang máy mở, Ibuki Yuuko nắm tay Minami Yuuki, dắt cậu bước vào.</p>
+<p>【Kế hoạch của bạn thuận lợi, hơn một tháng nay, bạn giả làm đứa trẻ đáng thương chán đời, thành công khiến Ibuki Yuuko quan tâm, thương yêu bạn hơn. Sau vụ thư viện, bạn xác định sự quan tâm của Ibuki Yuuko dành cho bạn đã đủ, bắt đầu bước tiếp theo.】</p>
+<p>【Bạn không còn chỉ chờ Ibuki Yuuko đến gần, bị động khơi dậy tình cảm của cô nữa, bạn chủ động xuất kích, ép Ibuki Yuuko xây dựng mối quan hệ mới với bạn, từ người cứu và người được cứu, thành người giám hộ và người được giám hộ.】</p>
+<p>【Bạn gọi cô là mẹ Yuuko, dưới vẻ mặt bình thản của cô là nội tâm nổi sóng.】</p>
+<p>【Bạn cùng cô đến siêu thị, mua bữa tối và nguyên liệu ngày mai. Căn hộ bạn thuê có bếp từ, có vài dụng cụ bếp cơ bản, Ibuki Yuuko nấu cơm cho bạn ở nhà bạn.】</p>
+<p>【Tay nghề của cô gái không bằng Asano Nao, nhưng thái độ hoàn toàn khác Asano Nao, ánh mắt nhìn bạn hoàn toàn khác, mang đến cho bạn vị ngon của tinh thần. Nếu nói, Asano Nao là chú mèo cam nhiệt tình và chín chắn muốn đến gần bạn mà không dám lại gần, thì Ibuki Yuuko là chú mèo đen con lạnh lùng xem bạn như con nhưng tình cảm nhạt.】</p>
+<p>【Bạn lấy lý do mẹ con nên ăn cơm cùng nhau, để Ibuki Yuuko ăn cùng bạn.】</p>
+<p>【Ăn xong, bạn chào tạm biệt Ibuki Yuuko, và dặn cô mỗi sáng đến sớm một chút, chuẩn bị bữa sáng và cơm hộp trưa cho bạn.】</p>
+<p>【Bạn nhắn tin cho Asano Nao, nói không đến nhà cô ăn nữa. Để tránh cô nghĩ nhiều, bạn nhấn mạnh cô vẫn là bạn tốt của bạn, món cô nấu cũng cực ngon, chiều bạn vẫn đến thăm cô, chỉ là bây giờ bạn tìm thấy một đàn chị nhỏ con để trải nghiệm quan hệ mẹ con, phải ăn cơm cùng người nhà mới.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-073.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <span class="btn">Chương sau ›</span>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>giếng trời</b>: (天井) Khoảng thông tầng nhìn từ trên xuống, thường thấy ở thư viện, trung tâm thương mại.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 73: Em trầm cảm rồi · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 73</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 73: Em trầm cảm rồi</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Bạn quay đầu, thấy Ibuki Yuuko phía sau, biết chuyện tình của hai người ổn rồi.】</p>
+<p>Giỏi thật, giả bị <span class="tip" tabindex="0" role="button" data-tip="(玉玉症) Từ lóng mạng Trung: &quot;玉玉&quot; đọc gần giống &quot;郁郁&quot; (u uất) nên dùng đùa thay cho &quot;抑郁症&quot; (trầm cảm); thường dùng với giọng giả vờ đáng thương để lấy lòng thương hại." data-n="1">trầm cảm</span> lừa cô gái nhiệt tình đúng không!</p>
+<p>Nhìn những dòng chữ mô phỏng, Minami Yuuki thán phục thao tác của mình.</p>
+<p>Không hổ là mình!</p>
+<p>Nếu chỉ lần xe tải ấy, biết đâu là một sự trùng hợp nào đó, giờ, Ibuki Yuuko lại cắn câu lần nữa, không thể dùng trùng hợp để giải thích.</p>
+<p>Đây chính là quy luật của Ibuki Yuuko, cô gái thấy cậu "tìm chết" thì không thể bỏ mặc.</p>
+<p>Cậu tiếp tục xem chữ mô phỏng.</p>
+<p>【Ibuki Yuuko nắm cổ tay bạn, kéo bạn về phía bờ sông, sức cô rất nhỏ, dù dùng cả hai tay cũng không kéo nổi bạn.】</p>
+<p>【Dáng vẻ cố gắng của cô, và sự thật không tiến triển chút nào khiến bạn thấy thú vị.】</p>
+<p>【Bạn chủ động đứng dậy, hai chân rời khỏi mặt sông phản chiếu bầu trời, đứng trên mặt đất vững chắc.】</p>
+<p>【Cô gái lại nắm chặt tay bạn, kéo bạn rời khỏi bờ sông dưới hàng anh đào, kéo bạn lên vỉa hè lát gạch đá.】</p>
+<p>【Thấy bạn rời xa dòng sông, cô yên tâm, bàn tay nhỏ mềm rời lòng bàn tay bạn, quay người đi về phía cửa hàng tiện lợi.】</p>
+<p>【Bạn đi sau cô, cùng cô dạo qua các kệ hàng, nhìn cô mua cà phê và kem que, rồi bước ra khỏi cửa hàng tiện lợi.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Theo lời "cảm ơn quý khách" của nhân viên, Minami Yuuki và Ibuki Yuuko bước ra khỏi cửa hàng tiện lợi, hơi nóng phả vào mặt, làn da vừa được nghỉ ngơi chốc lát trong cửa hàng lại phải chịu nắng gắt thiêu đốt.</p>
+<p>"Đàn chị hơi quá đáng nhé, rõ ràng kéo em lại đây, mà chẳng thèm để ý đến em." Minami Yuuki đi bên cạnh Ibuki Yuuko.</p>
+<p>"Chỉ kéo cậu rời bờ sông." Ibuki Yuuko đáp, cô cong khuỷu tay xách túi ni lông.</p>
+<p>Túi nhân viên đưa cho cô quá lớn, với chiều cao của cô, nếu thả tay xách, đáy túi sẽ kéo lê trên đất.</p>
+<p>Minami Yuuki lấy túi ni lông từ tay cô gái.</p>
+<p>"Em chỉ thấy phong cảnh bên đó đẹp, ngồi đó ngắm thôi."</p>
+<p>"Chỗ đó nguy hiểm."</p>
+<p>Ibuki Yuuko không để ý ý đồ của Minami Yuuki, chỉ quan tâm bản thân hành vi nguy hiểm.</p>
+<p>"Chỗ nào không nguy hiểm đâu? Như giờ, bên cạnh là đường ô tô, xe cộ qua lại, em ngã về hướng đó thì dễ dàng bỏ mạng dưới bánh xe nhỉ?" Nói rồi, Minami Yuuki cố ý đi mép vỉa hè.</p>
+<p>Ibuki Yuuko quay đầu, ánh mắt quét qua những chiếc xe qua lại, cô nắm lấy bàn tay Minami Yuuki, kéo cậu vào phía trong cùng của vỉa hè.</p>
+<p>Bàn tay cô gái nhỏ, bóng, trắng, như bàn tay búp bê, nhưng bàn tay này lại có hơi ấm khác búp bê, nắm chặt ngón tay Minami Yuuki.</p>
+<p>Minami Yuuki nghiêng đầu, nhìn mặt cô, gương mặt tinh xảo ấy không hiện cảm xúc, nhưng Minami Yuuki có thể thấy ý chí trong lòng cô gái qua đó.</p>
+<p>Lúc cô định buông tay, Minami Yuuki nói: "Em cũng có thể bỗng chóng mặt, chạy ra giữa đường."</p>
+<p>Bàn tay vừa lỏng của cô gái lại nắm chặt bàn tay cậu.</p>
+<p>Trên vầng trán trắng ngần của cô, vì nhiệt độ nóng gay gắt mà hiện một lớp mồ hôi li ti, mồ hôi dính vài sợi tóc, cảnh này thêm cho vẻ thanh nhã như búp bê của cô gái chút hơi thở cuộc sống.</p>
+<p>Nhìn gương mặt nghiêng của cô, nắm bàn tay cô, Minami Yuuki bất giác rung động.</p>
+<p>Búp bê Nhật có vẻ đẹp thanh nhã thuần khiết khác người thật, nhưng vì thế cũng mất đi sinh khí của người thật. Trong ký ức, Minami Yuuki từng quan sát kỹ con búp bê của em gái Kokoa, khi cậu bị vẻ thanh nhã của búp bê thu hút, cũng bị tử khí nặng nề của nó làm run rẩy, nhất là vào ban đêm.</p>
+<p>Cậu từng nghĩ, có tồn tại thứ vừa có vẻ thanh nhã của búp bê, vừa có sinh khí của người thật không.</p>
+<p>Giờ, sự kết hợp tuyệt diệu như mơ giữa búp bê và người thật này ở ngay trước mắt cậu, ngay trong lòng bàn tay cậu.</p>
+<p>Ánh mắt cậu nóng lên, không nhịn được quét qua cơ thể Ibuki Yuuko, nghĩ xem nên cho cô gái búp bê này mặc quần áo thế nào, bày dáng điệu ra sao.</p>
+<p>Cậu nghĩ đến văn bản mô phỏng trước đó miêu tả, cậu muốn đưa Ibuki Yuuko về nhà, thay quần áo cho cô, trưng bày cô trong tủ kính, trước đây cậu thấy hơi quá, giờ cậu thấy quá bảo thủ.</p>
+<p>"Kết bạn LINE đi, đàn chị." Cậu dùng tay kia lấy điện thoại.</p>
+<p>"Không cần." Ibuki Yuuko từ chối.</p>
+<p>"Ngày 11 tháng 8, trời nắng. Hôm nay gặp đàn chị Ibuki, muốn kết bạn LINE với chị, bị nói 'không cần', lời nói thẳng thừng không che giấu như vậy làm tổn thương sâu sắc tâm hồn non nớt của em, để lại cho em chấn thương tinh thần. Đây không phải lỗi của đàn chị Ibuki, chị chỉ nói ra sự thật. Đúng vậy, 'không cần', đàn chị Ibuki 'không cần' em, đất nước này 'không cần' em, thế giới này 'không cần' em, sự tồn tại của bản thân em không quan trọng, không có giá trị, thiếu em cũng không gây phiền phức cho ai, việc gì. Có lẽ em không nên tồn tại trên thế giới này…"</p>
+<p>Minami Yuuki đọc tại chỗ bài văn nhỏ, nói được nửa, Ibuki Yuuko đã lấy điện thoại.</p>
+<p>"Chị kết bạn với em, xin đừng nghĩ vậy nữa." Cô nói.</p>
+<p>Thế là nhượng bộ rồi, ngây thơ đến đáng yêu, đàn chị Ibuki ơi!</p>
+<p>Thêm tài khoản của Ibuki Yuuko, Minami Yuuki đặt ghi chú cho cô là "vợ chưa cưới", bỏ riêng vào một nhóm bạn bè.</p>
+<p>Đến chung cư rồi, sắp chia tay, Minami Yuuki thấy không nỡ, suy nghĩ có nên dùng chứng trầm cảm để uy hiếp Ibuki Yuuko đến nhà mình không.</p>
+<p>Cậu từ bỏ, trầm cảm chỉ là lực khởi đầu cậu dùng để đẩy quan hệ, nếu cứ uy hiếp mãi thì không còn là tác phẩm mọi lứa tuổi, mà là tác phẩm người lớn.</p>
+<p>"Mai gặp, đàn chị Ibuki."</p>
+<p>Cậu đưa túi siêu thị cho Ibuki Yuuko, vẫy tay, bước ra khỏi thang máy.</p>
+<p>【Bạn xin LINE của Ibuki Yuuko, bị từ chối, bạn giả vờ tự bỏ cuộc, tuyệt vọng với cuộc sống, buộc cô gái chủ động kết bạn LINE với bạn.】</p>
+<p>【Sự thành công của kế hoạch khiến bạn tự tin tăng nhiều, cũng khiến bạn càng ưng cô gái như búp bê này.】</p>
+<p>【Buổi tối, bạn nằm trên giường, bỗng nghĩ, nếu Ibuki Yuuko thật sự là búp bê, sẽ như thế nào? Bạn gọi video cho em gái Kokoa, bảo cô lôi búp bê của mình ra, ăn diện thành lolita thủy thủ tóc đen dài thẳng cho bạn xem. Em gái từ chối bạn, bạn dùng chứng trầm cảm uy hiếp cô. Nửa tiếng sau, bạn nhận được một đống ảnh búp bê.】</p>
+<p>【Bạn chọn vài tấm có cảm giác nhất, gửi cho Ibuki Yuuko, Ibuki Yuuko không để ý đến bạn.】</p>
+<p>【Trong những ngày còn lại của kỳ nghỉ hè, mỗi sáng bạn đến nhà Asano, qua cửa sổ phòng sách quan sát con hẻm trước chung cư.】</p>
+<p>【Mỗi khi thấy Ibuki Yuuko đi qua, bạn nhanh chóng rời đi, "tình cờ gặp" cô ở phía trước.】</p>
+<p>【Bạn hoặc nghiên cứu độ cứng của tường, hoặc quan sát tốc độ xe qua lại, hoặc xem xét sức chịu của cành cây, lần nào Ibuki Yuuko cũng đến bên bạn, kéo bạn rời khỏi những vật nguy hiểm này.】</p>
+<p>【Dần dần cô trả lời LINE của bạn, tuy chỉ giới hạn ở phần có vẻ quan trọng.】</p>
+<p>【Ngày cuối kỳ nghỉ hè, cô kéo bạn ra khỏi lan can tầng ba thư viện, lộ vẻ giận với bạn. Đây là lần đầu cô gái lộ biểu cảm, bạn vui mừng khôn xiết.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-072.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-074.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>trầm cảm</b>: (玉玉症) Từ lóng mạng Trung: "玉玉" đọc gần giống "郁郁" (u uất) nên dùng đùa thay cho "抑郁症" (trầm cảm); thường dùng với giọng giả vờ đáng thương để lấy lòng thương hại.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
