@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 68: Kết hôn? Bị lừa rồi · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 68</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 68: Kết hôn? Bị lừa rồi</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Tại sao lại không định học nhạc chứ? Rõ ràng đã mua guitar, rõ ràng giấc mơ ấy thật như vậy, đẹp như vậy, mà mỗi lần đi ngủ đều chiếu trong đầu mình.</p>
+<p>Chẳng phải cậu nên mượn tiền mình đi đăng ký trường tư thục dạy nhạc sao? Rốt cuộc đã sai ở đâu?</p>
+<p>Asano Nao hoảng loạn, mặt tái đi, ngón tay run rẩy.</p>
+<p>Chẳng lẽ là cô đã làm sai gì?</p>
+<p>Cô nghĩ đến <span class="tip" tabindex="0" role="button" data-tip="(蝴蝶效应) Khái niệm: một thay đổi rất nhỏ ban đầu có thể gây hậu quả cực lớn về sau." data-n="1">hiệu ứng cánh bướm</span> trong phim, chỉ một thay đổi nhỏ cũng làm dòng thế giới thay đổi cực lớn.</p>
+<p>Là hành động của cô khiến thế giới thay đổi sao?</p>
+<p>Tiếp theo phải làm sao, Yuuki-chan còn kết hôn với cô, sinh Miu và Rikka với cô không?</p>
+<p>Đầu óc cô trống rỗng.</p>
+<p>Minami Yuuki hỏi cô chuyện hạc giấy, cô máy móc lên lầu, đưa hạc giấy cho cậu thiếu niên trước bàn ăn, ngay cả lời cảm ơn của cậu thiếu niên cũng không khiến cô hoàn hồn.</p>
+<p>Minami Yuuki lẽ ra nên nhận ra sự bất thường của Asano Nao, nhưng lúc này, tinh thần cậu hoàn toàn bị hạc giấy thu hút.</p>
+<p>【Bạn nhận được món quà chứa đựng tình cảm của [Asano Nao]】</p>
+<p>【Lượt mô phỏng +1】</p>
+<p>Sao lần này chỉ cộng một?</p>
+<p>Cậu nhìn số lượng hạc giấy, không những không giảm mà còn nhiều hơn, cậu cầm một con, đầu đuôi nhọn, nếp gấp hoàn hảo, cũng không làm ẩu.</p>
+<p>Sao lượt mô phỏng nhận được lại ít đi?</p>
+<p>Cậu nghĩ đến phỏng đoán trước đó, thứ hóa thành lượt mô phỏng không phải độ đẹp của hạc giấy, cũng không phải công sức bỏ ra để gấp hạc giấy, mà là——tình cảm chứa đựng.</p>
+<p>Lượt mô phỏng giảm, nghĩa là tình cảm chứa đựng giảm.</p>
+<p>Điều gì khiến tình cảm ít đi?</p>
+<p>Asano Nao thay lòng đổi dạ sao?</p>
+<p>Cậu đưa tay về phía Asano Nao: "Đưa thẻ ngân hàng cho em, em sẽ kết hôn với chị."</p>
+<p>Kết hôn?</p>
+<p>Từ này như tiếng sét, giáng vào nội tâm Asano Nao vì dòng thế giới thay đổi mà trời long đất lở, tối đen một mảng. Ánh chớp mang nhiệt lượng lớn, đánh trúng trận đại hồng thủy hủy diệt thế giới trong lòng cô, làm tai họa bốc hơi, khiến nội tâm cô trở lại sáng tỏ.</p>
+<p>Cô nhanh chóng chạy đến phòng ngủ chính ở tầng một, lấy thẻ ngân hàng, nhẹ nhàng đặt vào lòng bàn tay Minami Yuuki.</p>
+<p>"Còn cần <span class="tip" tabindex="0" role="button" data-tip="(不动产证明) Giấy tờ chứng nhận quyền sở hữu nhà đất ở Nhật, tương đương sổ đỏ." data-n="2">giấy chứng nhận bất động sản</span>." Minami Yuuki lại đưa yêu cầu. Giấy chứng nhận bất động sản chính là sổ đỏ của Nhật.</p>
+<p>Asano Nao lại về phòng, lấy hai bản giấy chứng nhận bất động sản, đặt vào tay Minami Yuuki. Một là nhà Asano, một là căn nhà ở làng Iori.</p>
+<p>Minami Yuuki đặt giấy chứng nhận và thẻ ngân hàng lên bàn, lòng khó hiểu.</p>
+<p>Xem ra tình cảm Asano Nao dành cho mình không hề suy giảm, sao lượt mô phỏng lại ít đi nhỉ?</p>
+<p>Cậu nghĩ một lúc, bỗng có phỏng đoán.</p>
+<p>Chẳng lẽ "tâm ý" trong "quà chứa đựng tâm ý" không phải vô hạn, mà phải hồi phục theo thời gian?</p>
+<p>Quà lần trước tâm ý đầy, nên có thể một lần tăng ba lượt mô phỏng, còn quà lần này, vì tâm ý vừa mới tiêu hao, chưa được rót đầy, nên chỉ tăng được một lượt mô phỏng.</p>
+<p>Càng nghĩ Minami Yuuki càng thấy phỏng đoán này đúng, cách kiểm chứng cũng rất đơn giản, mất vài ngày, thử nghiệm thêm vài lần là được.</p>
+<p>Ngoài cửa sổ, những học sinh mặc cùng loại đồng phục với Minami Yuuki dần nhiều lên, sắp đến giờ vào học.</p>
+<p>Minami Yuuki gác vấn đề lại, chuẩn bị đến trường.</p>
+<p>Cậu lại nghĩ, lượt mô phỏng chỉ cộng 1, ít quá không đủ dùng, ở trường còn có một Ibuki Yuuko có thể cung cấp lượt mô phỏng, có thể nghĩ cách lấy một ít từ cô ấy. Ngoài ra còn Ichinose Shiori, cô gái kết duyên với cậu trong cuộc đời mô phỏng trước nữa, biết đâu cũng là đối tượng có thể mô phỏng.</p>
+<p>Cậu băng qua phòng khách, đến tiền sảnh, vừa nhấc cặp, một bàn tay đưa tới, kéo nhẹ vạt áo cậu.</p>
+<p>Quay đầu lại, cậu thấy Asano Nao ngẩng đầu, đáng thương nhìn cậu.</p>
+<p>"Kết hôn." Asano Nao đưa giấy chứng nhận bất động sản và thẻ ngân hàng ra, nhắc cậu thiếu niên đừng quên lời hứa của mình.</p>
+<p>"Hả? Chị lại tin thật à?" Minami Yuuki ngạc nhiên nhìn cô. "Nghĩ thế nào đây cũng không thể là lời thật chứ?"</p>
+<p>Lời kết hôn cậu nói lúc nãy rất đột ngột, không đầu không đuôi, từ góc độ của Asano Nao, lẽ ra phải thấy cậu đang đùa mới đúng, lấy thẻ ngân hàng và giấy chứng nhận bất động sản ra chỉ là vô điều kiện thỏa mãn cậu.</p>
+<p>Điều cậu không ngờ là, Asano Nao bị câu nói không học nhạc của cậu làm đầu óc tối đen, lúc này người phụ nữ hoàn toàn không có khả năng phân biệt lời cậu nói, chỉ dựa vào sự tin tưởng và tình yêu dành cho cậu, coi mọi thứ là thật.</p>
+<p>"Sắp trễ học rồi, em đi trước, chiều gặp nhé chị!" Minami Yuuki đeo cặp, xách túi cơm hộp và túi giấy đựng hạc giấy, mở cửa nhà.</p>
+<p>Theo tiếng bản lề xoay, ánh nắng rực rỡ bên ngoài chiếu vào, Asano Nao nheo mắt, nhìn bóng lưng Minami Yuuki biến mất trong ánh sáng, sau đó, cánh cửa nhanh chóng chặn ánh nắng, đóng sập lại, bỏ mình cô đứng trong bóng tối sau cánh cửa.</p>
+<p>Kết hôn là đùa sao? Giấy chứng nhận bất động sản trong tay Asano Nao rơi xuống đất, cô đờ đẫn đi lên phòng ngủ tầng trên, nằm xuống giường, ôm chặt chăn.</p>
+<p>Kết hôn là giả, Yuuki-chan cũng không muốn học nhạc.</p>
+<p>Tại sao lại thành ra thế này? Rõ ràng cậu phải thi vào Đại học Nghệ thuật Misaki, rồi hẹn hò với mình, sinh Miu và Rikka.</p>
+<p>Chẳng lẽ, tất cả đều là ảo tưởng của mình?</p>
+<p>Là ảo tưởng đáng khinh, hèn hạ sinh ra khi mình có tinh thần méo mó, ở lâu trong góc tối ẩm ướt?</p>
+<p>Yuuki-chan có thật sự tồn tại không?</p>
+<p>Cô mở bàn thờ nhỏ, nhìn thấy, chạm vào, ngửi thấy chiếc khăn tay thờ bên trong, cô yên tâm.</p>
+<p>Khăn tay là thật, Yuuki-chan cũng phải là thật.</p>
+<p>Nhưng giấc mơ ấy là giả. Dù trước đây là thật, giờ cũng thành giả, vì Yuuki-chan không còn học nhạc nữa.</p>
+<p>Cô nằm lại giường, nhìn trần nhà vô hồn. Trong phòng vốn tối thế này sao? Cô thắc mắc. Thôi, tối chút cũng tốt.</p>
+<p>Minami Yuuki là vầng trăng sáng cô hằng khao khát, câu chuyện tình yêu của hai người trong phim trong mơ là chiếc chậu sứ vẽ hoa văn đẹp, cô biến tình yêu thành nước trong đổ vào chậu, đặt chậu nước này dưới trăng, là có thể thấy dáng trăng sáng phản chiếu trên mặt nước. Những ngày này, cô ôm chậu ngắm, thấy vầng trăng trong nước cũng được cô ôm vào lòng, hạnh phúc và an tâm sinh ra từ đó.</p>
+<p>Vừa rồi, câu nói không học nhạc của Minami Yuuki là một tờ giám định, giám định sự giả dối của bộ phim trong mơ, chậu sứ vì thế vỡ, nước tràn ra, bóng trăng trên mặt nước vỡ nát, theo dòng nước thấm vào đất, mất hút không dấu vết.</p>
+<p>Biến mất chỉ là bóng của trăng, vầng trăng ấy vẫn treo trên trời, nhưng Asano Nao không dám ngẩng đầu nhìn.</p>
+<p>Nếu ngay cả bóng trăng cô cũng không giữ được, thì vầng trăng sáng trên trời cũng sẽ có ngày rời bỏ cô.</p>
+<p>Giờ phút này, so với niềm vui ngước nhìn trăng sáng, nỗi sợ trăng sẽ biến mất làm Asano Nao đau khổ hơn.</p>
+<p>Cô không biết phải làm sao, có lẽ cô nên hạ cánh tay vươn về phía mặt trăng, trở về góc ánh trăng không chiếu tới, cam lòng chỉ lén nhìn trăng.</p>
+<p>Trong sự dằn vặt tâm hồn ấy, cô từ từ ngủ thiếp đi.</p>
+<p>Cô lại đến rạp chiếu trong mơ, màn hình khổng lồ ngay trước mắt cô.</p>
+<p>【《Yuuki và Nao》】</p>
+<p>【Đạo diễn: Minami Yuuki, Asano Nao】</p>
+<p>【Diễn viên chính: Minami Yuuki……】</p>
+<p>Dừng lại!</p>
+<p>Asano Nao hét dừng bộ phim trong lòng, cô đã quyết định không còn bị bộ phim giả này quyến rũ nữa!</p>
+<p>Cô đứng dậy khỏi ghế, muốn rời khỏi rạp chiếu này, quay về trạng thái không ôm ảo tưởng như trước!</p>
+<p>Khi quay người, cô phát hiện bên cạnh ghế thêm một chiếc bàn nhỏ hình vuông, trên bàn đặt một… kính VR?</p>
+<p>Đây là chỉ dẫn ngoài bộ phim sao?</p>
+<p>Nghĩ đến gương mặt Minami Yuuki, cô không nhịn được, đeo kính VR vào.</p>
+<p>Khoảnh khắc sau, mắt cô sáng lên.</p>
+<p>Cô ngạc nhiên phát hiện, mình đang ngồi trên sofa phòng khách xa lạ, đang gấp quần áo.</p>
+<p>Cô giật mình, cả tấm kính sáng bên cạnh lẫn môi trường xa lạ đều khiến cô rất căng thẳng, cô muốn chạy khỏi đây, tìm một góc tối ngồi xổm.</p>
+<p>Nhưng cơ thể không nghe theo cô.</p>
+<p>Đúng rồi, cô đang xem phim VR.</p>
+<p>Bộ phim này quá chân thực, cảm giác gần với hiện thực hơn phim trong mơ, không, là giống hệt hiện thực.</p>
+<p>Gấp hai chiếc áo, "cô" ngẩng đầu, liếc người đàn ông trong vườn.</p>
+<p>Asano Nao nhận ra ngay, đó là Minami Yuuki khi đã trưởng thành. Yuuki có râu lún phún nằm trên ghế dài phơi nắng, cảnh tượng chưa từng thấy này khiến Asano Nao rung động.</p>
+<p>"Cô" cầm chiếc chăn bên cạnh, bước ra vườn, định đắp cho người đàn ông đang ngủ, ai ngờ người đàn ông giả vờ ngủ, nắm cổ tay cô, kéo cô vào lòng.</p>
+<p>Cảm giác của bốn giác quan chân thật vô cùng, thị giác, thính giác, khứu giác, xúc giác, tràn vào thần kinh Asano Nao, khiến cô run rẩy, dù biết đây là ảo, trong lòng cô vẫn sinh ra niềm vui vô hạn.</p>
+<p>Yuuki trưởng thành cúi đầu xuống, vị giác thiếu cũng được bù đắp.</p>
+<p>Niềm hạnh phúc rộng lớn hơn cả vũ trụ bao lấy cô.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-067.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <span class="btn">Chương sau ›</span>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>hiệu ứng cánh bướm</b>: (蝴蝶效应) Khái niệm: một thay đổi rất nhỏ ban đầu có thể gây hậu quả cực lớn về sau.</li>
+    <li id="n2"><b>giấy chứng nhận bất động sản</b>: (不动产证明) Giấy tờ chứng nhận quyền sở hữu nhà đất ở Nhật, tương đương sổ đỏ.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 60: Đàn chị nhỏ con hơi chán đời · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 60</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 60: Đàn chị nhỏ con hơi chán đời</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Ibuki Yuuko bày tỏ lòng cảm ơn với bạn, cảm ơn bạn đã kịp cứu cô, nhưng bạn không thấy trên mặt cô gái một chút sợ hãi hay may mắn sót lại nào.】</p>
+<p>【Người đi đường bên đường vây lại hỏi tình hình hai người, bạn và Ibuki Yuuko lịch sự cảm ơn họ, quay người rời đi.】</p>
+<p>【Bạn nhìn bóng lưng cô gái, dù gặp tai ách như vậy, ánh mắt cô vẫn bình tĩnh, bước chân vẫn vững vàng.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Minami Yuuki theo Ibuki Yuuko bước vào cửa ga tàu điện ngầm, cái nóng mùa hè bị chặn ở bên ngoài, gió mát từ điều hòa thổi lên người, khiến người ta thở ra một hơi.</p>
+<p>"Em có phá hỏng kế hoạch của đàn chị không?" Minami Yuuki bước nhanh hai bước, đến bên cạnh cô gái, cúi đầu nhìn cô.</p>
+<p>"Không hiểu cậu đang nói gì." Ibuki Yuuko nắm quai đeo của chiếc cặp vải.</p>
+<p>Cô mặc áo ngắn tay, cánh tay lộ ra trắng nõn mảnh mai, như món sứ trắng ngà, đẹp mà dễ vỡ.</p>
+<p>"Đàn chị căn bản không định tránh chiếc xe tải đúng không?" Minami Yuuki hỏi dồn.</p>
+<p>Ibuki Yuuko dừng bước, cô ngẩng đầu, khẩu trang trắng che nửa khuôn mặt, đôi mắt phía trên khẩu trang lóe sáng, nhìn chằm chằm Minami Yuuki.</p>
+<p>"Đó là bí mật." Cô cúi đầu, tiếp tục bước.</p>
+<p>Minami Yuuki bước theo cô: "Đã là bí mật thì đàn chị cũng không muốn người khác biết đúng không? Em có thể dùng nó để uy hiếp chị không?"</p>
+<p>"Không được." Cô gái nói câu trả lời bình tĩnh, ngay cả lời tuyên bố uy hiếp thế này cũng không ảnh hưởng được sự thanh nhã của cô. Sự thanh nhã của cô là áo giáp.</p>
+<p>"Hả? Em còn định nói 'nếu đàn chị không hẹn hò với em thì em sẽ đi rêu rao khắp nơi' cơ!"</p>
+<p>"Không ai tin cậu đâu."</p>
+<p>Cô gái quẹt thẻ tàu điện, cửa soát vé phát ra tiếng "tít" lạnh lẽo, tấm chắn nhựa mở ra, sau khi cô gái đi qua lại đóng lại, chặn Minami Yuuki.</p>
+<p>Minami Yuuki cũng quẹt thẻ, đuổi theo cô gái.</p>
+<p>"Đây quả là một vấn đề, nếu người khác đều không tin thì không dùng làm uy hiếp được. Phải có bằng chứng mới được, ngã tư chắc có camera giám sát nhỉ? Nhưng camera chỉ quay được bề ngoài của đàn chị, không quay được nội tâm của đàn chị, đàn chị chỉ cần khăng khăng bảo là bị dọa sợ là xong."</p>
+<p>Cậu tự nói với mình, quan sát biểu cảm của Ibuki Yuuko, cô gái không tiếp lời chủ đề này.</p>
+<p>"Em thấy còn cần làm rõ một chuyện," cậu nắm lấy cổ tay Ibuki Yuuko, "đàn chị vừa rồi là thuận nước đẩy thuyền đúng không? Không phải chủ động chạy ra trước xe tải chứ?"</p>
+<p>Hai người đứng giữa sân ga tàu điện ngầm, sắc lạnh của gạch lát sàn và tường bao bọc họ.</p>
+<p>"Ai biết được?" Ibuki Yuuko giật tay ra, tiếp tục đi.</p>
+<p>Cô không quay đầu nhìn Minami Yuuki, nhưng Minami Yuuki dường như thấy nụ cười nhạt nơi khóe miệng cô qua lời nói. Đây là lần đầu cô gái nói ra lời thật lòng, nhưng thứ thật lòng tùy tiện thốt ra, không qua giằng xé tình cảm này, cũng hóa thành một phần của sự thanh nhã, trở thành một mắt xích, một vảy trên bộ giáp kháng cự.</p>
+<p>Cô đàn chị nhỏ con này, có lẽ vấn đề còn lớn hơn Asano Nao một chút.</p>
+<p>Phiền rồi.</p>
+<p>【Bạn hỏi dồn Ibuki Yuuko sự thật, cô gái mặc nhiên thừa nhận phỏng đoán của bạn. Bạn lại hỏi cô có chủ động bước đến mặt trái của thế gian không, cô nói với bạn, chính cô cũng không rõ.】</p>
+<p>"Phiền rồi." Minami Yuuki ngoài đời xoa trán.</p>
+<p>Chú mèo hoang nhút nhát trước kia thì thôi, sao lần này lại thêm một cô gái có vấn đề nữa!</p>
+<p>Mèo hoang nhút nhát thì dễ xử, chỉ cần cho một môi trường dễ chịu, khoảng cách hợp lý, có thể giúp cô trưởng thành khỏe mạnh.</p>
+<p>Nhưng mèo Ba Tư chán đời thì nuôi thế nào? Thanh nhã thì thanh nhã thật, không ồn không quậy, cũng không sợ người, nhưng sự thanh nhã này là sự thanh nhã chết, là sự thanh nhã siêu thoát trần thế sinh ra từ việc không còn để tâm bất cứ điều gì ở đời, là bộ váy dạ hội do cái chết cắt may.</p>
+<p>Làm sao mới xé được vẻ thanh nhã của cô gái, chạm đến nội tâm cô đây?</p>
+<p>Lười nghĩ rồi, tin vào trí tuệ của bản thân trong mô phỏng thôi!</p>
+<p>Dừng suy nghĩ về hướng đi của cuộc đời mô phỏng, Minami Yuuki với tâm thế người xem, ôn lại cuộc đời mô phỏng, chậc chậc cảm thán.</p>
+<p>"Hèn gì đợt tấn công của mình không có tác dụng, làm ngơ vẻ đẹp của mình, hóa ra không phải vấn đề của mình, mà là vấn đề của cô ấy. Một chiếc xe tải lao vào cô ấy, cô ấy cũng mặt không đổi sắc, nói gì đến mình? Tuy không muốn thừa nhận, nhưng vẻ đẹp của mình vẫn dừng ở tầng trần thế, là một phần của trần thế, còn nội tâm cô ấy đã ở rìa của trần thế, sắp thoát ly."</p>
+<p>Minami Yuuki mở bảng thuộc tính, nhìn Mị lực 9 của mình: "Giá trị 9 chắc sắp đến cực hạn của trần thế, nếu cộng thêm một điểm, không biết sẽ đến mức nào."</p>
+<p>Nhưng mà, mọi điểm thuộc tính đều cần cậu nỗ lực trong cuộc đời mô phỏng mới có được, phải hoàn thành cuộc đời thế nào mới tăng được Mị lực?</p>
+<p>Đi làm nghệ sĩ? Đi làm người mẫu?</p>
+<p>Nhắc mới nhớ, trong lần mô phỏng này, cậu chưa xác định sự nghiệp của mình.</p>
+<p>Nhìn dáng vẻ Ibuki Yuuko, e rằng sẽ không để cậu yên ổn sống hết đời.</p>
+<p>Minami Yuuki tiếp tục mô phỏng.</p>
+<p>【Về đến chung cư, bạn suy nghĩ kế hoạch tiếp theo, bạn quyết định…】</p>
+<p>【1. "Cái chết như gió, tôi là áo gió."; 2. "Cái chết như gió, tôi có bến tránh gió."; 3. "Honoka mới hơn ba mươi tuổi, vẫn còn sinh được."; 4. Mô phỏng tự do】</p>
+<p>Vừa mới nghĩ tin vào trí tuệ của bản thân trong mô phỏng, đã có lựa chọn rồi.</p>
+<p>Giờ phải tự suy nghĩ rồi.</p>
+<p>Lựa chọn một, ý là đi theo bên cạnh Ibuki Yuuko, khi cô nghĩ quẩn thì kịp thời ngăn lại.</p>
+<p>Lựa chọn hai, ý là tìm một nơi khống chế Ibuki Yuuko lại, không cho cô ra ngoài, không cho cô cơ hội đến gần cái chết.</p>
+<p>Lựa chọn ba, ý là cùng Honoka cố gắng, bỏ bản lớn, luyện bản nhỏ, sinh ra một Yuuko nhỏ.</p>
+<p>Trước tiên loại lựa chọn ba.</p>
+<p>Rồi chọn giữa một và hai.</p>
+<p>Một thì mềm mỏng hơn, chỉ theo dõi, hai thì quyết liệt hơn, khống chế trực tiếp.</p>
+<p>Có lẽ chọn hai thì tốt hơn, Ibuki Yuuko đã bệnh nặng không thuốc chữa, lúc này cần dùng liều thuốc mạnh.</p>
+<p>Nhưng cậu hoàn toàn không có kinh nghiệm giam giữ người khác, ngược lại từng bị phụ nữ giam một thời gian.</p>
+<p>Chuyện cũ không dám nhớ lại, Minami Yuuki phẩy đi hồi ức trong đầu, đưa sự chú ý trở lại các lựa chọn.</p>
+<p>Nếu nhốt Ibuki Yuuko lại, trước tiên Ibuki Honoka sẽ biết, sau đó nhà trường sẽ phát hiện.</p>
+<p>Honoka thì chỉ cần cậu cầu xin, chắc sẽ không can thiệp, nhưng phía nhà trường…</p>
+<p>Chọn gì đây?</p>
+<p>Minami Yuuki do dự giây lát, nhấp vào lựa chọn.</p>
+<p>【Bạn quyết định khống chế Ibuki Yuuko quanh mình, vừa ngăn cô gái nghĩ quẩn, vừa có thể tiếp cận cô, thử chạm đến nội tâm cô.】</p>
+<p>Cậu chọn giam Ibuki Yuuko, không phải xuất phát từ cân nhắc dùng thuốc mạnh, thực tế cậu thấy đây là lựa chọn xấu, sẽ dẫn đến hậu quả không tốt.</p>
+<p>Nhưng mà——dù sao cũng có thể mô phỏng lại, thỉnh thoảng tùy hứng một chút cũng không sao nhỉ!</p>
+<p>Lựa chọn hai quá hấp dẫn mà! Sao có thể có người bỏ qua lựa chọn này!</p>
+<p>Nếu Honoka giữ mình trong sạch, thì lựa chọn ba thật ra cũng khá thú vị.</p>
+<p>Hơn nữa, lựa chọn hai tuy phần lớn sẽ dẫn đến hậu quả không tốt, nhưng liều thuốc mạnh này cũng có thể giúp cậu đến gần nội tâm Ibuki Yuuko hơn, từ đó dò xét phần ẩn giấu trong lòng cô!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-059.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-061.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
