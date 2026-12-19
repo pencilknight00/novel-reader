@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 94: Tsundere đã lỗi thời phiên bản rồi! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 94</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 94: Tsundere đã lỗi thời phiên bản rồi!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Bàn ăn yên tĩnh lại, hai bố con đều bận đối phó với bánh mì, giăm bông và thịt xông khói trong đĩa.</p>
+<p>Nấu nướng và Minami Yuuki là hai từ tương khắc, món cần chiên đơn giản này đã là trình độ đỉnh cao của Minami Yuuki.</p>
+<p>"Sao ngày nào cũng ăn bánh mì!" Mayuri ăn no bụng rồi, bắt đầu kiếm chuyện.</p>
+<p>Cô bé không phải không thích bữa sáng kiểu Tây, ngược lại, sự kết hợp bánh mì và thịt khiến cô rất vui. Khi ông nội ở nhà, luôn bắt cô ăn nhiều những loại rau đáng ghét kia.</p>
+<p>"Đợi mẹ cháu về là được ăn bữa sáng khác." Minami Yuuki cố ý nhắc đến Yuuko, thử phản ứng của Mayuri.</p>
+<p>Đúng như dự đoán, con gái rất tức giận.</p>
+<p>"Cháu không muốn bà ấy về!" Cô bé nhảy khỏi ghế, đứng thẳng, nắm chặt nắm đấm.</p>
+<p>Chỉ nghe cách gọi này, một nỗi chua xót đã trào lên từ lòng cô, qua mạch máu nóng bỏng xông lên não, dòng máu cuộn trào nhuộm tình cảm tủi thân này thành sắc đỏ dữ dội, khiến cô giận đùng đùng.</p>
+<p>"Cháu cũng không muốn chú, chú mau rời khỏi nhà cháu!" Cô bé lây sang thù ghét cả Minami Yuuki, người nói ra cách gọi ấy.</p>
+<p>Nói xong, cô chạy nhanh về phòng mình. Tiếng cửa lùa kiểu cũ đập vào tường đặc biệt trầm đục.</p>
+<p>Khoảnh khắc nói ra câu thứ hai, Mayuri đã hối hận, lực đẩy cô chạy đi vừa có oán trách bố mẹ, vừa có hối hận vì đã nói lời như vậy.</p>
+<p>Nằm trên giường phòng mình, Mayuri bồn chồn không yên.</p>
+<p>Mình chỉ nói thế thôi, người đàn ông đó không thật sự rời khỏi nhà chứ?</p>
+<p>Cô đứng dậy, nhẹ nhàng di chuyển đến sau cửa lùa, nghiêng mặt, áp tai vào cánh cửa, nghe kỹ động tĩnh bên ngoài.</p>
+<p>Ngoài cửa có xe chạy qua, một con mèo kêu phía sau, ngoài ra, cô không nghe thấy tiếng gì.</p>
+<p>Rõ ràng lúc này, người đàn ông đó đáng lẽ đang rửa bát ở bồn rửa, phát ra tiếng nước ào ào.</p>
+<p>Cô dần bất an, đi qua đi lại trong phòng một lúc, lại áp tai vào cửa nghe, lâu không nghe thấy động tĩnh, cô kéo cửa ra, bị nỗi lo trong lòng thúc đẩy, đến phòng ăn.</p>
+<p>Bóng dáng quen thuộc bên bàn ăn khiến tim cô đang treo lơ lửng hạ xuống, lo âu tan đi, niềm vui hiện ra.</p>
+<p>Cô khoanh tay, bắt chước dáng điệu chủ nô lệ trên tivi, nói với Minami Yuuki đang ngồi bên bàn ăn chơi điện thoại: "Này, mau dậy làm việc, đi rửa đĩa! Không thì rời khỏi nhà cháu!"</p>
+<p>"Vâng vâng vâng." Minami Yuuki cất điện thoại, bưng đĩa trên bàn vào bếp.</p>
+<p>Mayuri trong lòng đắc ý, cô vừa xác nhận người đàn ông không đi, vừa đánh hiệu quả vào khí thế hống hách của phe Yuuko!</p>
+<p>Cô về phòng, bước chân vui vẻ.</p>
+<p>Điều cô không biết là, không chỉ cô đang "xác nhận" Minami Yuuki, Minami Yuuki cũng đang "xác nhận" cô.</p>
+<p>Với cô con gái mỗi tuần chỉ gặp một lần, gặp mặt cũng không có thời gian sức lực trò chuyện sâu, Minami Yuuki gần như không biết gì.</p>
+<p>Mấy hôm nay, cậu luôn quan sát cô bé, phân tích tính cách cô, xác nhận cách chung sống với cô.</p>
+<p>Đến hôm nay, phân tích này gần xong. Kết luận phân tích… khiến cậu quá kinh ngạc.</p>
+<p>Để kết luận chính xác, cậu còn phải thực hiện một thử nghiệm cuối cùng.</p>
+<p>Cậu bắt đầu rửa đĩa, cố ý phát ra tiếng động lớn, để cô gái đang nghe trong phòng ngủ yên tâm.</p>
+<p>Rồi, cậu kiểm tra máy quay trên tủ rượu, xác định thấy được hình ảnh phòng khách và bếp.</p>
+<p>Mọi thứ chuẩn bị xong, cậu bắt đầu hành động.</p>
+<p>Đúng mười hai giờ, Mayuri đang chơi máy cầm tay lưu game, tắt trò chơi cốt truyện cần đắm chìm, mở một trò giải trí.</p>
+<p>Cô chơi lơ đãng, mắt và tai đều chú ý động tĩnh ngoài cửa.</p>
+<p>Đến giờ ăn trưa rồi, hôm nay người đàn ông đó sẽ mang đồ ăn ngoài gì về?</p>
+<p>Khi hắn gọi cô ăn cơm ngoài cửa, phải đợi đến tiếng thứ mấy mới trả lời? Sau khi trả lời, phải kéo dài bao lâu mới ra?</p>
+<p>Cô bé khổ sở vì những chi tiết này.</p>
+<p>Những vấn đề này thường không nghĩ ra đáp án, đến khi ngoài cửa vang tiếng gọi, Mayuri sẽ tùy cơ hành động.</p>
+<p>Nhưng hôm nay tiếng gọi mãi không vang lên.</p>
+<p>Cô liếc thời gian trên máy cầm tay, gần một giờ rồi, những hôm trước giờ này đã ăn trưa xong.</p>
+<p>Cô đẩy cửa ra một khe, thò đầu ra, bên ngoài rất yên tĩnh, không thấy bóng người đàn ông.</p>
+<p>Đi qua hành lang, đứng trong phòng khách nhìn phòng ăn, cô cũng không thấy bóng dáng trong lòng.</p>
+<p>Nỗi bất an như con chim bỗng bay ngang chân trời, lướt qua trái tim cô.</p>
+<p>Cô đẩy cửa lùa trước phòng ăn, bước vào căn bếp hẹp. Bên bồn rửa inox, hai chiếc đĩa lớn dựng trên giá, nước trên đó đã ráo sạch.</p>
+<p>Trong bếp không có bóng người đàn ông.</p>
+<p>Cô nhanh chóng đi qua hành lang bên kia, đến tiền sảnh.</p>
+<p>Đứng lên chiếc ghế đẩu thấp cạnh đó, cô kiễng mũi chân, nhìn mặt tủ ở tiền sảnh.</p>
+<p>Chìa khóa xe phía trên không thấy.</p>
+<p>Người đàn ông chắc đã không ở nhà.</p>
+<p>Hắn đi mua cơm trưa sao? Sao còn chưa về?</p>
+<p>Nỗi bất an trong lòng cô bé càng mạnh, cô ngồi cạnh tiền sảnh, mỗi lần tiếng xe ngoài đường vọng đến, đều như cái phao câu cá mùa hè rung từng hồi, khiến cô nảy mong chờ.</p>
+<p>Nhưng toàn là cần câu rỗng.</p>
+<p>Mỗi chiếc xe đều không dừng lại, tiếng bánh xe lăn trên đường từ bên này đến, rồi từ bên kia đi, cửa không được mở, người đàn ông không đẩy cửa vào.</p>
+<p>Cô lại đứng lên ghế đẩu nhỏ, nhìn kỹ mặt tủ ở tiền sảnh, trong chậu đá vuông trồng cây thiên môn đông thanh tú, lá cây vươn về phía cửa. Bên chậu hoa trống không, không có chìa khóa xe.</p>
+<p>Cô băng qua phòng khách, băng qua hành lang, đến trước phòng ngủ của người đàn ông, đẩy cửa. Phòng ngủ trải tatami cũng trống không.</p>
+<p>Người đàn ông cũng không ở trong phòng ngủ.</p>
+<p>Ngồi trên sofa phòng khách, cô nhìn phòng ăn phía trước.</p>
+<p>Đã hơn một giờ, từ một tiếng trước, cô đã nên ngồi ăn ở đó với người đàn ông.</p>
+<p>Cô nhớ lại những lời mình nói sáng nay.</p>
+<p>"Cháu cũng không muốn chú, chú mau rời khỏi nhà cháu!"</p>
+<p>"Này, mau dậy làm việc, đi rửa đĩa! Không thì rời khỏi nhà cháu!"</p>
+<p>Giờ, bố thật sự đã đi.</p>
+<p>Mắt cô nhanh chóng chuyển từ ươn ướt sang ướt đẫm, nước mắt lăn từ mặt xuống, cô cúi đầu, định há miệng khóc to.</p>
+<p>"Cạch——"</p>
+<p>Cánh cửa gần phòng khách ở hành lang bỗng mở, đó là phòng ngủ chính, phòng vợ chồng Minami Haruna và Minami Ryouta, phòng Mayuri chưa kiểm tra.</p>
+<p>Minami Yuuki vừa ngáp vừa bước ra.</p>
+<p>"Vào lấy đồ, lỡ ngủ quên, giờ chú đi mua cơm trưa ngay." Cậu nói với giọng áy náy, "Hửm? Sao Mayuri khóc?"</p>
+<p>"Cháu va chân!" Mayuri lau nước mắt, nỗi buồn trào ra không ngừng được, hai dòng nước mắt hóa thành oán trách khác, "Bố là đồ ngốc lớn!"</p>
+<p>【Mayuri rõ ràng thích bánh mì và thịt chiên, vậy mà lấy lý do bạn luôn làm bữa sáng như vậy để mắng bạn.】</p>
+<p>【Bạn nghi ngờ, thử nghiệm chút, phát hiện một điều khiến bạn tâm trạng phức tạp.】</p>
+<p>【Con gái bạn——Minami Mayuri, là một tsundere.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-093.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-095.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
