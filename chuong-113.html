@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 113: Mau trốn vào tủ quần áo (chương bù) · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 113</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 113: Mau trốn vào tủ quần áo (chương bù)</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Nhìn dòng chữ mô phỏng, Minami Yuuki xoa sống mũi.</p>
+<p>Sao nhân vật then chốt lại xuất hiện ở chỗ Senju Kazumi chứ?</p>
+<p>Phiền rồi đây, nhờ cô giúp thì quá áy náy, mà không nhờ thì lại quá phí.</p>
+<p>Bản thân trong mô phỏng sẽ chọn thế nào?</p>
+<p>【Cậu biết tình cảm của Senju Kazumi dành cho cậu, không nỡ đem sự dằn vặt này đến cho cô. Cậu xưa nay không ngại lợi dụng tình yêu người khác dành cho mình, nhưng chỉ giới hạn ở những đối tượng quan hệ nông cạn, tuy cậu và Senju Kazumi mới quen chưa lâu, nhưng trong lòng cậu, cô đã là bạn thân.】</p>
+<p>【Trước sự gặng hỏi của Senju Kazumi, cậu cho qua loa.】</p>
+<p>【Cậu lại hỏi Asano Nao và Ibuki Yuuko, đều không có kết quả.】</p>
+<p>【Tòa điều dưỡng của Bệnh viện Đại học Chigusa không lớn, bệnh nhân vốn không nhiều, phần lớn là người già khó liên lạc, kế hoạch của cậu rơi vào bế tắc.】</p>
+<p>【Ibuki Yuuko hay đến bám cậu, Asano Nao luôn ở nhà đợi cậu, cậu lờ họ đi, tất bật chạy đi tìm bệnh nhân. Cậu từng nghĩ đến việc nhờ Ichinose Shiori giúp, nhưng giao tình giữa cậu và cô chưa đủ để nhờ cô làm chuyện này.】</p>
+<p>【Gần đến kỳ nghỉ hè, Senju Kazumi qua Asano Nao biết chuyện cậu cứ tìm bệnh nhân ở tòa điều dưỡng, cô rất khó hiểu, rõ ràng từ lâu cô đã nói với cậu chị họ cô nằm ở tòa điều dưỡng, vì sao cậu còn tìm tiếp. Cô rất nhanh nghĩ ra đáp án.】</p>
+<p>【Kỳ nghỉ hè, cô chủ động liên lạc với cậu, dẫn cậu đi gặp chị họ. Cô không hỏi mục đích của cậu, chỉ dẫn cậu đến phòng bệnh của chị họ rồi viện cớ rời đi.】</p>
+<p>【Cậu cảm thán sự tốt bụng của Senju Kazumi.】</p>
+<p>Quả nhiên vẫn phải là cậu, Kazumi à! Minami Yuuki rất cảm động.</p>
+<p>【Chị họ của Senju Kazumi nhập viện vì phẫu thuật phổi, cô đã ở đây nửa năm, khoảng một tháng nữa là có thể khỏi bệnh xuất viện.】</p>
+<p>【Vì thân phận của cô, cậu không tiện kết giao sâu, thế là hai bên tiến hành một cuộc giao dịch thuần túy, dùng tiền đổi lấy việc cô giúp cậu làm giả.】</p>
+<p>【Cậu định bán bài hát để gom tiền, viết vài bản nhạc, gửi cho ca sĩ đang nổi. Trước khi tiền bản nhạc về tay, cậu vay Asano Nao một khoản, trả cho chị họ của Senju Kazumi.】</p>
+<p>【Chị họ nói với y tá, cậu là em trai cô, sẽ thường xuyên đến thăm, y tá ghi tên cậu vào sổ, từ đó cậu có quyền ra vào tòa điều dưỡng. Dù quyền tự do này chỉ kéo dài một tháng.】</p>
+<p>【Sau mấy ngày quan sát, cậu cơ bản nắm được thời gian Nakajima Youhei đến tòa điều dưỡng, mỗi ngày sau bữa tối, người đàn ông sẽ đến phòng con gái ngồi đến hết giờ thăm bệnh.】</p>
+<p>【Cậu ấn định thời gian tiếp cận Nakajima Reina vào ban ngày, như vậy có thể tránh Nakajima Youhei.】</p>
+<p>【Lần hành động đầu tiên diễn ra vào buổi sáng, khi người đến thăm khá đông. Sau khi đăng ký ở y tá quầy lễ tân, cậu đi đến phòng 303.】</p>
+<p>【Một lát sau khi gõ cửa, cậu nghe thấy tiếng Nakajima Reina nói mời vào.】</p>
+<p>【Cậu đẩy cửa bước vào, Nakajima Reina nằm trong lớp chăn trắng muốt, chỉ lộ ra hai cánh tay khoác ống tay áo xanh nhạt và gương mặt hơi ngạc nhiên.】</p>
+<p>【Trước ánh mắt khó hiểu của cô, cậu chọn……】</p>
+<p>【1. "Không được động đậy, cô đã bị tôi bắt cóc rồi!"; 2. "Cô là con gái của thầy Nakajima phải không?"; 3. "Cô biết không, tốc độ cánh hoa anh đào rơi là <span class="tip" tabindex="0" role="button" data-tip="(秒速五厘米) Tốc độ cánh hoa anh đào rơi theo lời nhân vật trong phim hoạt hình &quot;Byousoku 5 Centimeter&quot; (Makoto Shinkai), cũng là tên phim." data-n="1">5 centimet trên giây</span>."; 4. Mô phỏng tự do】</p>
+<p>Lựa chọn lần hai rồi! Minami Yuuki nở nụ cười.</p>
+<p>Có lựa chọn nghĩa là chuyện tình đang tiến triển, quả nhiên, làm ngược lại ý kiến của Asano Nao là đúng!</p>
+<p>Sau cơn phấn khích, cậu nhìn các lựa chọn trên giao diện mô phỏng.</p>
+<p>Ngoài lựa chọn 2, lựa chọn 1 và 3 đều không đứng đắn. Bắt cóc là ý gì? Tốc độ cánh hoa anh đào rơi lại là chủ đề chẳng liên quan gì?</p>
+<p>Lần này chẳng cần nghĩ kỹ, đáp án quá rõ ràng.</p>
+<p>Minami Yuuki bấm 3, chủ đề tốc độ hoa anh đào.</p>
+<p>Lựa chọn 2 chắc chắn là sai. "Cô là con gái của thầy Nakajima phải không?", trông như câu giải thích thân phận, mở chủ đề tốt nhất, nhưng nó nhắc đến "Nakajima Youhei".</p>
+<p>Sau lần chọn trước, Minami Yuuki khó khăn lắm mới vòng được qua Nakajima Youhei, gặp được Nakajima Reina, nếu chọn cái này, sẽ lại đưa Nakajima Youhei vào mối quan hệ của họ, vậy thì lần vòng tránh trước có ý nghĩa gì? Cho nên không chọn được.</p>
+<p>Trong số còn lại, trò đùa bắt cóc quá lố, chỉ có nói chuyện hoa anh đào, tuy hơi đột ngột nhưng vẫn coi là bình thường.</p>
+<p>【Cậu bước vào phòng bệnh, ngồi xuống chiếc ghế cạnh giường Nakajima Reina, trò chuyện với cô về tốc độ của hoa anh đào.】</p>
+<p>【Giờ đã là giữa hè, mùa anh đào nở đã qua từ lâu, chủ đề của cậu không đúng lúc; cô chưa từng gặp cậu, cậu cũng không có ý tự giới thiệu, sự xuất hiện của cậu khiến cô bối rối.】</p>
+<p>【Cậu là một dị thường nhỏ bé xông vào cung đình của cô thiếu nữ như <span class="tip" tabindex="0" role="button" data-tip="(妃殿下) Cách gọi kính trọng vợ của thân vương trong hoàng thất Nhật; ở đây ví Reina như một vị công nương nho nhã trong cung điện." data-n="2">phi điện hạ</span>, cô nhìn cậu bằng chút hứng thú nhàn nhạt, đáp lại lời cậu.】</p>
+<p>【Cô tưởng cậu sẽ để lại thông tin của mình, nhưng cô đã nhầm, nửa tiếng sau, cậu từ biệt cô, sự rời đi của cậu cũng như lúc đến, không để lại một dấu vết nào, giọng nói của cậu còn đọng trong tâm trí Nakajima Reina, hóa thành vài sợi nghi hoặc.】</p>
+<p>【Sáng hôm sau, cậu lại gõ cửa phòng Nakajima Reina, ngồi bên cạnh cô.】</p>
+<p>【Cậu than phiền với Nakajima Reina về cái nóng bên ngoài, tàu điện ngầm chật chội, cậu không hề nhắc đến thân phận của mình, như thể cậu và cô là mối quan hệ chẳng cần khách sáo. Hơn nửa tiếng sau, cậu quay người rời đi.】</p>
+<p>【Suốt một tuần, mỗi sáng cậu đều xuất hiện trong phòng bệnh của Nakajima Reina, khi thì nói với cô vài lời, khi thì cùng cô nhìn ra vườn hoa. Các cuộc trò chuyện của hai người cơ bản là cậu kể, khi cùng ngắm vườn hoa thì cả hai chìm vào im lặng.】</p>
+<p>【Trước đây Nakajima Reina nghĩ cậu là con vật nhỏ vô tình xông vào lãnh địa của cô, theo việc cậu đến thường xuyên, cách cư xử cực kỳ thân quen, cô gái dần coi cậu như khách của mình, cuộc gặp mỗi sáng là sự ngầm hiểu giữa hai người.】</p>
+<p>【Cậu như cơn gió buổi sớm, thổi vào từ cánh cửa mở, lướt qua đồ đạc trong phòng, nâng vài sợi tóc của cô, rồi lại thổi ra từ cửa sổ mở, ngoài một làn mát lạnh thì không để lại gì.】</p>
+<p>【Một ngày sau đó một tuần, khi hai người cùng nhìn ra ngoài cửa sổ, cậu bỗng hỏi cô, thích nhất loài hoa nào trong vườn.】</p>
+<p>【Cô chọn hoa cẩm tú cầu xanh.】</p>
+<p>【Sáng hôm sau, khi bước vào phòng bệnh, một tay cậu giấu sau lưng. Dưới ánh mắt ngạc nhiên của cô, cậu đến bên giường, đưa cho cô bông cẩm tú cầu vừa hái từ sau lưng.】</p>
+<p>【Nhận lấy bông cẩm tú cầu, cô nói lời cảm ơn cậu.】</p>
+<p>【Bông cẩm tú cầu xanh nhạt đặt trên chăn trắng tinh, như một mảng trời xanh nhỏ lộ ra giữa tầng mây trắng, những ngón tay mảnh mai của cô gái lướt trên từng cánh hoa nhỏ của chùm hoa, cô nở nụ cười.】</p>
+<p>【Cậu lấy cốc giấy đầu giường rót nửa cốc nước, để cô cắm cẩm tú cầu vào đó.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Cửa sổ phòng bệnh rất lớn, chiếm gần hết bức tường, màu xanh biếc của bầu trời lấp đầy khung cửa, hòa với bông cẩm tú cầu màu xanh da trời trên tay cô gái.</p>
+<p>Cành của chùm cẩm tú cầu rất ngắn, ngâm cả trong cốc giấy, chùm hoa xòe ra phía trên miệng cốc, từng cánh hoa khẽ rung rinh.</p>
+<p>Cô gái ngắm bông cẩm tú cầu trên tay, có chút thất thần, trong đôi mắt đen láy của cô hiện lên bóng phản chiếu màu xanh.</p>
+<p>"Chị Reina còn thích loại hoa nào khác không?" Minami Yuuki hỏi.</p>
+<p>Nakajima Reina lắc đầu: "Nếu bị y tá phát hiện thì sẽ bị mắng đấy."</p>
+<p>"Cũng phải, tuy em tự tin hái sạch hoa vườn mà không bị phát hiện, nhưng ở chỗ chị Reina thì giấu không được nhỉ."</p>
+<p>Nakajima Reina bị lời thiếu niên chọc cười, cô nói: "Nếu hoa trong vườn mất hết thì lúc nhìn ra ngoài chị cũng sẽ buồn lắm. Cứ để chúng lặng lẽ mọc trong đất đi."</p>
+<p>"Sao lại chọn cẩm tú cầu? Tuy rất đẹp, nhưng chẳng thơm chút nào mà?"</p>
+<p>"Ừm——, vì chị ngồi ở đây chỉ nhìn thấy những bông hoa ấy, hoàn toàn không ngửi được mùi hương."</p>
+<p>"Cũng phải, vì không ngửi được nên không cần để ý mùi hương, chỉ cần nhìn hình dáng là đủ."</p>
+<p>Minami Yuuki dừng một chút, chuyển ánh nhìn từ bông cẩm tú cầu trên tay cô gái ra ngoài cửa sổ, cậu đứng dậy, vườn hoa thu trọn vào tầm mắt.</p>
+<p>"Hay là……" Lời cậu chưa kịp nói ra, sau lưng bỗng vang lên tiếng gõ cửa.</p>
+<p>Tiếng gõ rất rõ, không phải ở phòng bên cạnh, mà ở ngay ngoài cửa phòng Nakajima Reina.</p>
+<p>Nakajima Reina nhìn về phía cửa, nghĩ chắc là bố đã đến.</p>
+<p>Cô lại nhìn sang thiếu niên đến giờ vẫn chưa tự giới thiệu, định giải thích sơ qua với cậu, rồi giới thiệu bố cho cậu quen.</p>
+<p>Nhưng thiếu niên giật mình vì tiếng gõ cửa, vội vàng đứng dậy khỏi ghế, kéo cửa tủ quần áo ra.</p>
+<p>Cánh tủ khép lại, thiếu niên đã trốn vào trong tủ.</p>
+<p>Ơ? Tại sao phải trốn? Nakajima Reina hơi rối.</p>
+<p>"Reina?" Nakajima Youhei ngoài cửa mãi không nghe tiếng con gái, khẽ gọi.</p>
+<p>"Vâng, bố vào đi ạ." Nakajima Reina vội lên tiếng.</p>
+<p>Nakajima Youhei đẩy cửa bước vào, ngồi xuống chiếc ghế cạnh giường.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-112.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-114.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>5 centimet trên giây</b>: (秒速五厘米) Tốc độ cánh hoa anh đào rơi theo lời nhân vật trong phim hoạt hình "Byousoku 5 Centimeter" (Makoto Shinkai), cũng là tên phim.</li>
+    <li id="n2"><b>phi điện hạ</b>: (妃殿下) Cách gọi kính trọng vợ của thân vương trong hoàng thất Nhật; ở đây ví Reina như một vị công nương nho nhã trong cung điện.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

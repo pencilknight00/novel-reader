@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 111: Đều tại Yuuko! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 111</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 111: Đều tại Yuuko!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Kết thúc rồi? Minami Yuuki kinh ngạc.</p>
+<p>Tuy dòng chữ mô phỏng cứ lộ ra điềm chẳng lành, cậu vẫn không ngờ lại kết thúc nhanh đến vậy.</p>
+<p>Mình mới chọn có một lựa chọn thôi mà!</p>
+<p>Lần mô phỏng cuộc đời này khắt khe thế sao, chọn một lựa chọn đã thẳng tiến Bad End rồi?</p>
+<p>Cậu nhìn sang màn hình tổng kết.</p>
+<p>【Tổng kết lần này】</p>
+<p>【Điểm số: 29】</p>
+<p>【Giai đoạn đã trải qua: Giai đoạn theo đuổi】</p>
+<p>【Lời bình: Tình cảm của hai bạn dừng lại ở tình bạn và chút thiện cảm mơ hồ, hai bạn ở bên nhau quá nhạt nhẽo, không cảm nhận được tình yêu từ đối phương.】</p>
+<p>【Phần thưởng: Bạn nhận được một ít kinh nghiệm học tập】</p>
+<p>Tình cảm chưa đủ sao?</p>
+<p>Minami Yuuki thở dài, cái đầu đang gối trên tay vịn sô pha trượt xuống một chút, gối lên cánh tay gập lại. Ngoài cửa sổ, trời dần tối, từ trong bếp bay ra mùi thịt viên hamburger.</p>
+<p>Cậu nhớ lại lần mô phỏng này, cách cậu và Nakajima Reina ở bên nhau quả thật rất nhạt nhẽo.</p>
+<p>Nakajima Reina lúc nào cũng nằm trên giường bệnh, đừng nói ra khỏi bệnh viện, cậu thậm chí chưa từng cùng cô gái bước ra khỏi tòa nhà nội trú. Bối cảnh duy nhất trong bộ phim của cậu và Nakajima Reina là phòng bệnh.</p>
+<p>Những cuộc trò chuyện của họ cũng chưa từng gợn lên chút sóng nào.</p>
+<p>Ở bên nhau như thế, đương nhiên không thể sinh ra rung động trong tim, càng đừng nói từ nơi rung động ấy tấu lên khúc nhạc của tình yêu.</p>
+<p>Phải làm thế nào mới khiến tình yêu nảy mầm đây? Minami Yuuki phiền não.</p>
+<p>Cậu lại nghĩ đến các lựa chọn trong lần mô phỏng.</p>
+<p>「1. "Làm sao để bố vợ đồng ý chuyện của chúng ta đây?"」</p>
+<p>「2. "Giấu bố vợ mà hành động thôi."」</p>
+<p>「3. "Nao, Yuuko và Kazumi cũng không tệ."」</p>
+<p>Tạm thời chưa biết ba lựa chọn này có phải đều là lựa chọn tốt không, nhưng có thể khẳng định một điều: lựa chọn 1, tiếp cận Nakajima Reina thông qua Nakajima Youhei, là lựa chọn tồi.</p>
+<p>Điểm khác nhau giữa lựa chọn 2 và lựa chọn 1 là có liên lạc với Nakajima Youhei hay không.</p>
+<p>Nakajima Youhei là nhân tố tiêu cực? Rõ ràng quan hệ hai cha con họ trông cũng khá tốt mà.</p>
+<p>Hay vấn đề không nằm ở Nakajima Youhei? Mà là ảnh hưởng do Nakajima Youhei mang lại?</p>
+<p>Là Ibuki Yuuko?</p>
+<p>Nếu không chọn tiếp cận bà xã mới qua đường bố vợ, cậu sẽ không phải giới thiệu Honoka với Nakajima Youhei làm quen, mà Ibuki Yuuko đã được chữa lành qua giấc mơ rồi, không cần cân nhắc cô nữa.</p>
+<p>Nếu Nakajima Youhei và Honoka không kết hôn, Ibuki Yuuko sẽ không thành em gái của Nakajima Reina, cô sẽ không có tư cách đến bệnh viện.</p>
+<p>Cô nàng búp bê cũng sẽ không chen vào giữa cậu và Nakajima Reina.</p>
+<p>Trong lần mô phỏng, không biết Ibuki Yuuko đã nói gì với Nakajima Reina mà Nakajima Reina lại cam tâm làm <span class="tip" tabindex="0" role="button" data-tip="(僚机) Vốn là máy bay yểm trợ bên cánh; tiếng lóng chỉ người giúp bạn tán tỉnh, làm &quot;cánh phụ&quot; cho người mình thích." data-n="1">wingman</span> cho cô. Một khi Nakajima Reina đã tự định vị mình là wingman, thì tình yêu rất khó mà nảy sinh.</p>
+<p>Minami Yuuki nghi ngờ, chính Ibuki Yuuko đã phá hỏng tình cảm giữa cậu và Nakajima Reina.</p>
+<p>Dĩ nhiên không thể trách cô nàng búp bê, ngược lại, một cô gái chủ động, hành động mạnh mẽ đến thế càng khiến Minami Yuuki rung động hơn.</p>
+<p>So với Ibuki Yuuko, Asano Nao tiêu cực hơn nhiều, trong lần mô phỏng này đất diễn còn chẳng bằng Senju Kazumi.</p>
+<p>Quay đầu lại, Minami Yuuki nhìn Asano Nao đang bưng thức ăn lên bàn. Asano Nao nhận ra ánh nhìn của cậu, chiếc cổ trắng ngần rụt lại, rụt rè quay người đi.</p>
+<p>Nếu là Ibuki Yuuko, chắc đã theo ánh mắt ấy mà được đằng chân lân đằng đầu, sán lại dính sát bên cạnh cậu rồi.</p>
+<p>"Chị Nao cứ thế này, biết đâu em sẽ ngả về phía đàn chị Yuuko đấy nhé." Minami Yuuki cảm thán trong lòng.</p>
+<p>Ngoài cửa sổ bỗng nổi một cơn gió, thổi tấm rèm bay lên, để lộ cảnh con đường vốn bị che khuất.</p>
+<p>Gió lặng, rèm nhanh chóng buông xuống, hình ảnh con đường lại bị giấu sau tấm rèm.</p>
+<p>Trong lúc tấm rèm đung đưa ấy, Minami Yuuki trông thấy một bóng dáng quen thuộc.</p>
+<p>Là Ibuki Yuuko. Thấy rèm cửa đột nhiên bay lên, cô nàng búp bê vội vàng nấp ra sau cột đèn đường.</p>
+<p>"……"</p>
+<p>Rút lại lời vừa nói, so với Ibuki Yuuko có sức hành động mạnh đến mức hơi đáng sợ, vẫn là Asano Nao rụt rè thu mình trong nhà, chỉ dám tội nghiệp ngó ra ngoài thì khiến người ta yên tâm hơn.</p>
+<p>"Ăn cơm thôi, Yuuki-kun." Asano Nao bưng cơm lên.</p>
+<p>Minami Yuuki đứng dậy khỏi sô pha, Asano Nao kéo ghế giúp cậu, để cậu ngồi xuống.</p>
+<p>Cậu không thèm để ý đến Ibuki Yuuko ngoài cửa sổ. Cô nàng cứ như <span class="tip" tabindex="0" role="button" data-tip="(尸鬼) Ám chỉ quỷ hút máu trong truyền thuyết, tương truyền chỉ có thể vào nhà khi được chủ nhà mời." data-n="2">thi quỷ</span> trong truyền thuyết, chỉ cần mời vào nhà một lần là cô có thể ra vào nhà bạn thông suốt không trở ngại. Minami Yuuki chẳng muốn mảnh đất bình yên cuối cùng của mình cũng bị đánh chiếm đâu.</p>
+<p>"Yuuki-kun không khỏe ở đâu à?" Asano Nao hỏi.</p>
+<p>"Sao chị lại nói thế?" Minami Yuuki gắp phần thịt viên hamburger của mình, thịt không cháy không sống, lửa vừa chuẩn.</p>
+<p>"Vì cậu nằm trên sô pha thở dài."</p>
+<p>Nghe Asano Nao nói, đũa của Minami Yuuki khựng lại.</p>
+<p>Sau khi mô phỏng kết thúc, đúng là cậu có thở dài vì thất bại lần này, nhưng lúc thở dài cậu đã liếc vào bếp, khi ấy Asano Nao quay lưng về phía cậu, lẽ ra không thấy được mặt cậu, cậu cũng không phát ra tiếng động rõ ràng nào.</p>
+<p>Dưới ánh nhìn của cậu, Asano Nao hơi hoảng, cô cúi đầu né tránh, rồi chuyển chủ đề.</p>
+<p>"Mai Yuuki-kun muốn ăn gì?" cô hỏi.</p>
+<p>Minami Yuuki không trả lời, cậu đặt bát đũa xuống, nhìn quanh khu vực sô pha trong phòng khách, ánh mắt quét qua tủ tivi, giá sách, cái bàn, bức tường.</p>
+<p>Cậu gỡ từ tấm rèm đối diện sô pha xuống một thứ có kích thước bằng hộp tai nghe Bluetooth.</p>
+<p>Đó là một chiếc <span class="tip" tabindex="0" role="button" data-tip="(运动相机) Camera hành động nhỏ gọn kiểu GoPro, thường dùng để quay thể thao, ở đây bị dùng để quay lén." data-n="3">camera hành trình</span>, vỏ ngoài cùng màu với rèm, không nhìn kỹ thì hoàn toàn không phát hiện ra.</p>
+<p>"Đây là gì." Cậu đặt chiếc camera trước mặt Asano Nao.</p>
+<p>"Tôi không biết." Asano Nao chột dạ quay mặt đi.</p>
+<p>"Đồ trong nhà chị mà chị không biết à!" Minami Yuuki véo má cô.</p>
+<p>Dưới ngón tay là cảm giác mềm mại, đàn hồi, cậu dùng thêm chút sức, chủ nhân của gò má bật ra tiếng rên ư ử.</p>
+<p>"Cứ tưởng dạo này chị bình thường rồi, hóa ra là nâng cấp trang bị! Lần sau có phải chị định dùng camera lỗ kim luôn không!"</p>
+<p>"Trên mạng không mua được loại đó."</p>
+<p>"Chị còn đi tìm thật đấy à!"</p>
+<p>Minami Yuuki kéo qua kéo lại má Asano Nao, thân hình người phụ nữ lắc lư theo cái đầu. Khi nghiêng về phía trước, chiếc áo thun trắng căng phồng của cô chọc vào góc bàn, lõm xuống một độ cong đáng kể, khi ngả ra sau, lại bật trở về nguyên dạng.</p>
+<p>Minami Yuuki nhanh chóng bị hiện tượng vật lý ấy thu hút.</p>
+<p>Đến khi cậu hoàn hồn, mặt Asano Nao đã nhuốm ráng hồng, ánh mắt cô lảng tránh. Cô đã phát hiện ánh nhìn của cậu.</p>
+<p>Buông má cô ra, thiếu niên bưng bát cơm lên, nhanh chóng đẩy hạt cơm trắng trộn với thịt viên hamburger vào miệng.</p>
+<p>Hai người không nói một lời, ngay cả Minami Yuuki lúc này cũng hơi ngượng.</p>
+<p>Cách đó không xa ngoài cửa sổ, Ibuki Yuuko hạ ống nhòm trong tay xuống. Cô gái cúi đầu, mu bàn chân nhìn rõ mồn một, tầm mắt chẳng bị vật gì che chắn. Cô thua triệt để.</p>
+<p>Đấm một cú vào cột điện bên cạnh, cô lại giơ ống nhòm lên, tiếp tục quan sát nhà Asano.</p>
+<p>Yên lặng ăn xong bữa tối, Minami Yuuki cùng Asano Nao dọn bàn ăn. Asano Nao khom lưng, cố giấu hai thủ phạm khiến bầu không khí trở nên ngượng ngập, vẻ che che giấu giấu ấy lại càng khiến Minami Yuuki để ý hơn.</p>
+<p>Dọn dẹp xong, Minami Yuuki nằm lại sô pha phòng khách.</p>
+<p>Tiếp tục mô phỏng!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-110.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-112.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>wingman</b>: (僚机) Vốn là máy bay yểm trợ bên cánh; tiếng lóng chỉ người giúp bạn tán tỉnh, làm "cánh phụ" cho người mình thích.</li>
+    <li id="n2"><b>thi quỷ</b>: (尸鬼) Ám chỉ quỷ hút máu trong truyền thuyết, tương truyền chỉ có thể vào nhà khi được chủ nhà mời.</li>
+    <li id="n3"><b>camera hành trình</b>: (运动相机) Camera hành động nhỏ gọn kiểu GoPro, thường dùng để quay thể thao, ở đây bị dùng để quay lén.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
