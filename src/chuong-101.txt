@@ -1,4 +1,4 @@
-Chương 101: Kết thúc mô phỏng tự do (Phần 2)
+Chương 101: Kết thúc mô phỏng tự do
 
 Sau khi than thở xong, phần lớn nỗi ấm ức trong lòng Mayuri cũng tan biến.
 Thông thường, những thiếu nam thiếu nữ ở độ tuổi này hoặc cực kỳ nhạy cảm, luôn để bụng từng hành động, từng lời nói hay chuyện nhỏ nhặt của người khác; hoặc chìm đắm trong thế giới nhỏ bé của riêng mình, chẳng mấy khi quan tâm chuyện bên ngoài.
@@ -45,7 +45,7 @@ Yuuki đang ngồi trên sô pha trước tivi, buồn chán lật xem một cu�
 Mayuri nhanh chân chạy đến bên bố, nhìn quanh bốn phía rồi hỏi:
 "Mẹ đâu rồi ạ?"
 Cô bé thấy trên mặt bố nở một nụ cười bí ẩn.
-"Đừng lo, trong một lúc nữa thì mẹ con không có khả năng đến quấy rầy chúng ta đâu."
+"Đừng lo, trong chốc lát mẹ con không có khả năng đến quấy rầy chúng ta đâu."
 Mayuri mười lăm tuổi đã mơ hồ hiểu được vài chuyện của người lớn qua các trò chơi. Tuy rất tò mò, nhưng cô bé không hỏi thêm.
 Cho đĩa vào máy xong, cô bé cầm tay cầm, nhảy phốc lên sô pha, nằm xuống bên cạnh Yuuki.
 Đầu cô bé gối lên vai Yuuki, má áp vào xương quai xanh của bố, cảm nhận sự săn chắc và hơi ấm từ bờ vai ấy.
@@ -58,7 +58,7 @@ Cô bé đưa chiếc tay cầm còn lại cho bố, rồi nghiêng người g�
 Năng lượng dư thừa của tuổi thiếu nữ khiến cô bé chơi game mà cũng chẳng chịu ngồi yên. Cô bé liên tục đổi tư thế: lúc ngồi tựa vào vai Yuuki, lúc ngồi xổm tựa vào vai cậu, lúc gối đầu lên đùi cậu, lúc gác chân lên đùi cậu, thậm chí có lúc còn nằm vắt ngang người cậu...
 Đến khi cô bé gác cả chân lên vai Yuuki, cậu cuối cùng không nhịn nổi nữa, đưa tay nắm lấy cổ chân con gái.
 "Chú ý hình tượng một chút! Con đang mặc váy đấy!"
-"Dù sao mẹ cũng không có nhà, ngại gì chứ? Với lại bên trong con còn mặc quần bảo hộ mà."
+"Dù sao mẹ cũng không có nhà, ngại gì chứ? Với lại bên trong con còn mặc quần legging mà."
 "Mẹ không có nhà cũng không được... Khoan đã, sao câu này nghe kỳ quặc thế? Đáng lẽ phải là vì là bố nên không sao mới đúng chứ? Tình cha con đang yên đang lành, qua miệng con lại thành lén lút ngoại tình sau lưng mẹ rồi!"
 Hai chữ "ngoại tình" quá sức kích thích đối với Mayuri. Cô bé lập tức ngồi ngay ngắn lại, khuôn mặt nhỏ đỏ bừng.
 "Nao với Kazumi dạo này thế nào rồi?" Yuuki vừa điều khiển nhân vật vừa hỏi.
@@ -73,5 +73,4 @@ Tiếng động khi cậu lên giường đánh thức Yuuko. Người mẹ xinh
 Yuuki ôm eo vợ, mượn ánh trăng len qua khe rèm chưa kéo kín để ngắm gương mặt say ngủ của cô.
 Ánh trăng mờ ảo ngoài cửa sổ cũng không sánh bằng hàng mi khẽ run và lồng ngực phập phồng của người thương ngay bên gối.
 ## Ghi chú
-- It Takes Two :: (双人成行) Game co-op hai người chơi; hai nhân vật chính bị biến thành búp bê.
-- quần bảo hộ :: (安全裤) Quần ngắn mặc bên trong váy của nữ sinh Nhật để không bị lộ khi váy bay hoặc khi vận động.
+- It Takes Two :: (双偶成行) Bản gốc viết "双偶成行", chơi chữ nhại tên game co-op hai người 双人成行 (It Takes Two), nơi hai nhân vật chính bị biến thành búp bê (偶 = ngẫu, tượng).
