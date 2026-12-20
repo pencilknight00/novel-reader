@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 146: Mô phỏng kết thúc! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 146</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 146: Mô phỏng kết thúc!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Từ đó về sau, mỗi năm bạn và con cùng đến thị trấn Yoshida, đến Sora no Ike. Những năm đầu là bạn lái xe chở Mako đến bên hồ, mấy năm gần đây, đổi thành Mako lái xe chở bạn.】</p>
+<p>【Cô bé đã lớn, tốt nghiệp Khoa Y Đại học Misaki. Con là đứa trẻ thông minh, hoàn toàn nhờ nỗ lực của bản thân mà thi đỗ Đại học Misaki. Bạn vốn muốn con kế thừa y bát của bạn, nhưng sau khi thử sơ qua, con không chọn con đường của bạn.】</p>
+<p>【Con lấy ngành sinh học vốn học kèm làm hướng chính, trở thành tiến sĩ sinh học.】</p>
+<p>【Học xong, con vào làm ở một viện nghiên cứu sinh học, con cũng bận rộn hẳn lên, tối rất muộn mới về nhà. Bạn giục con tìm người bầu bạn, con nói mình đã dành trọn thân tâm cho sự nghiệp.】</p>
+<p>【Năm bạn 66 tuổi, Mako đã có chút tiếng tăm trong giới sinh học, con chuyển sang một viện nghiên cứu khác, bận rộn hơn, có điều, con luôn dành thời gian ở bên, chăm sóc bạn.】</p>
+<p>【Bạn không mấy để tâm đến sự nghiệp của con gái, vẫn chuyên tâm vào ca phẫu thuật của mình. Bạn hoàn thiện nó thêm, giải quyết vài vấn đề nhỏ, đó chỉ là vá víu trên nền tảng cũ, hiệu quả tăng thêm có hạn.】</p>
+<p>【Bạn xác định được rằng, bản thân ca phẫu thuật đã không còn khả năng cải tiến lớn, thậm chí cải tiến nhỏ cũng khó.】</p>
+<p>【Bạn đã bước vào tuổi già, trong phòng mổ, bạn chỉ phụ trách phần quan trọng nhất, phần lớn còn lại giao cho những người trẻ bạn dạy dỗ, bạn không còn sức hoàn thành trọn một ca mổ.】</p>
+<p>【70 tuổi, bạn nghỉ hưu khỏi phòng mổ, những năm qua, bạn đã đào tạo tổng cộng năm đệ tử, họ có thể thành thạo thực hiện ca phẫu thuật của bạn, bạn mong họ, những người đã nhậm chức ở nhiều nơi, có thể đem lại cải tiến mới cho ca phẫu thuật của bạn.】</p>
+<p>【Bạn thất vọng, năm đệ tử chỉ trung thành sao chép ca mổ của bạn, không ai cải thiện được nó. Khi năm đệ tử mừng thọ bạn, bạn trách họ không cầu tiến, họ cay đắng nói với bạn rằng ca mổ của bạn đã hoàn hảo, họ chỉnh sửa chỉ làm độ hoàn hảo của ca mổ giảm xuống.】</p>
+<p>【Bạn chuyển trọng tâm sang giảng dạy, mở một lớp nghiên cứu, giúp bác sĩ ở các bệnh viện lớn trên toàn cầu nắm vững ca phẫu thuật của bạn, bạn mong tập hợp trí tuệ nhiều người.】</p>
+<p>【Đến năm 80 tuổi, nỗ lực của bạn không có thành quả.】</p>
+<p>【Ngày tuyết đầu mùa ở thị trấn Yoshida, bạn và Mako ngồi trong xe cách mộ không xa, ngắm bia mộ trong tuyết, ngắm Sora no Ike trong tuyết. Bạn đã già, Mako cũng đã sang cuối tuổi trung niên, hai người không thể như thuở trước, thoải mái ở dưới trời tuyết, chỉ có thể nấp trong xe tránh rét.】</p>
+<p>【Bạn và Mako uống rượu trong xe, bạn rất sa sút, tinh lực và thân thể không còn như xưa, ngay cả trong việc dạy phẫu thuật cũng bắt đầu thấy mệt, bạn đã đến cuối đời, bạn vẫn chưa tìm ra phương pháp chữa trị chắc chắn.】</p>
+<p>【Bạn có che giấu nỗi chán nản, nhưng Mako quen thuộc bạn dễ dàng nhìn thấu lớp ngụy trang ấy, con kể về lúc nhỏ, về sự căng thẳng và phấn khích khi mới được bạn nhận nuôi.】</p>
+<p>【Bạn đẹp trai tuấn tú, thái độ hòa nhã, khi bạn đến viện phúc lợi, tất cả trẻ nhỏ đều thích bạn, muốn làm con gái của bạn, con cũng là một trong số đó.】</p>
+<p>【Sau khi được bạn chọn, con vừa hưng phấn vì giấc mơ thành hiện thực, vừa thấp thỏm không biết mình có làm được một đứa con ngoan không, đồng thời, trí tưởng tượng thích chuyện kỳ quái nảy sinh từ việc đọc vài truyện kinh dị lại khiến con nghi ngờ rốt cuộc bạn có phải một người bố tốt không.】</p>
+<p>【Sự chú ý của bạn chuyển sang lời con kể, bạn cười hỏi con, giờ con thấy bạn có phải một người bố tốt không.】</p>
+<p>【Con nói với bạn rằng, khi bước vào ngôi nhà sang trọng ấy, chuyển sang ngôi trường quý tộc ấy, dùng nhiều thứ xa xỉ như thế, con đã giật mình thon thót, nhưng không vì thế mà vui, ngược lại, những điều này khiến con rất đau đầu, khiến con dè dặt từng li từng tí, sợ làm hỏng thứ gì, hoặc thiếu lễ nghi, làm sai chuyện gì.】</p>
+<p>【Điều khiến con vui, khiến con hạnh phúc, là sự dễ tính, dịu dàng, gần gũi của bạn.】</p>
+<p>【Con nói với bạn, bạn là người bố tốt nhất, là người con yêu nhất.】</p>
+<p>【Lời chân thành của con khiến bạn cảm động, bạn nói với con, con cũng là cô con gái tốt nhất của bạn, người thân bạn yêu nhất ngoài Reina.】</p>
+<p>【Lần ngắm tuyết này, cuộc trò chuyện này, không để lại ấn tượng quá sâu trong lòng bạn, càng không giúp bạn được chữa lành hay cứu rỗi, bạn vẫn cố chấp với ca phẫu thuật của mình.】</p>
+<p>【Ngược lại, Mako không biết bị kích thích điều gì, làm việc chăm chỉ hơn, bạn thường cả tháng không gặp con một lần, mấy năm liền vào tháng mười một, chỉ mấy ngày tuyết đầu mùa con mới sang thị trấn Yoshida ở cùng bạn, không như trước kia, một lần ở gần nửa tháng.】</p>
+<p>【Sinh nhật 86 tuổi, bạn nhận ra mình không còn sống được bao lâu, thời trẻ bạn bận phẫu thuật, trung niên bận phẫu thuật, tuổi già vẫn bận phẫu thuật, không chăm sóc cơ thể tử tế, trong lòng lại có uất kết, sống được đến giờ đã rất không dễ dàng.】</p>
+<p>【Trong số đệ tử bạn đào tạo, cuối cùng có một người cải tiến thành công ca mổ của bạn, nhưng cải tiến ấy chỉ như muối bỏ bể.】</p>
+<p>【Bạn tuyệt vọng, cơ thể suy yếu nhanh chóng, bạn nhập viện, sống lay lắt nhờ máy móc và thuốc.】</p>
+<p>【Môi trường bệnh viện khiến bạn an tâm, bạn tìm thấy sự an ủi trong đó, bạn cảm thấy mình gần vợ hơn. Trong những ngày cuối đời, vợ cũng như bạn nằm trên giường bệnh, truyền những giọt thuốc dài đằng đẵng không thấy điểm cuối.】</p>
+<p>【Bạn nghĩ, 19 tuổi bạn tiễn vợ, 73 tuổi tiễn bố, 77 tuổi tiễn mẹ, giờ đến lượt chính bạn.】</p>
+<p>【Những ngày bạn nằm viện, Mako ít khi đến, dù đến cũng chỉ ở một lát. Nghiên cứu của con dường như đã đến thời khắc then chốt, bạn hiểu sự cuồng nhiệt của con, nếu bạn có thể đột phá, bạn sẽ còn chuyên tâm hơn con.】</p>
+<p>【Năm bạn 87 tuổi, khi sinh mệnh mỏng manh như sợi tơ, Mako đến phòng bệnh của bạn, con mang đến một thứ.】</p>
+<p>【Con lấy thứ ngâm trong dung dịch thuốc ra, đặt vào lòng bàn tay bạn.】</p>
+<p>【Bạn run lên, dù đã rất lâu không chạm vào dao mổ, không mở lồng ngực ai, không chạm vào trái tim bạn theo đuổi cả đời, nhưng khoảnh khắc chạm vào thứ đó, bạn liền biết, đó là mô tim.】</p>
+<p>【Mako nói với bạn, đây là van tim chế tạo bằng sinh học, là thành quả nghiên cứu của con, là hướng con nỗ lực cả đời, là ứng dụng chín muồi của công nghệ tái sinh khử tế bào, loại bỏ hàng loạt khuyết điểm của van sinh học trước đây!】</p>
+<p>【Đó là một trận động đất, một cú va ép giữa các mảng kiến tạo, ngọn núi y học vì chuyển động vỏ trái đất này mà trồi lên, cao hơn, hùng vĩ hơn, gần bầu trời hơn!】</p>
+<p>【Cơ thể bạn vốn suy yếu nhanh chóng vì tuyệt vọng, nhờ hy vọng được rót vào, lại nhanh chóng khôi phục sức sống.】</p>
+<p>【Bạn và Mako dùng toàn bộ quan hệ, nhanh chóng thúc đẩy một ca phẫu thuật, phương án do bạn lập, người mổ chính là đệ tử đắc ý nhất của bạn.】</p>
+<p>【Ca mổ thành công.】</p>
+<p>【Bạn mừng như điên, ở tuổi gần đất xa trời, bạn mang theo nhiệt huyết bao la lao vào lĩnh vực sinh học, bạn có nền tảng y học, có sự chỉ dạy của Mako, lại chỉ là ghi nhớ chứ không phải thấu hiểu, bạn mất ba năm, học thành công kỹ thuật con gái nghiên cứu ra.】</p>
+<p>【Mako luôn ở bên bạn, thấy vẻ kích động của bạn sau khi thành công, con nở nụ cười.】</p>
+<p>【Lúc này bạn mới nhớ ra một chuyện, bạn hỏi Mako, chọn nghiên cứu kỹ thuật này là do trùng hợp, hay vì bạn.】</p>
+<p>【Mako trả lời bạn, một nửa vì trùng hợp, một nửa vì nghĩ đến ca mổ của bạn.】</p>
+<p>【Đó là lời nói dối.】</p>
+<p>【Ngay từ khi còn là cô bé, Mako đã nhận ra bố nỗ lực vì chữa bệnh cho mẹ, dù mẹ đã mất. Nửa đầu cuộc đời bố là mối tình với mẹ, nửa sau là chiến thắng căn bệnh đã cướp đi mạng sống của mẹ, cả đời bố hiến dâng cho mẹ, kể cả việc nhận nuôi con cũng là để thực hiện nguyện vọng lúc sinh thời của mẹ.】</p>
+<p>【Con muốn giúp bạn, nên thi vào trường y, nhưng con nhanh chóng phát hiện bạn đã đi đến đỉnh trên nền tảng y học hiện có, con rất khó theo kịp bước chân bạn, chưa nói đến dẫn dắt ca mổ của bạn leo lên đỉnh cao mới, nên con quyết đoán từ bỏ y học, lao vào sinh học.】</p>
+<p>【Đối với người mẹ chưa từng gặp mặt, con tuy hiểu thêm, yêu thêm chút ít từ lời bạn kể, nhưng những tình cảm ấy ảnh hưởng đến con rất nhỏ.】</p>
+<p>【Cả đời bạn xoay quanh Reina, còn cả đời con xoay quanh bạn.】</p>
+<p>【Bạn cuối cùng cũng cởi được nút thắt trong lòng, an tâm tận hưởng tuổi xế chiều, Mako ở bên bạn.】</p>
+<p>【97 tuổi, bạn qua đời trong giấc ngủ. Mako an táng bạn trên ngọn đồi bên cạnh Sora no Ike, bên cạnh mộ mẹ. Năm ấy, tuyết đầu mùa ở Sora no Ike, con ngồi ở giữa hai ngôi mộ của hai người mà ngắm.】</p>
+<p>【Mô phỏng kết thúc】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-145.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-147.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

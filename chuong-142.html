@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 142: Xanh, trắng, cẩm tú cầu và Reina · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 142</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 142: Xanh, trắng, cẩm tú cầu và Reina</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Một đoạn cảnh tượng ký ức hiện ra.</p>
+<p>Bệnh viện nằm ở rìa thị trấn nhỏ, ngoài cửa sổ, núi non ẩn trong bóng tối, tựa những đám mây đen dồn nén trên bầu trời đêm, đường nét thị trấn như một mặt hồ, ánh đèn là muôn vì sao phản chiếu từ trời cao.</p>
+<p>Minami Yuuki căm ghét bầu trời đêm yên ả này, cậu khao khát phong ba, cậu muốn khí lạnh thấu xương, muốn đợt rét ập vào mặt, muốn cơn gió quét khắp đất trời, xé tầng mây trên cao thành từng mảnh trắng vụn, hóa thành tuyết như lông ngỗng rơi xuống!</p>
+<p>Thế nhưng, dù ý chí cậu kiên quyết đến đâu cũng không thể tác động tới thiên nhiên hùng vĩ.</p>
+<p>Cậu kéo rèm cửa lại, nhìn sang Reina bên cạnh.</p>
+<p>Vợ cậu nằm trên giường bệnh, những dây ống của thiết bị y tế mà cô không muốn lại gần cuối cùng vẫn chạm vào người cô. Nhưng vẻ đẹp của cô vẫn còn nguyên, bệnh tật có thể cướp đi sinh mệnh cô, nhưng không làm tổn hại nét thanh nhã của cô. Những dây ống hoặc mang màu lạnh hoặc trong suốt ấy giống như dây leo và gai nhọn ẩm ướt, xám xịt trong rừng sâu, canh giữ chắc chắn nàng công chúa ngủ trong rừng là cô ở bên trong.</p>
+<p>Bữa tối hôm nay, Reina mơ màng tỉnh được một lúc, nghe cậu nói vài câu rồi lại chìm vào giấc ngủ say. Gương mặt say ngủ yên bình của cô những ngày trước giờ đã nhuốm chút sầu khổ, Minami Yuuki nóng lòng muốn dùng trận tuyết đầu mùa của thị trấn Yoshida để gột sạch cơn ác mộng đang quấy nhiễu giấc mơ của vợ.</p>
+<p>Cậu hôn lên má Reina, rồi bước ra khỏi phòng.</p>
+<p>Sát vách phòng bệnh chính là văn phòng của bác sĩ điều trị. Người phụ nữ ngoài năm mươi, tầm vóc trung bình đang ngồi sau bàn làm việc, xem bản báo cáo xét nghiệm trên tay.</p>
+<p>Bà nói với Minami Yuuki: "Chỉ trong mấy ngày này thôi, lâu nhất là nửa tháng."</p>
+<p>"……Không thể kéo dài thêm chút nào nữa sao?"</p>
+<p>"Chúng tôi đã cố gắng hết sức rồi."</p>
+<p>Tiếng thở dài của bà rất nhẹ nhàng, bà vốn là người nghiêm khắc, giờ khắc này lại dùng giọng điệu dịu dàng nhất để nói chuyện với Minami Yuuki.</p>
+<p>Nhưng dù bọc con dao bao nhiêu lớp vải để che đậy, làm dịu đi, cũng không ngăn được sự sắc bén của nó, vào khoảnh khắc chạm tới tim người, lưỡi dao sẽ xuyên qua từng lớp vải mà đâm vào da thịt.</p>
+<p>Cơn nhói đau trong tim khiến tinh thần cậu hoảng hốt, có lẽ cậu còn nói gì đó với bác sĩ, đến khi hoàn hồn thì cậu đã đứng trên sân thượng.</p>
+<p>Cậu nhìn về ngọn đồi phía bắc, vượt qua bóng đen của ngọn đồi ấy chính là hồ nước mà Reina muốn đến thăm. Hồ ấy xanh biếc vì màu của khoáng chất, tựa bầu trời mùa hè trong vắt nhất, người địa phương và du khách gọi nó là <span class="tip" tabindex="0" role="button" data-tip="(空之池) Nghĩa là &quot;Ao Trời&quot;, tên người dân và du khách đặt cho hồ nước xanh biếc ở rìa thị trấn Yoshida." data-n="1">Sora no Ike</span>.</p>
+<p>Đến lúc tuyết đầu mùa rơi, mặt hồ sẽ đóng băng, cành cây trong hồ sẽ phủ đầy tuyết trắng, đó là khung cảnh như mơ, là quang cảnh mà trong quãng đời ngắn ngủi Reina đã mấy lần chờ đợi, mấy lần bỏ lỡ, là nỗi tiếc nuối cả đời cô.</p>
+<p>Lần này, cô cũng sẽ bỏ lỡ sao?</p>
+<p>Minami Yuuki nghĩ đến năm ngoái, giờ này năm ngoái, Reina đã phẫu thuật xong, về cơ bản đã hồi phục, cô nói muốn đến ngắm tuyết, nếu cậu không ngăn cản cô, cô đã không phải mang theo nuối tiếc mà ra đi.</p>
+<p>Bàn tay đặt trên lan can của cậu siết chặt, gió lạnh buốt mang theo hơi rét táp vào mặt cậu, cậu kéo mũ áo khoác lên đội, nhìn màn đêm trước mặt.</p>
+<p>Tất cả đều là màu đen, chỉ khác nhau ở đậm nhạt, bầu trời đen nhạt hơn, núi non đen đậm hơn, bồn hoa dưới lầu đen đậm hơn, bãi đất trống phía trước đen nhạt hơn, ánh mắt cậu đuổi theo ranh giới đậm nhạt, tìm kiếm thứ mà chính cậu cũng không rõ.</p>
+<p>Trong mớ hỗn độn màu đen ấy, cậu chợt thấy vài chấm trắng.</p>
+<p>Ban đầu cậu tưởng nhìn bóng đêm lâu quá nên não sinh ảo giác, cậu dụi mắt, thả lỏng đầu óc, nhìn ra xa.</p>
+<p>Ngày càng nhiều chấm trắng từ trên trời rơi xuống.</p>
+<p>Là tuyết.</p>
+<p>Tuyết rơi rồi.</p>
+<p>Tuyết rơi đột ngột đến mức Minami Yuuki không dám tin vào mắt mình, cậu đưa tay ra hứng vài bông tuyết mịn, đưa lại gần xem.</p>
+<p>Bông tuyết trắng nhanh chóng bị thân nhiệt làm tan thành băng trắng, rồi lại thành nước trong suốt.</p>
+<p>Ngày càng nhiều bông tuyết rơi trên lòng bàn tay cậu, cậu đặt một bông tuyết trắng nhỏ lên đầu lưỡi, một chút lạnh buốt lan ra nơi đầu lưỡi.</p>
+<p>Cùng tan đi với bông tuyết còn có nỗi ưu sầu từng giam cầm niềm vui, niềm hân hoan trào dâng.</p>
+<p>Cậu chạy nhanh xuống khỏi sân thượng, chạy tới phòng bệnh ở tầng hai.</p>
+<p>Reina vẫn đang ngủ say, cậu khẽ gọi tên vợ, vợ không nghe thấy giọng cậu, mắt vẫn nhắm nghiền.</p>
+<p>Khoảnh khắc ấy, Minami Yuuki thấy nuối tiếc, cậu muốn cùng vợ ngắm trận tuyết này, chia sẻ niềm vui của mình, chia sẻ hy vọng cậu cảm nhận được từ những bông tuyết mịn.</p>
+<p>Rất nhanh, nỗi nuối tiếc này chuyển thành sự may mắn.</p>
+<p>Cậu thấy may vì mình không đánh thức được vợ, không để trò đùa của số phận với mình lan sang người vợ.</p>
+<p>Hai tiếng sau, tuyết ngừng rơi.</p>
+<p>Trận tuyết ngắn ngủi, nhỏ bé này hoàn toàn không đủ phủ kín cành khô của Sora no Ike, hoàn toàn bất lực trong việc đóng băng nước hồ.</p>
+<p>Sáng hôm sau, mặt trời mọc, mảng tuyết nhỏ còn sót lại trên bãi cỏ nhanh chóng tan chảy.</p>
+<p>Đến trưa, đã không còn thấy dấu vết của tuyết.</p>
+<p>【Bạn mừng như điên, bạn chưa từng đến Hokkaido, đã nhầm trận tuyết đầu tiên rơi từ trên trời là tuyết đầu mùa, bạn nhanh chóng nhận được bài học, tuyết chỉ rơi một lát, sáng hôm sau mặt trời chiếu xuống là không còn dấu vết nào.】</p>
+<p>【Bạn trải nghiệm được cảm giác mà vợ từng chịu, trải nghiệm trò đùa ác độc, đê tiện của số phận mà cô thường phải gánh.】</p>
+<p>【Ba ngày sau trận tuyết đầu tiên, trời quang mây tạnh.】</p>
+<p>【Bạn treo búp bê tuyết bên cửa sổ, bạn đến đền thờ cầu nguyện thần linh, bạn tìm sự chỉ dẫn của bài tarot trong tiệm xem bói.】</p>
+<p>【Cuối tháng mười một, nhiệt độ giảm mạnh, bạn hỏi người già nhất vùng, ông nói với bạn rằng tuyết đầu mùa thật sự sắp rơi.】</p>
+<p>【Nhưng vợ bạn đã không chờ được nữa.】</p>
+<p>【Vợ bạn đã hai ngày không tỉnh lại, sinh mệnh cô như chiếc thuyền giấy trôi trên mặt sông trong ngày mưa, sóng gió có thể nuốt chửng cô bất cứ lúc nào. Đêm khuya tĩnh lặng, bạn có thể nghe thấy tiếng thở đau đớn của cô.】</p>
+<p>【Trưa ngày ba tháng mười hai, vợ bạn qua đời.】</p>
+<p>【Rạng sáng ngày bốn tháng mười hai, tuyết rơi.】</p>
+<p>【Tuyết rơi suốt một đêm, đến ban ngày, khi bạn cùng hai bên gia đình đến nơi, tuyết đã ngập quá mu bàn chân.】</p>
+<p>【Trong tuyết, mọi người tổ chức tang lễ, bạn đã chuẩn bị sẵn quan tài và phần mộ cho cô từ lâu. Bạn an táng cô trên sườn đồi đối diện Sora no Ike.】</p>
+<p>【Đặt một chùm hoa cẩm tú cầu trước mộ cô, khi đứng dậy, bạn nhìn thấy Sora no Ike ở không xa.】</p>
+<p>【Nhìn từ sườn đồi, mặt hồ đóng băng không phải màu xanh biếc, mà là màu <span class="tip" tabindex="0" role="button" data-tip="(葱白的青色) Sắc xanh nhạt pha trắng như phần gốc của cây hành lá." data-n="2">xanh hành</span> trắng. Tuyết bao bọc cành khô của những cây chết vì bị nước hồ nhấn chìm, nhìn từ xa, cây như pha lê trong suốt, tuyết như đang trôi trên mặt hồ xanh hành.】</p>
+<p>【Phía trên Sora no Ike, bầu trời nhạt màu vì tuyết úp ngược yên tĩnh, mây trắng trôi sau núi, không phân biệt được là tuyết chưa rơi hay là đỉnh núi bị tuyết phủ.】</p>
+<p>【Xanh của hồ và trắng của tuyết, xanh của trời và trắng của mây, trời và hồ, mây và tuyết, xanh và trắng, giao hòa, hòa quyện trong tầm mắt bạn, bạn thẫn thờ, tuyết là làn da của vợ, mây là nụ cười nhàn nhạt của cô, trời và hồ là những đóa cẩm tú cầu xanh nhạt phủ đầy phông nền.】</p>
+<p>【Trong trận tuyết đầu mùa ở Sora no Ike, bạn nhìn thấy bóng dáng tuyệt đẹp của người vợ đã khuất.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-141.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-143.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>Sora no Ike</b>: (空之池) Nghĩa là "Ao Trời", tên người dân và du khách đặt cho hồ nước xanh biếc ở rìa thị trấn Yoshida.</li>
+    <li id="n2"><b>xanh hành</b>: (葱白的青色) Sắc xanh nhạt pha trắng như phần gốc của cây hành lá.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
