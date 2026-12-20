@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 138: Muốn báo đáp anh · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 138</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 138: Muốn báo đáp anh</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Cô hỏi bạn, chiếc yukata kẻ ô đỏ ở tay trái đẹp hơn, hay chiếc yukata hoa bìm bìm xanh ở tay phải đẹp hơn.】</p>
+<p>【Bạn nhìn ra cô ưng chiếc bên tay trái hơn, bạn nói mình thích chiếc còn lại.】</p>
+<p>【Đó là lời nói dối, ngay khoảnh khắc nhìn thấy chiếc yukata kẻ ô đỏ ấy, bạn đã nghĩ đến kẹo táo hai năm trước, nghĩ đến sự mềm mại và hương thơm cô ghé trên lưng bạn, nghĩ đến tiếng kêu ngượng ngùng của cô khi bạn cắn lấy tay cô.】</p>
+<p>【Thứ bạn thích hơn là chiếc yukata kẻ ô đỏ trong tay trái của vợ, bộ y phục ấy gợi lên từ lòng bạn những hồi ức đẹp đẽ, nhưng cũng vì ký ức bị đánh thức mà một mảng bóng râm ẩn giấu trồi lên. Ký ức về kẹo táo là chiếc hộp gỗ đặt trong góc, khi bạn cầm hộp lên ngắm, cái bóng vốn bị nó che khuất cũng theo đó lộ ra trước mắt bạn.】</p>
+<p>【Hai năm trước, chính là sau khi nguyện vọng ngắm lễ hội của vợ thành hiện thực, trước khi nguyện vọng ngắm tuyết và hồ thành hiện thực, bệnh tình của cô trở nặng.】</p>
+<p>【Thị trấn không đổi thay, lễ hội không đổi thay, khiến bạn hoang mang, bạn chợt hiểu ra "điềm gở" mà các cụ già thường treo trên miệng, bạn sợ rằng khung cảnh giống hệt hai năm trước đến quá đỗi này là một trận pháp vu thuật độc ác, sẽ triệu hồi bất hạnh của hai năm trước một lần nữa, giáng xuống người vợ.】</p>
+<p>【Vì thế, bạn bảo vợ mặc chiếc yukata họa tiết hoa bìm bìm xanh, bộ y phục hoàn toàn khác hai năm trước ấy là sự kháng cự của bạn với bất hạnh, là lời chúc phúc và lời cầu nguyện của bạn dành cho vợ.】</p>
+<p>【Khi các bạn đến chân núi đền, trên bậc thang đã đầy người địa phương và du khách, các bạn đến muộn.】</p>
+<p>【Bạn và Reina nắm tay bước lên bậc thang, hai bên sáng rực, náo nhiệt, tiếng cười đùa, tiếng rao hàng, sức sống bao la tràn ngập con đường lên núi này. Nhưng ở bên ngoài con đường núi, khu rừng núi tối tăm mênh mông hơn bao bọc lấy nó.】</p>
+<p>【Bạn siết chặt bàn tay Reina, cùng cô dừng trước các quầy ăn uống và trò chơi. Hai năm trước, cô nằm trên lưng bạn, bạn cõng cô tiến bước, hôm nay, cô đi trước mặt bạn, cô kéo bạn đi.】</p>
+<p>Mấy hình ảnh chưa thành cảnh tượng lướt qua trong đầu Minami Yuuki.</p>
+<p>Reina cầm kẹo táo đút cho cậu, đeo cho cậu chiếc mặt nạ cáo trắng, thi vớt cá vàng với cậu……</p>
+<p>Trong những hình ảnh ấy, cô gái đều mỉm cười rạng rỡ, thần thái tươi tắn, cô dùng một cơ thể khỏe mạnh, tận tình tận hưởng lễ hội lần này.</p>
+<p>【Gần đến đỉnh núi, Reina cuối cùng cũng yên tĩnh hơn một chút, sau khi bước lên bậc thang cuối cùng, cô quay đầu nhìn con đường bậc đá sáng đèn trong rừng núi.】</p>
+<p>【Lúc leo núi Azuki, cô nghỉ vài lần, bây giờ, cô giống như người khỏe mạnh, một hơi đi đến đỉnh núi. Cô quay sang nhìn bạn, ôm chặt cánh tay bạn vào lòng, cảm thấy mình đang ôm lấy hạnh phúc.】</p>
+<p>【Chưa kịp để các bạn tìm được chỗ thích hợp ngắm pháo hoa, mây ở bầu trời phía xa đã phản chiếu ánh sáng đủ màu rực rỡ.】</p>
+<p>【Các bạn đứng yên tại chỗ, nhìn chăm chú bầu trời rực rỡ ấy.】</p>
+<p>Một đoạn cảnh tượng ký ức ngắn hiện ra.</p>
+<p>Ánh đèn của các quầy lễ hội dừng lại trước con đường đá ở cuối bậc thang, cổng torii phía sau con đường đá, dưới ánh sáng còn sót lại của đèn chỉ lộ ra hình khối to lớn, sau cổng torii là thần vực của thần linh, vùng thần vực này ẩn mình trong đêm tối.</p>
+<p>Đuôi lửa của pháo hoa bay lên từ sau hàng cây bên cạnh, xòe đôi cánh đẹp đẽ trên cao.</p>
+<p>Minami Yuuki nhìn những tia pháo hoa lóe lên rồi tắt, nhớ đến một chuyện, bất giác thất thần.</p>
+<p>Reina ngắm pháo hoa, cũng ngắm người chồng bên cạnh, thấy ánh mắt chồng hoàn toàn dán lên bầu trời, cô mím môi, hơi ghen tuông.</p>
+<p>Cô khẽ kéo cánh tay Minami Yuuki, khi chồng quay đầu nhìn cô thì kiễng chân, hôn lên môi anh.</p>
+<p>"Em yêu anh." Môi vừa rời, cô áp vào mặt Minami Yuuki nói.</p>
+<p>"Vợ chồng già rồi mà còn nói lời sến súa thế." Minami Yuuki dùng lời trêu cô, ngắm ráng hồng và vẻ thẹn giận hiện trên gương mặt cô.</p>
+<p>Reina nói ra câu ấy một cách tự nhiên không kìm được, trên đỉnh núi, dưới đêm trăng, trước pháo hoa, cô nhìn Minami Yuuki, nhớ lại trước khi gặp thiếu niên, mỗi ngày cô chỉ ngồi trên giường, thẫn thờ nhìn khu vườn ngoài cửa sổ, nhớ lại nỗi bi thương và cô quạnh bao trùm nửa đời trước của cô, so với niềm vui và hạnh phúc trong lòng lúc này, cô cảm thấy mình đã nhận được quá nhiều từ Minami Yuuki.</p>
+<p>Cô muốn nói lời cảm ơn, nhưng thấy giữa vợ chồng nói từ này thì xa cách quá, nên đổi thành lời tỏ tình.</p>
+<p>Chân tình ấy bị Minami Yuuki trêu chọc, cô vừa thẹn vừa bực, cô nâng tay chồng lên, cắn vào mu bàn tay anh.</p>
+<p>"Định trả thù chuyện hai năm trước à?" Minami Yuuki cười, xoa mặt cô.</p>
+<p>Cô cũng bật cười, hạnh phúc làm nhạt đi sự thẹn bực, cô buông tay Minami Yuuki ra.</p>
+<p>"Anh cũng yêu em." Minami Yuuki cúi đầu, cắn lấy môi cô, đuổi theo chú sên hồng đáng yêu kia.</p>
+<p>Pháo hoa vẫn rực rỡ như hai năm trước, nhưng dù là Yuuki hay Reina, tâm trí đều không còn đặt ở pháo hoa. Dưới ánh pháo hoa lập lòe, họ nhìn vào mắt nhau, đó mới là pháo hoa họ ưng ý nhất.</p>
+<p>Trên đường xuống núi, Reina nằm trên lưng Minami Yuuki.</p>
+<p>Cô vốn muốn cõng Yuuki để báo đáp chuyện hai năm trước, nhưng mới đi hai bước đã hết sức, ngược lại bị Minami Yuuki bắt lên lưng.</p>
+<p>"Cảm giác như lúc nào cũng là anh chăm sóc em." Reina tựa cằm lên vai chồng, hơi ủ rũ.</p>
+<p>"Có thể bỏ hai chữ cảm giác đi." Minami Yuuki nhìn bậc thang dưới chân, trời đã khuya, các quầy hàng hai bên đang dọn dẹp.</p>
+<p>Minami Reina thở dài, luôn ở trong tình thế được chăm sóc khiến cô hơi nản. Cô cũng muốn chăm sóc người chồng yêu quý.</p>
+<p>Cô hỏi chồng cách: "Em phải báo đáp anh thế nào đây?"</p>
+<p>"Kiếp sau làm trâu làm ngựa?" Minami Yuuki cười đùa nói.</p>
+<p>Má Reina phồng lên: "Em không làm trâu ngựa đâu, kiếp sau em vẫn muốn làm vợ anh!"</p>
+<p>"Lấy oán trả ơn?"</p>
+<p>"Quá đáng! Cắn anh đấy!"</p>
+<p>"Vừa nãy chẳng phải cắn rồi sao?"</p>
+<p>"Cắn nhiều chỗ hơn!"</p>
+<p>"Được được được, về lữ quán từ từ cắn."</p>
+<p>Reina không hiểu ẩn ý của Minami Yuuki, chỉ nghĩ chồng đang qua loa với mình. Nàng điện hạ mới cưới này về mọi mặt vẫn còn rất trong sáng.</p>
+<p>Bước qua mấy bậc thang cuối cùng, đặt chân lên con đường bằng phẳng, Minami Yuuki thả vợ xuống. Reina cúi đầu, im lặng, đôi mắt vô hồn nhìn xuống đất, vẻ mặt chán nản.</p>
+<p>"Sao thế?" Cậu hỏi.</p>
+<p>Reina vẫn còn phiền não về chuyện vừa rồi: "Rõ ràng em đã xuất viện rồi, sao vẫn là anh chăm sóc em, em cũng muốn chăm sóc anh."</p>
+<p>"Mỗi ngày em chẳng phải đã chăm sóc anh rất nhiều rồi sao?" Minami Yuuki nắm lấy bàn tay phải thường dùng của cô.</p>
+<p>"Không phải kiểu chăm sóc này!" Người vợ đỏ mặt, giấu bàn tay phải ra sau lưng.</p>
+<p>"Anh thấy thế là đủ rồi, nếu Reina điện hạ vẫn muốn chăm sóc, chi bằng chăm sóc con của chúng ta nhé?"</p>
+<p>"Được, về nhà chúng ta bắt đầu chuẩn bị mang thai!"</p>
+<p>"Không phải chuẩn bị mang thai, là liên hệ trại trẻ mồ côi."</p>
+<p>"Không sinh được sao? Bác sĩ nói có thể thử mà."</p>
+<p>"Vóc dáng sẽ biến dạng, da dẻ sẽ chảy xệ, lại còn phải vào bệnh viện phẫu thuật."</p>
+<p>"……Vậy thôi vậy."</p>
+<p>"Ừ."</p>
+<p>Im lặng đi thêm hai bước, Reina chợt nhớ ra một chuyện, lại hỏi:</p>
+<p>"Sang năm hãy nhận nuôi được không?"</p>
+<p>"Hửm?"</p>
+<p>"Em muốn chỉ đi thị trấn Yoshida với mình anh thôi, em đã đợi hai năm rồi, nếu bây giờ nhận nuôi một đứa bé, chẳng phải con bé sẽ được hưởng ngay hai năm chờ đợi của em sao?"</p>
+<p>"Đúng là đồ quỷ keo kiệt."</p>
+<p>"Á! Anh lại bảo em là quỷ!"</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-137.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-139.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

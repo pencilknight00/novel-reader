@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 137: Kẹo táo · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 137</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 137: Kẹo táo</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Bạn đã báo trước với gia đình từ lâu, em gái tỏ rõ vẻ không vui, bố mẹ giấu ý kiến vào trong lòng, họ đều đồng ý với quyết định của bạn.】</p>
+<p>【Nhà Nakajima không có chút ý kiến nào.】</p>
+<p>【Hôm sau các bạn nộp giấy đăng ký kết hôn, lễ cưới định vào cuối tháng Một, sau kỳ thi chung của bạn.】</p>
+<p>【Nakajima Youhei nhờ quan hệ, đặt giúp các bạn đền Minamoto-Yorihime làm nơi tổ chức hôn lễ, đó là địa điểm cưới kiểu Nhật nổi tiếng nhất Misaki.】</p>
+<p>【Trong đền, dưới sự chứng kiến của thần linh, do <span class="tip" tabindex="0" role="button" data-tip="miko (巫女) là nữ phụ tá trong đền Shinto, guuji (宫司) là người đứng đầu, chủ trì nghi lễ của đền." data-n="2">miko và guuji</span> chủ trì, các bạn đã nên vợ nên chồng.】</p>
+<p>【Vẻ trang nghiêm của đền, sự tinh khôi của <span class="tip" tabindex="0" role="button" data-tip="白无垢, áo cưới truyền thống màu trắng tinh của cô dâu Nhật, thường được thuê chứ ít khi mua." data-n="1">shiromuku</span>, nét cổ điển của vũ điệu <span class="tip" tabindex="0" role="button" data-tip="神乐舞, điệu múa cúng dâng thần linh của đền Shinto." data-n="3">kagura</span>, dường như đều tồn tại vì Nakajima Reina, tất cả nghi lễ, nhạc nhã, địa điểm và trang phục này đều để phô bày trọn vẹn vẻ đẹp thanh nhã của cô gái.】</p>
+<p>【Ibuki Yuuko, Asano Nao và Senju Kazumi đã tham dự hôn lễ của các bạn, họ dâng lên các bạn lời chúc phúc.】</p>
+<p>【Buổi tối, bạn gỡ "đạo cụ" của Nakajima Reina ra, nói với cô rằng, bác sĩ đã cho phép làm chuyện sau nụ hôn.】</p>
+<p>【Mối quan hệ của các bạn càng thêm khăng khít.】</p>
+<p>Đọc đến đây, Minami Yuuki thở phào.</p>
+<p>Từ nãy đến giờ cậu không dám dừng lại, sợ cốt truyện đột ngột đảo chiều. Giờ thì yên tâm rồi.</p>
+<p>Thật sự yên tâm được rồi sao?</p>
+<p>Lòng cậu lại thắt lại, cơ thể Nakajima Reina thật sự đã hoàn toàn không còn vấn đề gì chưa? Chỉ vì đổi một bệnh viện, đổi một bác sĩ điều trị mà đã xoay chuyển thất bại của ca phẫu thuật thành thành công sao?</p>
+<p>Vị giáo sư ở bệnh viện Đại học Misaki giỏi hơn giáo sư ở bệnh viện Đại học Chigusa nhiều đến thế ư?</p>
+<p>Cậu nhớ đến gương mặt nặng nề của bác sĩ chính sau khi ca mổ của cô gái thành công. Trong trái tim cô, vẫn ẩn náu một nỗi bất hạnh nhỏ bé, nỗi bất hạnh ấy đang ngoan cố chống cự rồi sẽ tan biến, hay đang dưỡng sức chờ ngày quay lại?</p>
+<p>Ở lần mô phỏng cuộc đời trước, bệnh của Nakajima Reina được miêu tả quá ít, Minami Yuuki không thể so sánh hiệu quả, đưa ra phán đoán chính xác.</p>
+<p>Cậu xoa trán, nghĩ, không cần băn khoăn quá nhiều, ít nhất hiện tại mọi chuyện thuận lợi, ít nhất lúc này, cậu đã kết duyên cùng Nakajima Reina, có được một hạnh phúc được gia đình và thần linh công nhận.</p>
+<p>Cậu bấm công tắc đầu giường, ánh sáng rực rỡ của đèn huỳnh quang xua tan bóng tối trong phòng ngủ, mọi thứ mơ hồ, mờ mịt, ẩn giấu đều được chiếu sáng, tầm mắt lướt qua, mọi thứ rõ ràng rành mạch.</p>
+<p>Trong ánh sáng ấy, Minami Yuuki nhìn sang giao diện mô phỏng.</p>
+<p>【Bạn thuê một căn nhà riêng gần nhà Nakajima và nhà Asano, mua cây giống và hạt giống hoa, cùng vợ trang trí khu vườn.】</p>
+<p>【Tháng Hai, ban ngày bạn bận ôn thi và các kỳ thi của các trường đại học, ban đêm bận đùa nghịch với người vợ mới cưới.】</p>
+<p>【Bạn xác nhận được một điều, đầu lưỡi là điểm hưng phấn của cô gái.】</p>
+<p>"……?"</p>
+<p>Kể kỹ xem làm sao xác nhận đi!</p>
+<p>Minami Yuuki liếc xuống, quả nhiên lại bị lướt qua trong một nét bút, không miêu tả, cũng không có cảnh tượng ký ức.</p>
+<p>Sao lần nào đến đoạn này cũng hết vậy! Có phải truyện mạng đâu mà cần kính sợ sức mạnh của hài hòa, đây chỉ là mô phỏng cho một mình cậu xem, hoàn toàn có thể táo bạo hơn chút!</p>
+<p>Dù đã trải qua rất nhiều lần bị lướt qua như vậy, nhưng mỗi lần thấy, trong lòng Minami Yuuki vẫn nảy sinh nỗi oán trách, giống như những gã độc thân dù đã quen với chiếc chăn trống trải bao năm, lúc nhận ra khuỷu tay mình thiếu hơi người vẫn thấy bùi ngùi, chán nản.</p>
+<p>【Tháng Ba, bạn vừa chờ kết quả kỳ thi đại học, vừa cùng Minami Reina dạo chơi khắp Misaki, các danh lam nổi tiếng của Misaki đều lưu dấu chân các bạn.】</p>
+<p>【Cuối tháng, kết quả kỳ thi đại học được công bố, bạn không đỗ khoa Y Đại học Misaki. Kết quả này nằm trong dự liệu của bạn, ba năm qua, tình yêu mới là chiến trường chính của bạn.】</p>
+<p>【Nakajima Youhei và bố bạn đều khuyên bạn thi lại một năm, họ đã chọn sẵn trường tư thục cho bạn, bạn từ chối đề nghị của họ.】</p>
+<p>【Tuy bạn không đỗ khoa Y Đại học Misaki, trường số một cả nước, nhưng bạn nhận được giấy báo trúng tuyển khoa Y Đại học Chigusa. Xét về vị thế trong giới y học, Đại học Chigusa và Đại học Misaki cùng một đẳng cấp.】</p>
+<p>【Đại học Chigusa là đủ với bạn, bạn không phải hạng tầm thường cần danh tiếng vang dội của trường mẹ để mạ vàng cho mình, bạn định tiếp tục đi mãi trên con đường y học, Đại học Chigusa làm điểm xuất phát cũng không thua gì Đại học Misaki.】</p>
+<p>【Việc học của sinh viên y rất bận rộn, may mà bạn có một bộ óc thông minh và gương mặt khiến ai gặp cũng thấy thân thiết. Bạn lấy được từ các giáo sư phụ trách môn học bài giảng của họ và tình cảm chỉ dạy riêng, nhờ vậy hiệu suất học tập của bạn cao hơn, tiết kiệm được nhiều thời gian hơn để ở bên vợ.】</p>
+<p>【Ảnh cưới của các bạn được đặt trên tủ đầu giường, trên bàn học, trên tủ tivi…… ở mọi nơi bạn thường ở. Bạn rất thích những tấm ảnh này, thích người vợ trong bộ trang phục thanh nhã cao quý. Bạn mua đứt bộ shiromuku mà phần lớn các cặp vợ chồng chỉ thuê, còn mua một đống kimono, họa tiết hoặc thời thượng hoặc cổ điển.】</p>
+<p>【Buổi tối, khi bạn cầm kimono bảo Reina thay, cô liền biết tiếp theo sẽ xảy ra chuyện gì.】</p>
+<p>【Ngoài ra, sở thích của bạn và cô là đi chơi. Khắp nơi ở Misaki đều lưu trong bóng lưng của những tấm ảnh các bạn chụp, xuất hiện nhiều nhất vẫn là núi Azuki, vườn hoa bệnh viện Chigusa và công viên gần đó.】</p>
+<p>【Kỳ nghỉ hè, bạn lên kế hoạch cùng cô đi du lịch, địa điểm do Reina chọn.】</p>
+<p>【Các bạn đã đến Kyoto, đến Osaka, cuối cùng, các bạn quay về thị trấn nhỏ nơi ngắm pháo hoa hai năm trước. Ở đây, các bạn để lại những ký ức vừa e thẹn vừa đẹp đẽ.】</p>
+<p>【Các bạn lại tham dự lễ hội của thị trấn.】</p>
+<p>【Thị trấn không đổi thay, khách du lịch nước ngoài vẫn đi trên con phố cổ kính, lữ quán vẫn là kiến trúc gỗ kiểu Nhật, <span class="tip" tabindex="0" role="button" data-tip="拔刀祭 (batto-sai), nghi lễ ở đền Nhật Bản, trong lễ có động tác rút kiếm." data-n="6">lễ rút kiếm</span> ở đền vẫn theo quy trình ấy.】</p>
+<p>【Tối đại hội pháo hoa, Reina băn khoăn không biết mặc <span class="tip" tabindex="0" role="button" data-tip="浴衣, kimono mùa hè bằng vải cotton mỏng." data-n="4">yukata</span> nào.】</p>
+<p>Một đoạn hình ảnh ký ức ngắn hiện ra.</p>
+<p>Trên chiếu tatami, Minami Yuuki ngồi trước chiếc bàn thấp, cúi đầu nhấp trà xanh trong tay, cậu mặc bộ <span class="tip" tabindex="0" role="button" data-tip="甚平, bộ đồ mặc nhà mùa hè của nam giới Nhật, gồm áo cộc và quần lửng." data-n="5">jinbei</span> xanh chàm, tay và bắp chân để trần, rất mát mẻ.</p>
+<p>Minami Reina, giờ đã là vợ người ta, đứng trước tủ quần áo, tay trái cầm chiếc yukata kẻ ô đỏ, tay phải cầm chiếc yukata họa tiết hoa bìm bìm xanh, cô nhìn chiếc bên trái, lại nhìn chiếc bên phải, nét băn khoăn hiện giữa đôi mày.</p>
+<p>"Nè, mặc cái nào đẹp hơn?" Người vợ xoay người, giơ hai chiếc yukata hỏi Minami Yuuki.</p>
+<p>"Cái màu đỏ là cái em mặc hai năm trước nhỉ." Minami Yuuki liếc mắt nhận ra bộ yukata khiến cậu nhớ đến kẹo táo.</p>
+<p>"Ừ, hai năm sau trở lại, mặc cùng bộ đồ sẽ có cảm giác hoài niệm hơn, đúng không?" Reina giơ chiếc yukata kẻ ô đỏ bên tay trái trước người, nụ cười nhàn nhạt của cô vẫn y như hai năm trước.</p>
+<p>"Mặc cái màu xanh đi, hoài niệm thì hoài niệm, cũng phải có chút thay đổi chứ." Minami Yuuki đặt tách trà xuống, đứng dậy đi về phía vợ.</p>
+<p>"Vâng." Reina hạ chiếc yukata bên tay phải xuống, định cất chiếc màu đỏ về tủ.</p>
+<p>Minami Yuuki nắm lấy cổ tay cô đang vươn về phía tủ, ôm lấy eo cô: "Lúc đi lễ hội thì mặc cái màu xanh, bây giờ cứ mặc cái màu đỏ trước đã."</p>
+<p>Mặt Minami Reina lập tức đỏ lên, cô tránh ánh mắt nóng bỏng của chồng: "Sắp đến giờ rồi."</p>
+<p>"Không sao, anh nhanh thôi."</p>
+<p>Dưới lớp kẹo táo là phần ruột màu kem, cũng như hai năm trước.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-136.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-138.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>shiromuku</b>: 白无垢, áo cưới truyền thống màu trắng tinh của cô dâu Nhật, thường được thuê chứ ít khi mua.</li>
+    <li id="n2"><b>miko và guuji</b>: miko (巫女) là nữ phụ tá trong đền Shinto, guuji (宫司) là người đứng đầu, chủ trì nghi lễ của đền.</li>
+    <li id="n3"><b>kagura</b>: 神乐舞, điệu múa cúng dâng thần linh của đền Shinto.</li>
+    <li id="n4"><b>yukata</b>: 浴衣, kimono mùa hè bằng vải cotton mỏng.</li>
+    <li id="n5"><b>jinbei</b>: 甚平, bộ đồ mặc nhà mùa hè của nam giới Nhật, gồm áo cộc và quần lửng.</li>
+    <li id="n6"><b>lễ rút kiếm</b>: 拔刀祭 (batto-sai), nghi lễ ở đền Nhật Bản, trong lễ có động tác rút kiếm.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

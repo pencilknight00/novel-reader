@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 139: Kiếp sau nhớ đi nhé · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 139</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 139: Kiếp sau nhớ đi nhé</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Ánh mắt bạn nhìn bầu trời rất thất thần, pháo hoa không mang đến cho bạn sự chấn động và cảm động như hai năm trước, trong sự đan xen của sáng và tối ấy, bạn nhớ ra một chuyện.】</p>
+<p>【Thời gian và mong đợi đã khiến bạn lãng quên chuyện đó, giờ đây, nỗi bất an trong lòng đã giúp bạn tìm lại ký ức ấy.】</p>
+<p>【Ở một tuyến thế giới khác, trong tương lai nằm lại bệnh viện Đại học Chigusa để phẫu thuật, Nakajima Reina qua đời vào học kỳ hai năm nhất của bạn.】</p>
+<p>【Còn hơn nửa tháng nữa, là ngày khai giảng học kỳ hai.】</p>
+<p>【Bạn có thay đổi được tương lai hay không, vận mệnh có thương xót Reina hay không, sẽ sớm được hé lộ.】</p>
+<p>【Trên con đường xuống núi nhỏ, bạn cõng cô, cô muốn sinh với bạn một đứa con, bạn từ chối cô, bạn không muốn cô phải mạo hiểm như vậy.】</p>
+<p>【Cô lại nhắc đến thị trấn Yoshida, thời điểm mà địa danh này đại diện, nằm ngay trong học kỳ hai. Bạn cảm thấy bất an.】</p>
+<p>【Chơi ở thị trấn nhỏ một tuần, các bạn trở về Misaki.】</p>
+<p>Dừng đọc, Minami Yuuki ngước nhìn đèn huỳnh quang trên trần nhà. Cậu đưa tay tắt đèn, để phòng ngủ trở lại bóng tối.</p>
+<p>Không cần thấp thỏm nữa, không cần trợn mắt trông ngóng tương lai nữa, chữ mô phỏng đã báo trước kết quả.</p>
+<p>Trải qua nhiều lần mô phỏng như vậy, Minami Yuuki hiểu rất rõ, trình mô phỏng tuyệt đối không phí giấy mực vào những chuyện không quan trọng, nỗi bất an chiếm dung lượng lớn như vậy chắc chắn có tác dụng, mà tác dụng duy nhất có thể có chính là báo trước, báo trước tương lai của Nakajima Reina.</p>
+<p>Cũng phải, dù là Asano Nao hay Ibuki Yuuko, cậu đều trải qua rất nhiều lần thử sai mới đạt được tương lai tốt đẹp, đến Nakajima Reina, sao có thể dễ dàng thế được.</p>
+<p>Cậu tiếp tục xem giao diện mô phỏng.</p>
+<p>【Cuối tháng Tám, vợ dậy muộn hơn trước một chút, dạo này cô hoạt bát quá mức, bạn nghĩ, có lẽ cô hơi mệt.】</p>
+<p>【Bạn đặc biệt bảo cô nghỉ ngơi cho tốt, đi ngủ sớm.】</p>
+<p>【Cô vẫn dậy rất muộn, ngủ trọn nửa ngày. Trước câu hỏi của bạn, cô lắc đầu nói mình không sao, cô để bạn sờ nhịp tim, nhịp tim không mạnh, nhưng cũng không yếu ớt.】</p>
+<p>【Cô không muốn đến bệnh viện làm những kiểm tra rườm rà, ngày mai là ngày khai giảng của bạn, cô cũng không muốn làm phiền bạn. Cô nói, nếu bạn không tin, có thể tiếp tục quan sát.】</p>
+<p>【Quả nhiên, hai ngày sau đó, cô không ngủ lâu như vậy nữa, mọi thứ dường như là ảo giác do bạn lo lắng quá nhiều.】</p>
+<p>【Sáng ngày thứ ba, bạn được vợ phục vụ mặc quần áo, xách cặp ra khỏi nhà, bạn không đến trường, bước vào quán cà phê gần đó ngồi một tiếng, rồi quay về.】</p>
+<p>【Đẩy cửa nhà ra, trong nhà một mảnh tĩnh lặng, bạn nhẹ nhàng đi qua hành lang, đi qua phòng khách, lên lầu.】</p>
+<p>【Trong phòng ngủ tối mờ, người vợ xinh đẹp nằm trên tấm đệm mềm, bạn ngồi bên giường, ngắm gương mặt lúc ngủ dịu dàng của cô.】</p>
+<p>【Đến lúc buổi học sáng của bạn kết thúc, điện thoại vợ đặt cạnh giường reo, chuông kêu hơn mười giây, vợ mới chậm rãi mở mắt, đôi mắt đen láy khép mở một lần, rồi lại nhắm, tay thò ra khỏi chăn, mò lấy điện thoại bên cạnh.】</p>
+<p>【Bạn biết lý do của chiếc đồng hồ báo thức này, vì bạn thường gọi video với cô vào giờ nghỉ trưa.】</p>
+<p>【Bạn nắm lấy bàn tay cô thò ra.】</p>
+<p>【Vợ giật mình, cô ngồi dậy từ giường, nhìn bạn, trong mắt cô đầy bất an và hổ thẹn.】</p>
+<p>Một đoạn hình ảnh hội thoại hiện ra.</p>
+<p>"Đi thôi, đến bệnh viện."</p>
+<p>Minami Yuuki đưa tay nắm vai Reina, người vợ ngoan ngoãn hiền thục ngày thường, hôm nay lại phản ứng khác thường mà từ chối cái chạm của cậu.</p>
+<p>Cô hoảng hốt lùi về sau, lùi đến mép giường. Không biết vì giật mình hay sợ hãi, sắc máu trên mặt cô đã biến mất.</p>
+<p>"Em không đi." Cô lắc đầu.</p>
+<p>"Đi bệnh viện kiểm tra một chút, uống vài viên thuốc là sẽ khỏi."</p>
+<p>"Không thể nào, bác sĩ đã nói, nếu lại xảy ra chuyện thì sẽ rất không ổn."</p>
+<p>"Có thể chỉ là chuyện nhỏ thôi."</p>
+<p>"Không phải chuyện nhỏ, em cảm nhận được, giống hệt lần trước!"</p>
+<p>"Vậy càng phải đến bệnh viện."</p>
+<p>Cảm xúc của Reina dần trở nên kích động, Minami Yuuki quỳ trên giường, vuốt ve má cô.</p>
+<p>"Còn hai tháng nữa là tháng Mười một rồi, chúng ta đã hẹn đi thị trấn Yoshida ngắm tuyết mà!"</p>
+<p>Nước mắt chảy xuống từ đôi má non mềm của Reina, qua những mẩu rời rạc trong lời bác sĩ trước đây và cảm nhận của cơ thể, cô đã biết số phận của mình —— cô sắp chết.</p>
+<p>Cô không còn tâm trí căm hận thủ phạm đã nhiều lần trêu đùa mình, cô giấu đi sự yếu ớt của cơ thể, cơn nhói đau nơi tim, chỉ mong mình có thể cầm cự đến tháng Mười một, để ngắm trận tuyết đầu mùa ở thị trấn Yoshida mà cô đã bỏ lỡ hết lần này đến lần khác.</p>
+<p>Cô biết, một khi vào bệnh viện, cô sẽ không thể ra được nữa.</p>
+<p>Cô nghĩ đến thuở nhỏ, nghĩ đến hai năm trước, vận mệnh hết lần này đến lần khác ném cô ra xa trận tuyết ấy, hết lần này đến lần khác đẩy cô vào nhà tù trắng muốt kia, lần này là cơ hội phản kháng cuối cùng của cô.</p>
+<p>Cô gục lên ngực Minami Yuuki, nước mắt đầm đìa.</p>
+<p>"Xin lỗi anh." Cô xin lỗi chồng.</p>
+<p>【Bạn đưa cô đến bệnh viện, sau nửa ngày xét nghiệm rườm rà, bác sĩ điều trị bảo bạn làm thủ tục nhập viện cho vợ, treo lên trong phòng bệnh của cô túi thuốc quen thuộc ấy.】</p>
+<p>【Vợ ngủ rồi, Nakajima Youhei và Honoka chạy đến bệnh viện, Yuuko theo sau họ. Bạn giao vợ cho họ, đến văn phòng bác sĩ.】</p>
+<p>【Bác sĩ nói với bạn, là tình huống tồi tệ nhất.】</p>
+<p>【Bệnh của Reina đã tái phát, cô đã trải qua một ca mổ, trong thời gian ngắn không thể mổ lại, giai đoạn này, chỉ có thể trông chờ vào phép màu.】</p>
+<p>【Truyền dịch một tuần không giúp Reina khỏe lên, cô nửa ngày ngủ say, nửa ngày tỉnh, lúc tỉnh chỉ có thể mở đôi mắt mệt mỏi, nói khẽ vài câu.】</p>
+<p>【Một tháng điều trị bảo tồn không chờ được phép màu mong manh, cơ thể Reina không có chuyển biến tốt.】</p>
+<p>【Bác sĩ cần bạn đưa ra một lựa chọn, là để Reina bình thường chờ chết, hay đưa cô vào ICU duy trì mạng sống.】</p>
+<p>【Bạn không thể quyết định ngay.】</p>
+<p>【Trở về phòng bệnh, bạn ngồi cạnh Reina.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>"Khụ khụ khụ."</p>
+<p>Bệnh tật đã lấy đi sức lực và tinh thần của Reina, ngay cả tiếng ho cũng nhẹ như trận tuyết đầu đông, chỉ cần mặt trời ló dạng hôm sau, sẽ bị nắng làm tan chảy không thương tiếc, không để lại dấu vết.</p>
+<p>Minami Yuuki nắm lấy tay cô.</p>
+<p>"Có phải em không đến được thị trấn Yoshida nữa rồi không?" Reina quay mặt sang, hỏi Minami Yuuki.</p>
+<p>Minami Yuuki không thể trả lời cô.</p>
+<p>"Xem ra chỉ có thể đợi kiếp sau thôi nhỉ." Cô nở nụ cười, nói câu đùa tinh nghịch, "Nè, kiếp sau Yuuki vẫn sẽ cưới em chứ?"</p>
+<p>Minami Yuuki mở môi, lời nói nghẹn lại trong cổ họng, thứ trào ra không phải tiếng nói, mà là nước mắt không kiểm soát được.</p>
+<p>"Đừng khóc nữa, anh đang phá hỏng hình tượng của anh trong đầu em đấy." Reina khó nhọc chống lên tấm ván giường ngồi dậy, cô nâng mặt Minami Yuuki, lau đi nước mắt trên mặt chồng.</p>
+<p>Mắt cô cũng ướt, để Minami Yuuki không nhìn thấy, cô ôm đầu chồng vào lòng: "Bác sĩ nói gì rồi? Nói cho em biết đi."</p>
+<p>Áp vào lồng ngực vợ, thứ Minami Yuuki ngửi thấy không còn là hương thơm, mà là mùi thuốc.</p>
+<p>Cậu kể cho vợ nghe những lựa chọn bác sĩ đưa ra.</p>
+<p>"Em không vào ICU đâu. Chắc sẽ bị cắm đầy ống trên người, tóc cũng bị cạo hết, xấu lắm, nếu biến thành bộ dạng đó, em không dám để Yuuki đến thăm em đâu."</p>
+<p>"Anh không để ý."</p>
+<p>"Em để ý lắm." Giọng Reina nhẹ nhàng.</p>
+<p>Cô vuốt tóc Minami Yuuki, lẩm bẩm: "Em muốn chết thật xinh đẹp."</p>
+<p>Bầu trời ngoài cửa sổ xám xịt, những đám mây xám dày nặng đè lên phía trên tòa nhà đối diện, bức tường kính ngày thường phản chiếu bầu trời xanh thẳm, giờ chỉ là một mảng tối tăm.</p>
+<p>Reina lau nước mắt trên mặt: "Với lại, em đã nằm viện đủ lâu rồi, vào ICU gì đó, tha cho em đi."</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-138.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-140.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
