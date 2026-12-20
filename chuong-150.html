@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 150: Tuyên chiến vì Yuuki! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 150</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 150: Tuyên chiến vì Yuuki!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Ánh mắt Ibuki Yuuko kiên định, cô nhìn vào mắt Asano Nao, muốn đọc ra manh mối từ đôi mắt người phụ nữ.</p>
+<p>Asano Nao chỉ cầm cự được một giây, tránh ánh nhìn của Ibuki Yuuko, người co lại, trốn vào phòng tắm.</p>
+<p>Ngồi trên chiếc ghế đẩu nhỏ dưới vòi sen, cô nghĩ, cô bé đó đáng yêu quá, như búp bê vậy, là bạn của Yuuki sao?</p>
+<p>Cô mơ mơ màng màng, vẫn chưa biết mình vừa gặp kẻ địch lớn nhất hiện giờ. Cũng không trách cô thiếu cảm giác nguy hiểm, thật sự là vóc dáng của Ibuki Yuuko quá dễ đánh lừa.</p>
+<p>Theo phán đoán của Asano Nao, Ibuki Yuuko hoặc là học sinh tiểu học cao, hoặc là học sinh cấp hai thấp. Ai lại nghi ngờ một cô bé nhỏ thế này trong chuyện tình cảm chứ?</p>
+<p>Hơn nữa, trong tương lai mơ với Minami Yuuki hoàn toàn không có sự xuất hiện của cô bé này, cô nghĩ cô bé chắc chỉ là nhân vật qua đường không quan trọng.</p>
+<p>So với cô không chút cảnh giác, chiến ý của Ibuki Yuuko bừng bừng, cô nghiến răng, trong lòng đầy ghen tuông.</p>
+<p>Sao con bò sữa này lại ở nhà Yuuki!</p>
+<p>"Nước tắm xong rồi" là có ý gì!</p>
+<p>Hai người sau lưng em lén làm gì rồi!</p>
+<p>Cảm xúc của cô như dòng ngầm, cuộn trào dưới đáy sâu, không ảnh hưởng chút nào đến sự bình lặng bề ngoài, vẻ mặt cô vẫn lạnh lùng.</p>
+<p>"Chị có việc gì không?" Minami Yuuki nhìn hộp cơm trên tay cô.</p>
+<p>"Chị nấu cà ri, cho em một ít." Ibuki Yuuko đưa hộp cơm ra, "Đây là quà đáp lễ tối qua."</p>
+<p>Nửa câu sau cô nhấn rất rõ, để Asano Nao trong phòng tắm cũng nghe thấy, đó là đòn phản công của cô.</p>
+<p>Nghe lý do là quà đáp lễ, Minami Yuuki nuốt lời từ chối xuống, đã là đáp lễ thì chỉ có thể nhận.</p>
+<p>"Cảm ơn chị." Cậu nhận hộp cơm, "Em đi lấy bát đổ ra."</p>
+<p>"Lần sau đưa chị là được, nhà chị còn hộp cơm."</p>
+<p>Minami Yuuki không nài, bát đũa nhà cậu đã lâu không dùng, bụi phủ một lớp, cậu không muốn dùng bát đĩa như thế để đựng cà ri.</p>
+<p>"Làm phiền chị." Cậu lại khách sáo một câu, rồi nhìn cô gái trước mặt.</p>
+<p>Cô gái nhìn cậu bằng gương mặt vô cảm, đầu hơi nghiêng sang bên, biểu thị sự nghi hoặc.</p>
+<p>Cô như đang nói, sao lại nhìn tôi?</p>
+<p>Sao lại nhìn chị, chị tự không biết à! Minami Yuuki phàn nàn trong lòng. Đưa quà đáp lễ xong thì về đi chứ, sao còn đứng ở cửa!</p>
+<p>Cậu khéo léo tiễn khách: "Em sắp đi tắm rồi."</p>
+<p>Ibuki Yuuko gật đầu, ngồi xổm xuống cởi đôi giày da nhỏ: "Chị đợi em trong phòng ngủ."</p>
+<p>Minami Yuuki thở dài trong lòng, xem ra cô nàng búp bê này nhất quyết giả ngốc, dù sao Asano Nao cũng ở nhà, cứ để cô ở lại vậy.</p>
+<p>Trong căn hộ không có dép dự phòng, dép Asano Nao đang mang là dép xỏ ngón mùa hè của Minami Yuuki, cậu không còn đôi dép xỏ ngón thứ hai, Ibuki Yuuko chỉ có thể để đôi chân nhỏ bọc tất trắng, bước trên sàn nhà.</p>
+<p>Dẫn cô vào phòng ngủ ngồi, Minami Yuuki lại xách Asano Nao ra khỏi phòng tắm.</p>
+<p>"Hai người nói chuyện nhé."</p>
+<p>Cậu nhấn chị gái mắc chứng sợ giao tiếp ngồi xuống cạnh Ibuki Yuuko, cầm quần áo thay đi vào phòng tắm.</p>
+<p>Cửa phòng tắm ngăn cách cậu với hai người phụ nữ trong phòng ngủ, làn nước nhiệt độ vừa phải trong bồn tắm gột sạch sự phiền toái hai cô gái gây ra, cậu thấy dễ chịu.</p>
+<p>Còn Asano Nao và Ibuki Yuuko trong phòng ngủ, lòng đều dậy sóng. Ibuki Yuuko vì thù địch, Asano Nao vì sợ giao tiếp.</p>
+<p>Đến lúc này, Asano Nao vẫn chưa rõ vị trí của Ibuki Yuuko, cô nghĩ, cô bé này đáng yêu thế, đã vào được nhà Yuuki, hẳn là bạn của Yuuki chứ?</p>
+<p>Hơn nữa, cô bé còn nấu cà ri cho Yuuki, chắc chắn là đứa trẻ ngoan như Kazumi!</p>
+<p>Biết đâu, hai người cũng có thể thành bạn.</p>
+<p>"Chào buổi sáng, chị tên là Asano Nao." Cô lấy hết can đảm, chủ động bắt chuyện với cô bé một cách chưa từng có.</p>
+<p>"Tôi tên là Ibuki Yuuko." Cô gái đáp.</p>
+<p>"Chị gọi em là Yuuko được không? Em là bạn của Yuuki-kun à?"</p>
+<p>"Được. Phải."</p>
+<p>Câu trả lời quá lạnh lùng của Ibuki Yuuko khiến Asano Nao rụt lại, can đảm nhanh chóng rút đi, khả năng giao tiếp của cô vốn đã cực kém, mà Ibuki Yuuko lại thuộc kiểu tính cách xấu xa.</p>
+<p>Cô co người lại, tránh xa Ibuki Yuuko một chút.</p>
+<p>Phản ứng này của cô khiến Ibuki Yuuko rất hài lòng. Cô xác định rồi, một người dễ nhát gan như thế không thể là đối thủ của mình!</p>
+<p>Có điều, không thể phủ nhận, vóc dáng của đối phương quá phạm quy.</p>
+<p>Đây là lần đầu cô tiếp xúc gần với Asano Nao, với thái độ biết người biết ta, cô nghiêm túc quan sát đối phương.</p>
+<p>Ánh mắt chăm chú của cô gái khiến Asano Nao nhớ tới Minami Yuuki, cô thích được cậu nhìn như vậy, nhưng đổi thành cô gái thì……, cô lại co người sang bên một chút.</p>
+<p>Ibuki Yuuko theo dõi sát cảm xúc thay đổi của cô, qua tư liệu trong mộng và khoảng thời gian tiếp xúc ngắn ngủi này, cô nhạy bén nhận ra, cô nàng ru rú trong nhà trước mặt giống con gái Mayuri, là đối tượng có thể yên tâm bắt nạt.</p>
+<p>"Cởi áo khoác ra." Cô dùng giọng ra lệnh.</p>
+<p>"Hả?" Asano Nao sững lại.</p>
+<p>"Nhanh lên, cho tôi xem."</p>
+<p>"Tại sao? A, khoan đã!"</p>
+<p>Thấy Asano Nao lề mề, Ibuki Yuuko tự ra tay, kéo áo khoác thể thao của đối phương xuống, không còn áo khoác che, cô nhìn rõ hơn.</p>
+<p>Dùng từ "cao vút" để tả ngọn núi ấy là một sự xúc phạm, chỉ có hai chữ "sừng sững" mới tạm khái quát được sự cao lớn và hùng vĩ của nó.</p>
+<p>Cơ thể như vậy quá ăn gian!</p>
+<p>Ibuki Yuuko cúi nhìn mình, cảm thấy số phận bất công.</p>
+<p>Cô nghĩ, tuy kỹ năng chiến đấu của cô nàng ru rú này thảm hại, nhưng nhờ thần lực bẩm sinh, Asano Nao có thể phá vỡ mọi kỹ xảo vào thời điểm thích hợp!</p>
+<p>Quả nhiên, Senju Kazumi không đáng nhắc tới, Asano Nao này mới là sự tồn tại nguy hiểm nhất!</p>
+<p>"Xem xong chưa? Có thể trả áo khoác cho chị không?" Asano Nao đỏ mặt, yếu ớt đề nghị.</p>
+<p>Liếc nhìn ngọn núi sừng sững thêm lần nữa, Ibuki Yuuko ném áo khoác lên người cô với vẻ không cam lòng.</p>
+<p>Asano Nao lập tức mặc áo khoác vào, kéo khóa lên, mây mù che khuất ngọn núi.</p>
+<p>Ánh mắt cô nhìn Ibuki Yuuko giờ mang thêm vẻ sợ hãi. Cô bé này lạ quá!</p>
+<p>"Chị ở đây làm gì." Ibuki Yuuko đứng lên giường, nhìn xuống Asano Nao đang ngồi, tiếp tục thẩm vấn.</p>
+<p>"Yuuki-kun bảo chị giúp cậu ấy dọn phòng." Asano Nao không dám chống cự.</p>
+<p>"Dọn phòng sao lại xả nước tắm?"</p>
+<p>"Là Yuuki-kun yêu cầu."</p>
+<p>"Nước tắm còn sạch không, chị có lén làm gì trong đó không?"</p>
+<p>"Hả?"</p>
+<p>"Chị với Yuuki tiến triển đến đâu rồi?"</p>
+<p>"Hả?"</p>
+<p>"Không được hả, trả lời nhanh. Nói nhỏ thôi."</p>
+<p>Dưới sự thẩm vấn của Ibuki Yuuko, Asano Nao mơ hồ, khai ra hết phần lớn thông tin ngoài chuyện giấc mộng.</p>
+<p>Ibuki Yuuko hoàn toàn yên tâm, hiện giờ Asano Nao chỉ là bạn bình thường của chồng cô, tiến độ của Senju Kazumi còn không bằng Asano Nao, chỉ cần cô tích cực áp sát, nhất định sẽ chiến thắng!</p>
+<p>Xác định tỷ lệ thắng của mình, cô nói ra thông tin quan trọng nhất, đồng thời tuyên chiến với Asano Nao.</p>
+<p>"Chị thích Yuuki?"</p>
+<p>"Hả?"</p>
+<p>Má Asano Nao nóng lên, cô nghĩ, tình cảm của mình rõ ràng vậy sao? Em Yuuko nhắc chuyện này, là định giúp chị à?</p>
+<p>Đến giờ cô vẫn ôm ảo tưởng đẹp đẽ về Ibuki Yuuko, ảo tưởng này nhanh chóng bị chọc thủng.</p>
+<p>"Chị từ bỏ đi." Ibuki Yuuko từ trên cao nhìn xuống.</p>
+<p>Asano Nao kinh ngạc nhìn cô.</p>
+<p>"Yuuki là của tôi." Cô gái búp bê tuyên bố chủ quyền.</p>
+<p>Asano Nao hoảng hốt, trong mộng tuy có tình địch là Kazumi, nhưng Kazumi chưa từng tuyên chiến căng thẳng thế này.</p>
+<p>Cô ngập ngừng nói: "Nhưng mà, Yuuko vẫn còn là bé gái mà."</p>
+<p>Ibuki Yuuko siết chặt nắm tay, đến cô cũng không thể bình thản đối mặt với sự chế nhạo như vậy!</p>
+<p>Đồi nhỏ thì không phải núi sao! Đồ Everest đáng ghét!</p>
+<p>"Tôi là đàn chị của Yuuki, tôi 16 tuổi rồi, sắp 17." Cô khoanh tay, nén cơn giận trong lòng.</p>
+<p>Asano Nao cuối cùng cũng hiểu ra, cô gái trước mặt là kẻ địch của mình!</p>
+<p>Quen với việc lùi bước và trốn tránh, lần này trong lòng cô lại nảy sinh dũng khí kiên định, cô đứng dậy, nhìn thẳng cô gái đứng trên giường:</p>
+<p>"Yuuki là của chị!"</p>
+<p>"Chị không có cơ hội đâu." Ibuki Yuuko hù dọa, thực ra cô coi người phụ nữ trước mặt là đại địch số một. Nếu lần đấu khẩu này có thể khiến Asano Nao rút lui, cô đã đạt được mục đích.</p>
+<p>"Không đúng, người không có cơ hội là em!"</p>
+<p>Họ cãi nhau như học sinh tiểu học, để Minami Yuuki trong phòng tắm không nghe thấy, họ hạ thấp giọng.</p>
+<p>Không ai thắng nổi ai, không ai đưa ra được bằng chứng rõ ràng, chỉ có thể nhìn chằm chằm gương mặt đỏ bừng vì cãi nhau của đối phương.</p>
+<p>Trạng thái đối đầu gay gắt của họ lẽ ra kéo dài đến khi Minami Yuuki tắm xong bước ra, nhưng Asano Nao bất ngờ trông thấy tấm ảnh trên tủ đầu giường.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-149.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <span class="btn">Chương sau ›</span>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

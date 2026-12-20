@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 149: Nước tắm xong rồi nha · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 149</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 149: Nước tắm xong rồi nha</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Bảy giờ rưỡi, Minami Yuuki ngồi trên sofa nhà Asano, nhìn Asano Nao chuẩn bị bữa sáng trong bếp.</p>
+<p>Trong số những đối tượng Minami Yuuki từng mô phỏng, Asano Nao lớn tuổi nhất, đã ngoài hai mươi, nếu cô không bỏ học thì giờ đã là sinh viên đại học. Cô đúng là một chị gái chính hiệu.</p>
+<p>Minami Yuuki nhìn chằm chằm dáng người đầy đặn của cô, dù là đường cong phía sau phô bày hết cỡ trước mắt cậu, hay đường cong phía trước chỉ thoáng lộ khi cô nghiêng người lấy đồ, đều ẩn chứa phong tình quyến rũ, khiến người ta nhớ đến ánh nắng rực rỡ trên đảo quốc phương nam.</p>
+<p>Trái cây chín nhờ ánh nắng giàu dinh dưỡng phương nam, chỉ nhìn hình dáng và màu sắc đã khiến người ta ứa nước miếng, trong đầu hiện lên vị ngọt của phần thịt quả dưới lớp vỏ.</p>
+<p>"Chị năm nay bao nhiêu tuổi vậy." Minami Yuuki chống khuỷu tay lên đùi, hai tay đỡ cằm.</p>
+<p>Trong bếp, tay cầm đũa dài của Asano Nao run lên, cô rụt cổ, ngờ rằng Minami Yuuki chê tuổi mình.</p>
+<p>Động tác co rúm và giọng nói rụt rè của cô làm loãng đi vẻ mê hoặc trên người cô.</p>
+<p>"Hai mươi tuổi, vài tháng nữa là hai mươi mốt." Cô quay đầu, thận trọng nhìn cậu trai ngoài phòng khách, muốn đoán đáp án từ nét mặt cậu.</p>
+<p>"Mới hai mươi tuổi thôi sao?" Minami Yuuki ngạc nhiên.</p>
+<p>Trái cây chín cần chiếu sáng thời gian dài, đương nhiên phải lớn tuổi hơn trái xanh, nhưng cậu không ngờ Asano Nao mới hai mươi tuổi.</p>
+<p>Sự ngạc nhiên của cậu khiến nỗi lo của Asano Nao đảo chiều, chị gái này bắt đầu ngờ rằng Minami Yuuki chê cô quá nhỏ.</p>
+<p>"Em muốn xem ảnh chị hồi mười sáu, mười bảy tuổi." Minami Yuuki đưa ra yêu cầu.</p>
+<p>Cậu nghĩ đến Ibuki Yuuko, cô lớn hơn cậu một tuổi, nhìn lại như em gái Kokoa cùng tuổi. Cậu nghĩ, có lẽ ngoài thời gian chiếu sáng, còn liên quan đến thiên phú của chính quả?</p>
+<p>Vì vậy, cậu muốn xem dáng vẻ thời thiếu nữ của Asano Nao để kiểm chứng suy đoán của mình.</p>
+<p>"Hả?" Asano Nao không hiểu nổi suy nghĩ của cậu trai nữa, sao lại nhắc đến lúc cô còn trẻ?</p>
+<p>Yêu cầu của cậu khiến cô vui mừng, trong những truyện tranh tình yêu cô từng đọc, cùng xem ảnh hồi nhỏ là tình tiết thường gặp, nhưng cô chỉ có thể từ chối cậu, vì cô không có ảnh hồi đó.</p>
+<p>"Hồi đó không chụp tấm nào." Cô thất vọng nói.</p>
+<p>"Vậy hồi sớm hơn nữa…… à, thôi bỏ đi." Minami Yuuki đã nghĩ ra lý do Asano Nao không có ảnh.</p>
+<p>Nếu bố mẹ còn thì sao lại không có ảnh được? Cậu không muốn chị gái ru rú trong nhà nhớ tới chuyện buồn xưa.</p>
+<p>Để đánh lạc hướng Asano Nao, cậu nói lời trêu ghẹo: "Chị rõ ràng là người ru rú trong nhà mà dọn nhà sạch sẽ phết. Em chẳng muốn dọn dẹp tí nào, thật muốn trói chị về nhà em, ép chị dọn nhà cho em."</p>
+<p>Mặt Asano Nao lập tức đỏ lên, đỏ đậm, như quả táo uống no nắng. Minami Yuuki nhớ lại lúc Nakajima Reina và Ibuki Yuuko đỏ mặt, hai người lần lượt như quả táo thường và quả táo xanh.</p>
+<p>Đối mặt với lời trêu của cậu, người con gái ẩn mình trong nhà mấy năm, chưa từng bước ra ngoài không khí, lại cho cậu một câu trả lời nằm ngoài dự liệu.</p>
+<p>"Được." Asano Nao vừa gắp trứng cuộn trong chảo ra đĩa vừa nói.</p>
+<p>Tay cầm đũa dài của cô run run, mấy miếng trứng cuộn suýt rơi ra ngoài đĩa.</p>
+<p>Đặt miếng trứng cuộn cuối cùng yên ổn, cô bưng đĩa đi ra. Cô không dám nhìn vào mắt cậu, cúi đầu, lắp bắp nói:</p>
+<p>"Ăn sáng xong thì đi giúp Yuuki dọn căn hộ nhé."</p>
+<p>Minami Yuuki thầm mắng mình sơ suất, lại quên mất Asano Nao trước mặt đã không còn là chị gái ngây thơ ngày nào, mà là một con sư tử cái vụng về muốn săn cậu sau khi đã nếm vị thịt ngon của cậu trong giấc mơ.</p>
+<p>Có điều, với năng lực của con sư tử này, trừ phi cậu nửa chừng buông xuôi, nếu không tuyệt đối không bị bắt thành công.</p>
+<p>"Vậy làm phiền chị." Minami Yuuki nhận lời.</p>
+<p>Trong căn hộ cũng nên dọn dẹp rồi, được dọn miễn phí một lần, sao phải từ chối chứ?</p>
+<p>Ngoài cửa sổ, đường phố bắt đầu náo nhiệt, dân văn phòng làm ca hoặc tăng ca không hưởng được cuối tuần, từ sáng sớm đã vội vã đến công ty hay cửa hàng.</p>
+<p>Minami Yuuki ăn rất nhanh, Asano Nao để theo kịp cậu cũng tăng tốc, hai người ăn xong, người đi đường bên ngoài vẫn rất đông.</p>
+<p>"Đi thôi, chị." Minami Yuuki nở nụ cười.</p>
+<p>Nếu là Asano Nao trước kia, sẽ tưởng đây là lời giục bình thường, nhưng bây giờ, cô đã hiểu tính cách cậu trai qua giấc mơ, biết cậu cố tình chọn lúc đông người để giục cô.</p>
+<p>Trò bắt nạt xấu bụng này khiến cô khó xử, cũng khiến cô vui.</p>
+<p>Cô không phải kẻ thích bị ngược, chỉ là cảnh bị bắt nạt thế này khiến cô nhớ tới tương lai trong mộng, khi ấy Minami Yuuki cũng luôn tinh quái như thế. Liên tưởng từ sự tương đồng này lật cả ấn tượng về tình yêu cảm nhận trong mộng lên, khiến cô thấy vui.</p>
+<p>Cô mặc áo khoác đồ thể thao, theo Minami Yuuki đến cửa tiền sảnh.</p>
+<p>Cửa mở, ánh nắng vàng bất ngờ rọi vào, như con hổ vàng vồ về phía cô, cô vội lùi một bước, trốn vào bóng râm.</p>
+<p>Dù trong mộng thường ra ngoài, nhưng ngoài đời cô vẫn chưa ra khỏi nhà.</p>
+<p>"Lùi lại khoa trương quá, chị là ma cà rồng à? Bị nắng chiếu là hóa tro?" Minami Yuuki trêu cô.</p>
+<p>Asano Nao không để ý đến sự trêu chọc bằng lời của cậu, cô tự động viên mình, nhớ lại cảnh ra ngoài trong mộng, từ từ bước chân, đưa mũi chân từ bóng râm ra ánh nắng.</p>
+<p>Hơi ấm của nắng xuyên qua lớp vải mỏng của dép, thấm vào mu bàn chân cô, khiến cô thấy dễ chịu.</p>
+<p>Được rồi.</p>
+<p>Cô nở nụ cười, ngẩng đầu đang cúi, bước chân còn lại ra.</p>
+<p>Cả nửa thân dưới của cô đã đặt trong ánh nắng ấm áp.</p>
+<p>Cô nhìn ra ngoài cửa sổ, trên đường vừa vặn có ba đứa trẻ đi qua. Khi còn nhỏ, sự tò mò với thế giới mạnh hơn sự lười biếng, khiến chúng tràn đầy sức sống, sáng ngày nghỉ đã ra ngoài chơi từ sớm.</p>
+<p>Ba đứa trẻ bàn tán sôi nổi về nội dung phim tokusatsu tối qua, ồn ào, nhảy nhót, tràn đầy sức sống. Cảnh hòa thuận đẹp đẽ trong mắt người thường này, trong mắt Asano Nao lại nhanh chóng hiện ra một diện mạo khác.</p>
+<p>Asano Nao trước tiên thấy ánh nắng chói mắt, một trận choáng váng, cảnh vật trước mắt méo mó, tiếng ồn như tiếng gầm của dã thú, dáng nhảy nhót như nanh vuốt mài sắc, dáng vẻ ba đứa trẻ cũng biến dạng theo, đáy mắt dường như ẩn chứa hung ý.</p>
+<p>Lại có người đi xe điện lao vụt qua, dân công sở mặc vest căng mặt bước đi, bà nội trợ má chảy xệ đeo túi mua sắm đi khắp nơi tìm mục tiêu.</p>
+<p>Asano Nao bị cảnh tượng này dọa sợ, bước chân vừa đưa ra lùi lại, lòng tin và ý chí mỏng manh của cô chạm vào là vỡ, cô hoảng loạn, định chạy vào sâu trong hành lang.</p>
+<p>Lúc này, một bàn tay trắng trẻo thò ra từ bóng nắng vàng, nắm lấy cổ tay cô, đội viện binh tinh thần theo bàn tay ấy bò lên cánh tay cô, phi nước đại trên gò đồi do cánh tay cong tạo thành, nhảy lên vai cô, từ tai cô vào đầu cô, chi viện cho ý chí của cô.</p>
+<p>"Chị sao thế?" Minami Yuuki hỏi.</p>
+<p>Nhiệt độ và sức mạnh của bàn tay cậu, sự quan tâm và tỉnh táo trong lời nói của cậu, xua tan ảo ảnh Asano Nao sinh ra vì ánh nắng chói lòa, thế giới trở lại như cũ.</p>
+<p>"Giờ hối hận là không được nữa đâu, có trói em cũng sẽ trói chị lên giường em." Minami Yuuki buông cổ tay Asano Nao, nắm lấy bàn tay hơi lạnh của cô.</p>
+<p>Cậu nghĩ, ngay cả trong tương lai mô phỏng, Asano Nao cũng không hoàn toàn vượt qua nỗi sợ thế giới bên ngoài, huống hồ là hiện tại.</p>
+<p>Chị gái ru rú trong nhà này quả nhiên là đồ ngốc, chẳng biết mình có làm được không đã liều lĩnh thử.</p>
+<p>Lần đầu rất quan trọng, nếu lần thử đầu để lại bóng ma, về sau làm lại, ấn tượng sợ hãi sẽ bị đánh thức, bào mòn ý chí trong lòng, ảnh hưởng trạng thái bản thân. Phải tốn rất nhiều công sức, thử thành công rất nhiều lần, nếm rất nhiều niềm vui sau thành công, mới trừ được nỗi sợ này. Những điều trên là nói về việc Asano Nao ra ngoài.</p>
+<p>Để cô không để lại bóng ma, Minami Yuuki chỉ có thể ra tay giúp.</p>
+<p>"Mau đi thôi." Cậu kéo Asano Nao ra ngoài.</p>
+<p>Sức kéo từ cánh tay không cho phép phản kháng, cơ thể Asano Nao mất thăng bằng, loạng choạng bước ra khỏi cửa, cả người đứng dưới ánh nắng bao phủ.</p>
+<p>Minami Yuuki đá cửa một cái, chặn đường lui của Asano Nao, kéo cô ra đường.</p>
+<p>Người Asano Nao căng cứng, cô cúi đầu, không dám nhìn người đi đường xung quanh, ánh mắt dán chặt vào mũi chân mình. Bàn tay còn lại của cô cũng nắm lấy cánh tay Minami Yuuki, tư thế này hơi kỳ quặc, rất không thoải mái, trong lúc đi, hai người như hai linh kiện trên cỗ máy đang chạy, nhanh chóng ăn khớp vừa vặn.</p>
+<p>Cả cánh tay phải của Minami Yuuki bị Asano Nao ôm vào lòng.</p>
+<p>Bộ đồ thể thao mỏng không che nổi sự mềm mại của cơ thể cô, kích thích Minami Yuuki rất mạnh, khiến cậu nhịn rất vất vả. Nếu có thể tiến thêm một bước, cậu sẽ buông thả, thỏa mãn dục vọng của mình, nếu có thể hất ra bỏ đi, cậu sẽ rút tay, dẹp yên sóng lòng.</p>
+<p>Cậu lại rơi vào cảnh tiến thoái lưỡng nan, buông thả không được, né tránh không xong.</p>
+<p>Cậu liếc cái gáy cúi thấp của Asano Nao, ghi mối thù này, để dành báo thù sau.</p>
+<p>Vào sảnh chung cư, người đông hơn, Asano Nao áp sát cậu hơn, đến khi lên thang máy mới đỡ hơn. Lúc này các cư dân đều đi xuống, chỉ có hai người họ đi lên.</p>
+<p>Vào căn hộ, cánh cửa đóng lại ngăn cách ánh nắng ngoài kia độc tính nồng nặc, trong không gian nhỏ chỉ có hai người, Asano Nao cuối cùng đã thả lỏng.</p>
+<p>Cô nhận ra mình đang sát cậu trai, vội buông tay, đứng sát tường, vẻ như người làm sai đang chờ bị phạt.</p>
+<p>"Dụng cụ dọn dẹp ở trong phòng tắm, chị bắt đầu được rồi." Minami Yuuki mở cửa phòng tắm, tựa vào tường.</p>
+<p>Cậu nhìn vào mắt Asano Nao, nụ cười mang vẻ uy hiếp: "Nếu chị không dọn sạch, em sẽ báo cảnh sát nói chị uy hiếp em đưa chị về nhà, trên đường còn sờ soạng em."</p>
+<p>"Em không có." Asano Nao đỏ mặt, nhỏ giọng cãi.</p>
+<p>"Trong chung cư có camera đó! Lúc ở dưới lầu, chị chỉ muốn ép cả người em vào ngực chị còn gì."</p>
+<p>Asano Nao cứng họng, mặt đỏ đến mức sắp rỉ máu.</p>
+<p>Cô cầm dụng cụ vệ sinh, biến sự thẹn thùng thành sức mạnh, đổ vào việc dọn dẹp.</p>
+<p>Cô dọn phòng tắm trước, Minami Yuuki đứng bên nhìn, bỗng nhớ lại ký ức Mako chuẩn bị nước tắm cho mình.</p>
+<p>Thế là cậu mở miệng: "Dọn phòng tắm xong, chị xả giúp em nước ngâm bồn nhé, em muốn ngâm một lát."</p>
+<p>"Ừm." Asano Nao nhận lời.</p>
+<p>Để mặc cô một mình cố gắng, Minami Yuuki vào phòng ngủ làm bài tập, mai là khai giảng rồi.</p>
+<p>Không biết qua bao lâu, chuông cửa bất chợt reo. Chuông cửa điện tử gắn trên tường cạnh phòng ngủ, nghe thấy, cậu tắt tiếng chuông trước, rồi mở cửa phòng ngủ.</p>
+<p>Trong phòng tắm vọng ra tiếng nước, Asano Nao vẫn đang dọn, có lẽ vì tiếng nước nên cô không nghe thấy chuông cửa, nếu không, cô sẽ hoảng loạn chạy vào phòng ngủ trốn.</p>
+<p>Ai bấm chuông vậy?</p>
+<p>Minami Yuuki đứng trước tiền sảnh, mở cửa.</p>
+<p>Bóng dáng Ibuki Yuuko xuất hiện sau cánh cửa, trên tay cô cầm một hộp cơm, cô bước tới một bước, vào tiền sảnh, vừa chuẩn bị mở miệng.</p>
+<p>"Yuuki, nước tắm xong rồi nha." Asano Nao mở cửa phòng tắm, thò đầu ra nói.</p>
+<p>Cô nhanh chóng phát hiện Minami Yuuki, đồng thời thấy, ở cửa có một cô gái cô không quen.</p>
+<p>Hành lang hẹp ánh sáng âm u, Asano Nao đứng trong bóng tối, ngoài cửa nắng rực rỡ, Ibuki Yuuko đứng trong ánh sáng, ánh sáng và bóng tối phân ranh dưới chân Minami Yuuki, hai người phụ nữ nhìn nhau.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-148.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-150.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
