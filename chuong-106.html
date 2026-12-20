@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 106: Bốn người rối bời · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 106</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 106: Bốn người rối bời</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>"Thầy Nakajima, thầy có biết ai tên Nakajima Reina không ạ?" Yuuki gõ tin nhắn trên LINE rồi bấm gửi.</p>
+<p>Trong lúc chờ trả lời, cậu không khỏi nghĩ lại chuyện của Yuuko và Nao. Hai người vốn không liên quan, nhưng trong hành vi bất thường hôm nay lại bộc lộ nét tương đồng.</p>
+<p>Họ đều như thể đã trải qua sự chữa lành của cả một đời người.</p>
+<p>Từ điểm bất thường của họ, Yuuki lại nghĩ đến điểm bất thường của trình mô phỏng. Phần thưởng bí ẩn khi đạt 90 điểm mô phỏng luôn được thông báo hai lần liên tiếp.</p>
+<p>Giữa chúng có liên hệ gì không?</p>
+<p>Hai người đều như đã trải qua sự chữa lành của một đời, còn phần thưởng bí ẩn lại là bộ phim mộng cảnh cuộc đời có thể truyền tải cảm nhận và tình cảm...</p>
+<p>Chẳng lẽ...</p>
+<p>Cậu ngồi bên mép giường, gió từ cửa sổ thổi vào. Lúc đi đường cậu thấy gió đêm ấm, giờ cơ thể tĩnh lại mới thấy lành lạnh.</p>
+<p>Tim cậu đập dữ dội, đầu lưỡi tê rần.</p>
+<p>Phải chăng phần thưởng bí ẩn quả thật có hai phần, nhưng chỉ một phần gửi cho cậu, phần còn lại gửi cho Asano Nao và Ibuki Yuuko?</p>
+<p>Như vậy là giải thích hoàn hảo sự thay đổi của hai người!</p>
+<p>Cậu ôm trán. Nếu là thật thì cậu phải đối mặt với Yuuko và Nao thế nào? Có phải chịu trách nhiệm không? Nhưng hai người thì chịu trách nhiệm kiểu gì, mỗi người một đoạn à?</p>
+<p>Khoan đã.</p>
+<p>Cậu bỗng nghĩ đến mấu chốt.</p>
+<p>Phim mộng cảnh là trong mơ, chuyện trong mơ thì tại sao mình phải chịu trách nhiệm?</p>
+<p>Lòng cậu lập tức nhẹ đi nhiều. Đúng vậy, ngay cả bộ luật khắt khe nhất, đạo đức cổ xưa nhất cũng không đặt yêu cầu gì với giấc mơ của con người.</p>
+<p>Mơ là vọng tưởng, là hư ảo, là mặt trái của thực tại, không thể ảnh hưởng đến hiện thực.</p>
+<p>Nếu nhất định phải nói có vấn đề, thì người có vấn đề phải là Nao và Yuuko, những người coi mơ là thật... chắc vậy?</p>
+<p>Mai quan sát hai người họ đã, vẫn chưa chắc họ nhận được phim mộng cảnh, đừng tự hù mình.</p>
+<p>Hơn nữa, nếu chỉ là phim mộng cảnh thì họ hẳn nghĩ là ơn trời ban, sẽ không nghi ngờ đến cậu, cậu có thể giả vờ không biết gì.</p>
+<p>Sau nhiều lớp tự an ủi như vậy, lòng Yuuki cơ bản đã yên, dù vẫn còn chút áy náy.</p>
+<p>Có lẽ do bị thân thể thanh xuân này ảnh hưởng, cậu của kiếp trước từng qua lại với bao nhiêu bạn gái, giờ lại phiền não vì chuyện thế này.</p>
+<p>Cậu lại không nhịn được nghĩ, nếu số phận định rằng chỉ một người có được hạnh phúc trong mộng cảnh, thì những người còn lại có đau buồn, oán trách, căm hận giấc mộng ấy không?</p>
+<p>Cậu quay đầu nhìn về hướng nhà Asano, rồi ngẩng lên nhìn nhà Ibuki ở tầng 11, cuối cùng ánh mắt dừng lại ở vầng trăng khuyết ngoài cửa sổ.</p>
+<p>Tính theo thời gian mô phỏng, lúc cậu tiếp cận Yuuko mấy ngày trước, Nao đã nhận được phim mộng cảnh.</p>
+<p>Nghĩa là, trong cuộc đời mô phỏng với Yuuko, Nao đã giữ ký ức trong mộng, nhìn cậu và Yuuko bước đến hạnh phúc.</p>
+<p>Lúc đó Nao nghĩ gì? Buồn bã sao? Oán hận sao?</p>
+<p>Nao cảm thấy mình sẽ không oán hận, ngược lại còn biết ơn.</p>
+<p>Nằm trong phòng ngủ tối đen, Nao không nhịn được nghĩ chuyện cô quan tâm nhất theo hướng tệ nhất.</p>
+<p>Cô nghĩ, nếu tương lai đã thay đổi, mất kiểm soát như trong phim "Hiệu ứng cánh bướm", cô không thể nắm tay Yuuki bước đến giấc mộng hạnh phúc ấy nữa, cô sẽ ra sao?</p>
+<p>Nếu như, một người đã cảm nhận rõ ràng sự dịu dàng của ánh trăng, vẻ trong trẻo của màu trăng, cuối cùng lại không có được vầng trăng tròn hóa thân của hạnh phúc ấy, cô có oán trách ký ức đẹp đẽ về vầng trăng tròn trong lòng không?</p>
+<p>Cô có nghĩ rằng, nếu cuối cùng không có được, thà từ đầu đừng cảm nhận hạnh phúc ấy không?</p>
+<p>Không đâu. Dù lúc đó chắc chắn cô sẽ vô cùng đau buồn, nhưng tuyệt đối không oán hận hình ảnh trong mộng. Nếu được chọn, cô sẽ dứt khoát xin số phận ban cho giấc mơ này.</p>
+<p>Vì giấc mơ này cũng là báu vật của cô, là sự chữa lành của cô, là liều thuốc lúc cô cô độc u uất, là thứ quan trọng nhất của một người không có gì cả như cô, hiện tại và về sau.</p>
+<p>Mất trăng thực ra không đáng sợ, đáng sợ là trong đêm tối không trăng, cô không nhớ nổi bất cứ điều gì về trăng.</p>
+<p>Cô không nhịn được kéo rèm ra, nhìn vầng trăng khuyết trên bầu trời xám xịt.</p>
+<p>Đứng trên ban công, Yuuko cũng đang ngóng nhìn vầng trăng khuyết mờ nhạt ấy.</p>
+<p>Honoka đang ngủ say trên giường. Trước khi ngủ, thái độ lạnh lùng sai bảo Yuuko của bà khiến cô gái buồn bã.</p>
+<p>Niềm tin vốn sinh ra từ hạnh phúc trong mộng cảnh của cô lại lung lay vì thái độ của Honoka. Cô bất giác nghĩ đến khả năng mất Yuuki.</p>
+<p>Khi ấy cô sẽ tự an ủi mình thế nào? Cô sẽ như hồi nhỏ sau khi mất tình thương của cha mẹ, lại đóng kín nội tâm, lại trở thành con búp bê trong miệng Yuuki?</p>
+<p>Hay cô sẽ phản ứng mạnh hơn, hoàn toàn ngả về phía cái chết?</p>
+<p>Không, cô sẽ không làm thế. Vì trong lòng cô vẫn còn giấc mơ hạnh phúc, giấc mơ mà chỉ cần nhớ lại là má cô nóng bừng, môi lưỡi khô khốc, nó mạnh mẽ hình thành nên sự lưu luyến của cô với thực tại, với sinh mệnh.</p>
+<p>Nếu không có giấc mơ này, giờ đây đứng trên ban công, thứ cô nghĩ đến sẽ không phải vẻ đẹp của vầng trăng khuyết, mà là lan can thấp, sự cám dỗ của gió, cơn choáng váng của độ cao, tiếng gọi của cái chết.</p>
+<p>Nếu không giành được hạnh phúc ấy, cô sẽ lặng lẽ ở bên Yuuki, âm thầm nhìn cậu.</p>
+<p>Nhắc mới nhớ, bố cô ly hôn mẹ vì ngoại tình, không biết Yuuki có ngoại tình không?</p>
+<p>Nếu người kết hôn với Yuuki là cô, cô mong cậu giữ ý một chút. Nếu người dưới váy cưới không phải cô, cô mong cậu phóng túng một chút.</p>
+<p>Cô quay về phòng ngủ, nằm lên giường của mình. Giường xếp chật hẹp, ngủ không thoải mái. Cô lật giở ký ức về cậu trong đầu, mang nụ cười nhạt chìm vào giấc ngủ.</p>
+<p>...</p>
+<p>Cùng ngước nhìn trăng, người rối bời trong lòng còn có Nakajima Youhei.</p>
+<p>Đứng trên ban công khu hút thuốc của bệnh viện, Nakajima Youhei hít một hơi điếu thuốc cháy dở trên tay trái, cau mày nhìn điện thoại trên tay phải.</p>
+<p>Màn hình điện thoại hiện trang trò chuyện.</p>
+<p>「Minami Yuuki: Thầy Nakajima, thầy có biết ai tên Nakajima Reina không ạ?」</p>
+<p>Sao em biết tên con gái tôi! Rõ ràng tôi chưa nói với ai!</p>
+<p>Người khác thì thôi đi, sao lại cứ phải là cái đứa nhìn là biết giỏi tán tỉnh thiếu nữ ngây thơ như em!</p>
+<p>Em muốn làm gì đứa con ngoan hiền đáng yêu của tôi!</p>
+<p>Ông hút hết điếu thuốc, dập mạnh đầu lọc vào gạt tàn, gõ chữ trả lời.</p>
+<p>「Nakajima Youhei: Biết, đó là tên mẹ tôi.」</p>
+<p>Nếu thừa nhận, Nakajima Youhei sợ con gái gặp họa. Nếu không thừa nhận, ông lại sợ Yuuki tìm tin qua đường khác, nên ông chọn đưa thông tin giả.</p>
+<p>Nakajima Youhei nở nụ cười.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-105.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-107.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

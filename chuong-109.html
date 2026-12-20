@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 109: Nakajima Reina yêu đơn phương · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 109</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 109: Nakajima Reina yêu đơn phương</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Trình Mô Phỏng Tình Yêu】</p>
+<p>【Người chơi liên kết: Minami Yuuki】</p>
+<p>【Lượt mô phỏng còn lại: 3.5 (lượt mô phỏng có thể hồi phục theo thời gian, cũng có thể chủ động thu thập)】</p>
+<p>【Đối tượng có thể mô phỏng: Minami Ruri, Minami Kokoa, Minami Kobato, Asano Nao, Ibuki Yuuko, Nakajima Reina】</p>
+<p>Dấu thập phân trong số lượt mô phỏng khiến Yuuki, người hơi ám ảnh cưỡng chế, khó chấp nhận. Cậu nghĩ tối về nhà sẽ nhờ Kokoa gấp hạc giấy cho cho tròn số.</p>
+<p>Tính kỹ lại thì đã năm ngày kể từ lần Kokoa gấp hạc giấy trước, không biết tâm ý của cô bé đã hồi phục chưa.</p>
+<p>Nao cũng đã nhiều ngày không gấp hạc giấy.</p>
+<p>Yuuki quay đầu về phía nhà bếp, ánh mắt vượt qua bàn ăn, rơi trên bóng lưng Nao đang đứng quay lưng về phía cậu.</p>
+<p>Thời tiết dần ấm lên, nhà bếp hơi nóng, Nao đã cởi áo khoác thể thao, chiếc tạp dề xanh nhạt ôm lấy thân hình nổi bật dưới lớp áo phông trắng.</p>
+<p>Tạp dề thắt một nút ở cổ, một nút ở eo, nên càng tôn lên đường cong phần thân trên. Khi cô nghiêng người lấy nguyên liệu, xử lý nguyên liệu, Yuuki có thể thấy rõ hai ngọn đồi xanh nhạt.</p>
+<p>Nao chuyên tâm nấu nướng, hoàn toàn không có ý nghĩ dục vọng nào, vẻ trong sáng đầy quyến rũ của cô trái ngược hẳn với sự quyến rũ trong sáng của Yuuko.</p>
+<p>Thu ánh mắt lại, Yuuki bóp sống mũi, tự mắng mình không chung thủy. Sắp mô phỏng Nakajima Reina rồi mà sao còn nghĩ đến phụ nữ khác?</p>
+<p>Cậu bấm vào tên Nakajima Reina.</p>
+<p>【Đã chọn [Nakajima Reina], có bắt đầu mô phỏng không?】</p>
+<p>Có!</p>
+<p>【Trong quá trình mô phỏng có thể xuất hiện tình trạng tinh thần mơ hồ, đề nghị di chuyển đến nơi an toàn】</p>
+<p>Yuuki nhúc nhích người trên sô pha, chắc chắn mình đã nằm hẳn hoi rồi mới bấm xác nhận.</p>
+<p>【Bắt đầu mô phỏng】</p>
+<p>【Lượt mô phỏng còn lại: 2.5】</p>
+<p>【Đối tượng mô phỏng: Nakajima Reina】</p>
+<p>【Quan hệ ban đầu: Yêu đơn phương】</p>
+<p>Cũng là yêu đơn phương giống Asano Nao? Nhưng Nakajima Reina chắc còn chưa gặp mình, sao lại nảy ra quan hệ yêu đơn phương?</p>
+<p>Người chưa từng gặp mặt cũng có thể nảy sinh tương tư?</p>
+<p>Hay thật ra bọn mình từng gặp nhau, chỉ là mình không có ấn tượng?</p>
+<p>Vô số nghi hoặc lướt qua đầu Yuuki, cậu nhanh chóng gạt chúng sang bên.</p>
+<p>Mô phỏng xong là có đáp án ngay, bây giờ không cần rối rắm.</p>
+<p>Cậu nhìn giao diện mô phỏng.</p>
+<p>【Đã một tuần kể từ khi bạn đến thế giới này. Bạn quen biết Asano Nao, Senju Kazumi, Ibuki Yuuko, bạn hiểu rằng họ đều thầm yêu bạn. Nhưng bạn không định chọn họ.】</p>
+<p>【Bạn nhắm đến con gái của chủ nhiệm Nakajima Youhei: Nakajima Reina.】</p>
+<p>【Ngoài cái tên Nakajima Reina, bạn hoàn toàn không biết gì về người yêu tương lai này: không biết dung mạo, không biết tuổi, không biết cô ở đâu.】</p>
+<p>【Bạn bắt đầu thu thập thông tin.】</p>
+<p>【Ở trường, bạn có ba cô giáo nói chuyện được, bạn hỏi thăm họ.】</p>
+<p>【Ngoài dự đoán của bạn, ba cô giáo thích buôn chuyện, hay xen vào việc người khác này lại không biết thông tin về con gái Nakajima Youhei. Nakajima Youhei giấu cô con gái này rất kỹ, ít khi nhắc với người ngoài, càng chưa từng tiết lộ thông tin liên quan.】</p>
+<p>【Họ giúp bạn hỏi thăm, nhưng chỉ hỏi được bệnh viện Nakajima Reina đang nằm: Bệnh viện Đại học Chigusa.】</p>
+<p>【Bệnh viện Đại học Chigusa là một bệnh viện lớn, trình độ y tế tuy không bằng bệnh viện trực thuộc Khoa Y Đại học Misaki nhưng cũng thuộc hàng thượng thừa. Nổi tiếng nhất của bệnh viện này là dịch vụ điều dưỡng dài hạn.】</p>
+<p>【Biết nơi Nakajima Reina ở rồi, bạn chọn...】</p>
+<p>【1. "Làm sao để bố vợ đồng ý chuyện của chúng ta đây?"; 2. "Giấu bố vợ mà hành động vậy."; 3. "Nao, Yuuko và Kazumi cũng không tệ."; 4. Mô phỏng tự do】</p>
+<p>Nhìn các lựa chọn, Yuuki xoa cằm.</p>
+<p>Một là tiếp cận Nakajima Reina thông qua Nakajima Youhei, hai là tự lén tiếp cận, ba là bỏ cuộc.</p>
+<p>Loại ba, còn một và hai, cái nào hơn?</p>
+<p>Lựa chọn hai khó thao tác, quản lý của Bệnh viện Đại học Chigusa khá nghiêm, tự lẻn vào hơi khó. Lựa chọn một cũng khó, từ cuộc trò chuyện trên LINE trước đó thì Nakajima Youhei không muốn giới thiệu con gái cho cậu.</p>
+<p>Phân vân một lát, Yuuki bấm chọn một.</p>
+<p>Bệnh viện khác với những nơi khác, bệnh nhân khác với những người khác, vẫn nên gặp qua Nakajima Youhei thì hơn.</p>
+<p>Quan trọng hơn là... cậu có sẵn một thủ đoạn khiến Nakajima Youhei không thể không đồng ý yêu cầu của mình.</p>
+<p>【Bạn quyết định đòi từ tay Nakajima Youhei tư cách gặp con gái ông, bạn có một con bài tuyệt diệu.】</p>
+<p>【Bạn bắt đầu tiếp cận Ibuki Honoka. Còn gì tình nghĩa hơn việc giới thiệu cho Nakajima Youhei một người vợ? Chỉ cần Nakajima Youhei còn chút lương tâm thì không thể từ chối lời đề nghị được gặp Nakajima Reina của bạn.】</p>
+<p>【Hơn nữa, có Honoka đeo bám, Nakajima Youhei chắc chắn không có thời gian thường xuyên ở bệnh viện với con gái, bạn thay ông ấy, ông ấy còn phải cảm ơn bạn.】</p>
+<p>【Phía Honoka có một vấn đề nhỏ. Bà đã tìm được bạn trai mới, là một người đàn ông trung niên dung mạo thanh tú, dáng rất cao.】</p>
+<p>【Bạn mưu tính chia rẽ họ.】</p>
+<p>【Sau khi hỏi thăm nhiều bên, từ miệng bạn gái cũ của người đàn ông trung niên, bạn biết được quá khứ của ông ta.】</p>
+<p>【Người đàn ông trung niên thời thiếu niên được bà giàu bao nuôi, thời thanh niên làm ở hộp đêm, qua lại với mấy cô bạn gái để họ nuôi mình, giờ trung niên bị cha mẹ ép cưới một người phụ nữ ở quê, nhưng ông ta không chịu nổi cô đơn, lại chạy về Misaki, giả làm đàn ông chưa vợ để lừa Ibuki Honoka.】</p>
+<p>【Bạn thán phục bản lĩnh tìm đàn ông xấu của Honoka. Dưới sự can thiệp của bạn, Honoka nhanh chóng chia tay bạn trai mới.】</p>
+<p>【Nhân lúc bà đau buồn, bạn hứa sẽ tìm cho bà một người đàn ông mới.】</p>
+<p>【Ibuki Honoka tưởng đó là lời an ủi của bạn, thấy ấm lòng, bà nghĩ, giá mà mình trẻ lại hai mươi tuổi, hoặc bạn già đi hai mươi tuổi thì tốt biết mấy.】</p>
+<p>【Giải quyết xong Ibuki Honoka, bạn lặp lại chiêu cũ, trước hết hỏi thẳng Nakajima Youhei có cần bạn gái không, bị từ chối, bạn liên lạc với mẹ ông là Nakajima Seiko, dưới sức ép của bà cụ, Nakajima Youhei đồng ý gặp Ibuki Honoka.】</p>
+<p>【Lần gặp đầu của hai người rất suôn sẻ, tình cảm nhanh chóng nóng lên.】</p>
+<p>【Nửa tháng sau, bạn nhắc đến con gái ông với Nakajima Youhei.】</p>
+<p>Một đoạn ký ức hiện lên.</p>
+<p>Văn phòng rộng bày kín từng chiếc bàn làm việc, gần như bàn nào cũng chất đầy bài thi và tài liệu, vô cùng bừa bộn.</p>
+<p>Chuông tan học đã vang được một lúc, trong phòng ngoài Nakajima Youhei chỉ có một ông lão đeo tai nghe xem video ngắn.</p>
+<p>"Dạo này ngày nào thầy cũng bận lắm nhỉ." Yuuki kéo chiếc ghế bên cạnh, ngồi xuống cạnh Nakajima Youhei.</p>
+<p>"Chuyện người lớn nhóc đừng xen vào." Nakajima Youhei tưởng Yuuki định nói chuyện không dành cho trẻ con, dùng tập tài liệu gõ vào đầu cậu.</p>
+<p>Ông nghiêm mặt, tỏ vẻ không muốn bàn.</p>
+<p>Yuuki giả vờ cảm thán: "Em thì không sao, nhưng Reina chắc cô đơn lắm, bố ở bên cô ấy ngày càng ít, haizz."</p>
+<p>"...Em muốn làm gì?"</p>
+<p>"Nếu thầy Nakajima không rảnh thì em có thể đi thăm Reina thay thầy."</p>
+<p>"Không cần!"</p>
+<p>"Vậy em chỉ đành nhờ bà Seiko thôi. Bà Seiko biết thầy và dì Honoka tiến triển thuận lợi, vui lắm đấy. Nếu em giúp thầy đi thăm Reina để thầy có thêm thời gian lo chuyện hôn nhân đại sự, chắc bà sẽ càng vui!"</p>
+<p>Nakajima Youhei trở tay không kịp. Nghĩ đến tính mẹ mình, nếu Yuuki đề nghị như vậy, bà chắc chắn sẽ đồng ý. Đánh giá của bà về cậu thiếu niên này rất cao.</p>
+<p>"Được rồi. Tôi sẽ nói với bệnh viện." Ông chọn thỏa hiệp.</p>
+<p>Bỏ định kiến không muốn con gái gặp nam sinh, ông thấy thế này cũng không tệ. Qua thời gian tiếp xúc dài như vậy, ông biết Yuuki không phải đứa trẻ xấu.</p>
+<p>Cậu thiếu niên vốn đầy sức hút, Reina cũng hứng thú với cậu, cho cậu đi thăm Reina, biết đâu Reina sẽ nhiễm được chút sức sống tuổi trẻ từ cậu.</p>
+<p>"Hả? Bố vợ không đích thân dẫn em đến sao?" Yuuki thất vọng nói.</p>
+<p>"Đừng quá đáng, nhóc con!" Nakajima Youhei lại vung tập tài liệu, lần này dùng lực mạnh hơn, Yuuki thấy đầu đau nhói.</p>
+<p>"Được được, em biết rồi. Để bố dẫn con trai đi gặp con gái đúng là không ổn thật."</p>
+<p>Bỏ qua sự khiêu khích trong lời Yuuki, Nakajima Youhei sắp xếp chi tiết: "Ngày mai em đi cùng Senju Kazumi, tối nay tôi sẽ nói với Reina, các em là đại diện học sinh, mai sẽ đến thăm. Phần Senju Kazumi do em nói."</p>
+<p>"Xảo quyệt thật. Tự gạt mình ra hoàn toàn."</p>
+<p>"Đừng nói nhảm, đây là địa chỉ, mau đi đi!"</p>
+<p>Nhét tờ giấy ghi số phòng bệnh vào tay Yuuki, Nakajima Youhei đẩy cậu ra khỏi văn phòng.</p>
+<p>【Qua thương lượng của bạn, Nakajima Youhei đồng ý cho bạn đi thăm con gái ông, nhưng với điều kiện bạn và Senju Kazumi đi với danh nghĩa lớp.】</p>
+<p>【Bạn đồng ý, Senju Kazumi nhận được tin của bạn cũng đồng ý.】</p>
+<p>【Chiều hôm sau tan học, bạn và Senju Kazumi để cặp ở nhà Asano, đi tàu điện ngầm đến Bệnh viện Đại học Chigusa, trên đường mua một bó hoa.】</p>
+<p>【Khu điều dưỡng dài hạn nằm sâu nhất bệnh viện, y tá ghi đăng ký cho các bạn, dặn vài điều cần chú ý rồi cho vào.】</p>
+<p>【303, đó là phòng bệnh của Nakajima Reina.】</p>
+<p>【Bạn khẽ gõ cửa, sau cánh cửa vang lên một giọng nói dịu dàng, mời các bạn vào.】</p>
+<p>【Bạn kéo cửa ra.】</p>
+<p>【Trắng, một màu trắng tinh khôi. Đó là ấn tượng đầu tiên của bạn về căn phòng bệnh. Trong khối ánh sáng trắng ấy, một cô gái mặc đồ bệnh nhân màu xanh ngồi trên giường, chăn che đôi chân, chỉ lộ nửa thân trên.】</p>
+<p>【Giường bệnh kê cạnh cửa sổ, màu xanh của đồ bệnh nhân hòa vào sắc trời ngoài cửa sổ, bàn tay và gò má trắng ngần của cô gái in trong màu xanh của bầu trời.】</p>
+<p>Một hình ảnh hiện lên trong đầu Yuuki.</p>
+<p>"Chào hai bạn." Nakajima Reina nở nụ cười với họ.</p>
+<p>Thần thái cô tự nhiên hiền hòa, như bầu trời mùa xuân xanh nhạt, dung mạo đoan trang dịu dàng khiến người ta liên tưởng đến áng mây trôi giữa nền trời xanh thẳm, ánh sáng lóe lên trong mắt khi cô nhìn hai người tựa chú cá lướt qua dưới đáy suối trong.</p>
+<p>Mỹ nhân phong nhã thế này không nên bị giam trong phòng bệnh trắng tinh, mặc bộ đồ bệnh nhân đơn điệu, mà nên đứng trên đài cao của <span class="tip" tabindex="0" role="button" data-tip="(金阁) Kinkaku-ji, &quot;chùa Gác Vàng&quot; ở Kyoto, biểu tượng của vẻ đẹp cung đình cổ điển Nhật." data-n="1">Kim Các</span>, mặc lễ phục cổ điển đính ngọc trai kín gấu váy, phóng tầm mắt ra khu vườn.</p>
+<p>Kazumi bị khí chất và dung mạo của Nakajima Reina làm choáng ngợp, mãi đến khi Yuuki bước lên trước mặt che tầm nhìn, cô mới hoàn hồn.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-108.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-110.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>Kim Các</b>: (金阁) Kinkaku-ji, "chùa Gác Vàng" ở Kyoto, biểu tượng của vẻ đẹp cung đình cổ điển Nhật.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
