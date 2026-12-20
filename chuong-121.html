@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 121: Trẻ con mới phải chọn · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 121</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 121: Trẻ con mới phải chọn</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Nakajima Reina biết chuyện bố sắp tái hôn từ kỳ nghỉ hè. Cô đã thấy ảnh gia đình mới trong điện thoại của bố, là một cặp mẹ con xinh đẹp. Hồi nhỏ, cô từng mong có một người chị hoặc người em gái, giờ đây, một điều ước nữa của cô đã thành sự thật.】</p>
+<p>【Cô không hỏi tuổi của em gái, đến lần gặp đầu tiên, khi bạn gọi ra tiếng "đàn chị Ibuki", cô giật mình một phen. Thì ra Ibuki Yuuko mà cô tưởng là học sinh cấp hai lại đã là học sinh năm hai cấp ba.】</p>
+<p>【Cô nghĩ, nếu mình vẫn còn đi học thì giờ này cũng đang học năm hai rồi nhỉ?】</p>
+<p>【Cô nhận ra tình cảm của em gái vào lần gặp thứ hai. Em gái ít nói, rảnh rỗi là tay lại ôm sách đọc, bố hay bảo con bé hiền lành, cô thấy em gái mới thật sự là người hiền lành. Cô em gái hiền lành ấy, mỗi khi bạn đến, ánh mắt cứ dính chặt vào người bạn, mỗi khi bạn định làm gì, em gái luôn lẽo đẽo theo sau bạn.】</p>
+<p>【Ban đầu Nakajima Reina nghĩ là em gái ngại ở riêng với cô nên cứ bám theo bạn là người quen, nhưng hôm sau, em gái đến trước bạn một bước lại chẳng có chút dáng vẻ gượng gạo nào.】</p>
+<p>【Phát hiện này khiến cô kinh ngạc, khiến cô buồn bã, đồng thời cũng khiến cô ý thức được rằng, dù thế giới của cô chỉ có bạn, nhưng thế giới của bạn không nhất thiết chỉ có mình cô.】</p>
+<p>【Cô rất quý cô em gái tinh xảo như búp bê Nhật Bản này, cô tự khuyên mình, chi bằng cứ để em gái chiếm lấy bạn, như vậy bạn và cô vẫn là người một nhà.】</p>
+<p>【Cô bắt đầu từ bỏ, nhường cơ hội cho em gái.】</p>
+<p>【Bạn nhận ra suy nghĩ của cô, bạn chọn……】</p>
+<p>【1. "Em muốn chị gái."; 2. "Em gái cũng không phải là không được."; 3. "<span class="tip" tabindex="0" role="button" data-tip="(小孩子才做选择) Câu cửa miệng trên mạng Trung Quốc, vế sau thường là &quot;người lớn thì lấy hết&quot;, dùng để đùa khi không muốn chọn một trong hai." data-n="1">Trẻ con mới phải chọn</span>!"; 4. Mô phỏng tự do】</p>
+<p>Đây là câu cho điểm. Hoàn toàn không cần phải đắn đo.</p>
+<p>So với lựa chọn này, Minami Yuuki để tâm đến hành động của Ibuki Yuuko trong mô phỏng hơn.</p>
+<p>Cậu thầm than thở:</p>
+<p>Để cướp bạn trai của người khác, trước tiên xúi mẹ cưới bố của người ta, biến mình thành em gái của người ta, rồi mượn quan hệ chị em để tiếp cận bạn trai của người ta, thế này quá xảo quyệt! Quá hèn hạ!</p>
+<p>Ngay cả mình cũng không làm nổi chuyện như vậy!</p>
+<p>Reina cũng thế, đừng vì em gái dễ thương mà nhường bạn trai cho em gái chứ! Sao lại chiều con bé đến thế!</p>
+<p>Lại thở dài trong lòng, Minami Yuuki bấm chọn lựa chọn một.</p>
+<p>【Trước sự tiếp cận của Ibuki Yuuko, bạn giữ vững trái tim, một lòng một dạ với Nakajima Reina. Dù Ibuki Yuuko mặc bộ đồ dễ thương thế nào, đeo phụ kiện tóc dễ thương thế nào, làm dáng điệu dễ thương thế nào, bạn cũng không mảy may xao động.】</p>
+<p>【Nakajima Reina nhìn thấy sự kiên định của bạn, lòng cô chua xót.】</p>
+<p>【Bạn đổi thời gian gặp Nakajima Reina, bắt đầu đột kích tòa nhà điều dưỡng, không để Ibuki Yuuko nắm được giờ bạn đến.】</p>
+<p>【Chiến thuật này chỉ có tác dụng hai ngày, trong hai ngày ấy, bạn lại hôn Nakajima Reina, bạn nhận ra cô gái không có cách nào từ chối bạn, chỉ cần giải quyết Ibuki Yuuko, quan hệ của hai người sẽ trở lại như cũ.】</p>
+<p>【Hai ngày sau, Ibuki Yuuko bắt đầu <span class="tip" tabindex="0" role="button" data-tip="(守株待兔) Thành ngữ Hán: không chủ động mà chờ may mắn tự đến; ở đây Yuuko ngồi lì trong phòng bệnh để chặn đầu Yuuki." data-n="2">ôm cây đợi thỏ</span>, mỗi ngày vừa tan học là cô ở lì trong phòng bệnh của Nakajima Reina, đợi đến tận khi hết giờ thăm bệnh, không cho bạn cơ hội đột kích.】</p>
+<p>【Trước sự dồn ép từng bước của Ibuki Yuuko, bạn chọn……】</p>
+<p>Lại có lựa chọn nữa sao? Minami Yuuki sững người.</p>
+<p>Xem ra Ibuki Yuuko quả là một nhân vật rắc rối, cả hai lựa chọn đều liên quan đến cô, sự tồn tại của cô ảnh hưởng cực lớn đến diễn biến mối tình của cậu và Nakajima Reina.</p>
+<p>Cậu xem các lựa chọn.</p>
+<p>【1. "Đàn chị Ibuki, chị có thể đừng đến nữa không? Chị vướng víu lắm đó."; 2. "Thầy Nakajima, chị Honoka, em thấy hai người không hợp làm vợ chồng đâu! Hay là hai người ly hôn đi?"; 3. "Điện hạ Reina, đã đến lúc đi tuần tra đế quốc của người rồi."; 4. Mô phỏng tự do】</p>
+<p>Lần này các lựa chọn hung hăng thật đấy, làm người ta hơi sợ.</p>
+<p>Minami Yuuki rúc vào lòng Asano Nao thêm một chút.</p>
+<p>Lựa chọn một, tấn công Ibuki Yuuko, lựa chọn hai, tấn công Nakajima Youhei và Honoka, lựa chọn ba……, Minami Yuuki suy nghĩ một lát, hiểu ra ý của lựa chọn ba.</p>
+<p>Đã ở trong phòng bệnh thì bị ôm cây đợi thỏ, vậy chỉ cần không ở trong phòng bệnh là được chứ gì?</p>
+<p>Chọn cái nào đây?</p>
+<p>Cậu do dự. Lựa chọn hai trước hết có thể loại, dù Nakajima Youhei và Honoka có ly hôn thì Ibuki Yuuko vẫn có thể mượn thân phận em gái cũ để ra vào phòng bệnh của Nakajima Reina.</p>
+<p>Cậu tin vào khả năng hành động của đàn chị nhỏ con, chia rẽ Nakajima Youhei và Honoka chẳng có tác dụng bao nhiêu.</p>
+<p>Còn lại lựa chọn một và ba……, Ibuki Yuuko là đối thủ xảo quyệt, chọn ba thì phải tiếp tục đấu trí đấu dũng với cô, Minami Yuuki không có chắc chắn thắng.</p>
+<p>Còn nếu chọn một, Minami Yuuki có thể chắc chắn Ibuki Yuuko sẽ rút khỏi cuộc cạnh tranh.</p>
+<p>Cô gái búp bê muốn là tình yêu của cậu, nếu cô đã xác định mình không thể có được, cô sẽ buông tay, như vậy ít nhất sẽ không bị ghét.</p>
+<p>Chỉ có điều, lời của lựa chọn một quá tàn nhẫn.</p>
+<p>Minami Yuuki thở dài, dùng ý niệm bấm chọn lựa chọn ba.</p>
+<p>Dù là trong cuộc đời mô phỏng của một cô gái khác, cậu cũng không thể nói ra lời như thế với Yuuko, mẹ của Mayuri.</p>
+<p>Cùng lắm lần mô phỏng này thất bại, cậu tìm cách giải quyết khác là được.</p>
+<p>【Bạn quyết định từ bỏ chiến tranh công thành, chuyển sang chiến tranh du kích.】</p>
+<p>【Trời đã vào thu, ban đêm rất mát mẻ, không còn phải lo cái nóng hầm hập bủa vây. Từ khi kết hôn với Honoka, buổi tối Nakajima Youhei trở nên bận rộn, mỗi ngày ban ngày ông tranh thủ lúc rảnh giờ làm để đến thăm con gái, bạn không còn phải lo đụng mặt ông.】</p>
+<p>【Chiều tối hôm ấy, bạn ăn cơm xong ở nhà Asano, bắt đầu hoạch định hành động tiếp theo.】</p>
+<p>【Asano Nao đã biết chuyện của bạn và Nakajima Reina, sau khi đột nhập thành công vào phòng bệnh của Nakajima Reina, bạn đã tiết lộ chuyện của hai người cho chị gái ru rú trong nhà này, hành động của bạn rất xảo quyệt, đó là một sự từ chối ngụy trang thành thú nhận. Sau thoáng buồn bã ngắn ngủi, Asano Nao chọn chúc phúc cho hai người.】</p>
+<p>【Bạn dùng cách tương tự để từ chối Senju Kazumi, cô gái đã khóc một trận lớn trong lòng Asano Nao, chấp nhận mối quan hệ chỉ dừng ở tình bạn giữa mình và bạn.】</p>
+<p>【Chỉ có Ibuki Yuuko không chịu từ bỏ.】</p>
+<p>【Sáu giờ, bạn lên tàu điện ngầm đến Bệnh viện Chigusa, sáu rưỡi, bạn đến tòa nhà điều dưỡng.】</p>
+<p>【Nghe tiếng bước chân của bạn, Ibuki Yuuko đặt cuốn sách trong tay xuống, chạy lon ton ra mở cửa phòng bệnh cho bạn.】</p>
+<p>【Cho đến bảy giờ, bạn đều tỏ ra rất ôn hòa, bạn trò chuyện với Nakajima Reina, đáp lại lời bắt chuyện của Ibuki Yuuko một cách bình thường. Bạn còn chia đồ uống mang theo cho Ibuki Yuuko, cô gái búp bê dần dần buông lỏng cảnh giác.】</p>
+<p>【Nhân lúc Ibuki Yuuko đi nhà vệ sinh, bạn bắt đầu hành động.】</p>
+<p>【Trước tiên bạn cởi giày trên chân, treo ở bên hông, rồi hai tay bế Nakajima Reina lên. Cô gái ngạc nhiên nhìn bạn, định lên tiếng hỏi thì bạn đã đặt ngón tay lên môi cô.】</p>
+<p>【Cô gái còn chưa kịp phản ứng thì đã bị bạn bế lẻn ra khỏi phòng bệnh. Đến tầng một, bạn đặt cô gái lên chiếc xe lăn đã chuẩn bị sẵn, vội vã đẩy cô ra khỏi tòa nhà điều dưỡng.】</p>
+<p>【Đến khi Ibuki Yuuko đuổi xuống, bóng dáng của hai người đã biến mất tăm.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-120.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-122.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>Trẻ con mới phải chọn</b>: (小孩子才做选择) Câu cửa miệng trên mạng Trung Quốc, vế sau thường là "người lớn thì lấy hết", dùng để đùa khi không muốn chọn một trong hai.</li>
+    <li id="n2"><b>ôm cây đợi thỏ</b>: (守株待兔) Thành ngữ Hán: không chủ động mà chờ may mắn tự đến; ở đây Yuuko ngồi lì trong phòng bệnh để chặn đầu Yuuki.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
