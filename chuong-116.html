@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 116: Tu la tràng giữa tôi, tôi và cô ấy · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 116</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 116: Tu la tràng giữa tôi, tôi và cô ấy</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Nắng hè rực rỡ, dù mặt trời ngoài chân trời mới nhô lên chưa bao lâu, nhiệt độ đã bị nướng lên rất cao. Bạn đi dưới nắng một lát là người đã đổ mồ hôi.】</p>
+<p>【Nakajima Reina đã lâu không được nếm cái nóng này, cô cảm thấy mới lạ. Cảnh sắc khu vườn rõ ràng cô đã nhìn quen từ trong phòng bệnh, nhưng đổi góc quan sát, cảnh tượng lẽ ra phải thân thuộc bỗng trở nên xa lạ.】</p>
+<p>【Bạn đẩy cô đến trước cành hoa, để cô ngửi hương phấn hoa, cô nở nụ cười.】</p>
+<p>【Đi đến cuối khu vườn, hai người lại vòng sang phía bên kia một vòng, dừng ở chòi nghỉ giữa vườn. Mái chòi đổ bóng râm mát xuống, bạn và Nakajima Reina ngồi trong bóng râm, cô gái nhìn ra bên ngoài, còn bạn nhìn cô gái.】</p>
+<p>【Tầm mắt Nakajima Reina dần rời khỏi khu vườn, cô phóng mắt ra xa hơn. Ở phía đông nam của khu vườn, cô trông thấy một ngọn núi nhỏ đứng sừng sững dưới bầu trời xanh, sườn núi xanh um tươi tốt, mặt trời treo ngay trên đỉnh.】</p>
+<p>【Cô trước hết ngạc nhiên vì gần đây còn có một ngọn núi, rồi lại ngạc nhiên vì ngọn núi rõ ràng đối diện cửa sổ của mình mà trước giờ cô chưa từng để ý đến sự tồn tại của nó.】</p>
+<p>【Bạn nói cho cô biết, đó là núi Azuki.】</p>
+<p>【Mặt trời lên cao hơn, nắng vì thế càng gắt, bạn đẩy Nakajima Reina về phòng bệnh.】</p>
+<p>【Ngồi lại trên giường bệnh của mình, cô gái nhìn ra ngoài cửa sổ, khu vườn quen thuộc đã quay lại, nhưng thứ chiếm trọn tâm trí cô lại là góc nhìn xa lạ kia.】</p>
+<p>Một đoạn hình ảnh ký ức hiện ra.</p>
+<p>"Cảm giác thế nào?" Minami Yuuki gác khuỷu tay lên đùi, lòng bàn tay chống cằm, nhìn cô gái trên giường bệnh.</p>
+<p>"Nóng lắm. Lâu lắm rồi tôi mới đổ mồ hôi." Câu trả lời của Nakajima Reina thực tế đến mức khiến người ta đồng cảm.</p>
+<p>"Mai còn đi nữa không?" Minami Yuuki lại hỏi.</p>
+<p>Cô gái do dự, cô không biết mình có nên ra ngoài nữa hay không.</p>
+<p>"Vậy quyết định thế nhé." Minami Yuuki đứng dậy, cô gái không phản đối, có thể thấy cô muốn đồng ý.</p>
+<p>【Trời đã không còn sớm, bạn chào tạm biệt Nakajima Reina, trả xe lăn cho y tá rồi rời khỏi bệnh viện.】</p>
+<p>【Cô y tá trực ở quầy lễ tân quen biết tất cả bệnh nhân trong viện điều dưỡng. Lúc bạn và Nakajima Reina ra cửa, cô nhận ra hai người ngay, cô lục lại sổ ghi chép thăm bệnh của bạn, phát hiện bạn không phải đến thăm Nakajima Reina.】</p>
+<p>【Hai người sao lại đến với nhau? Cô rất tò mò.】</p>
+<p>【Cô không nói chuyện này với Nakajima Youhei. Cô y tá hơn ba mươi tuổi chưa kết hôn này vẫn còn sót lại khả năng mơ mộng của thời thiếu nữ, cô lén quan sát bạn và Nakajima Reina, biến từng cử chỉ của hai người thành câu chuyện tình yêu trong đầu mình.】</p>
+<p>【Kỳ nghỉ hè trôi qua một phần nhỏ, nhiệt độ đã hoàn toàn bước vào giai đoạn cao nhất trong năm, bạn và Nakajima Reina vẫn mỗi sáng sớm đến khu vườn như thường lệ.】</p>
+<p>【Hôm nay, bạn đẩy cô gái từ khu vườn trở về, lưng bạn ướt đẫm, trán cô gái lấm tấm mồ hôi.】</p>
+<p>【Bạn nói với cô gái, sáng sớm càng lúc càng nóng, chi bằng buổi tối hãy ra ngoài ngắm cảnh. Nhưng buổi tối có Nakajima Youhei ở đó, chỉ sau khi Nakajima Youhei rời đi, đến trước khi hết giờ thăm bệnh, mới có một quãng thời gian ngắn ngủi để hai người tận dụng.】</p>
+<p>【Để nắm chính xác thời điểm Nakajima Youhei rời đi, bạn và Nakajima Reina đã trao đổi LINE.】</p>
+<p>【Nakajima Youhei thường rời đi sớm nửa tiếng, nửa tiếng này chính là thời gian dạo đêm của hai người.】</p>
+<p>【Lần đầu dạo đêm, Nakajima Reina thấy bóng tối đen kịt ngoài cửa ở sảnh thì căng cứng người, có chút lo lắng, đến khi bạn đẩy cô ra dưới màn đêm, nỗi lo lắng của cô nhanh chóng tan biến.】</p>
+<p>【Cô ngắm bóng đổ của các tòa nhà trong đêm, ngắm trăng và sao trên trời. Ở trong phòng bệnh, cô cũng có thể thấy những cảnh này, nhưng cảm giác hoàn toàn khác. Cảm giác được bóng tối bao bọc, được màn đêm trùm lên, là thứ dù cô ngồi trong phòng bệnh sáng đèn tưởng tượng thế nào cũng không tưởng tượng ra được.】</p>
+<p>【Lúc nghỉ chân trong chòi, Nakajima Reina đứng dậy khỏi xe lăn.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Trời nhá nhem, trăng bị mây mỏng che khuất phía sau, ánh đèn trong vườn mờ nhạt, chiếc đèn đường cạnh chòi thu hút lũ côn trùng đêm hè, từng con bay đâm vào chao đèn nửa trong suốt, phát ra những tiếng lách cách khe khẽ.</p>
+<p>"Ban đêm cảm giác hơi đáng sợ nhỉ." Nakajima Reina nói.</p>
+<p>"Vậy thì nắm chặt tay tôi." Minami Yuuki đặt tay phải lên vai cô, lòng bàn tay ngửa lên.</p>
+<p>Cậu đứng sau lưng cô gái, không thấy được gương mặt cô, không biết trong lòng cô nghĩ gì, chỉ biết năm sáu giây sau, cô gái đặt tay vào lòng bàn tay cậu.</p>
+<p>Đó là một bàn tay thon dài, mềm mại, Minami Yuuki nắm chặt lấy bàn tay ấy.</p>
+<p>"Cậu đỡ tôi một chút được không?" Nakajima Reina ngẩng đầu, nhìn lên cằm của thiếu niên đứng sau lưng.</p>
+<p>Minami Yuuki một tay vẫn nắm tay cô gái, tay kia đặt bên cạnh vai cô, đề phòng cô mất thăng bằng.</p>
+<p>Thân thể Nakajima Reina chưa đến mức không thể đứng, cô thuận lợi đứng dậy khỏi xe lăn, tiến lên hai bước, đứng cạnh Minami Yuuki.</p>
+<p>Lần đầu tiên cô đứng gần thiếu niên đến thế, vai hai người gần như chạm vào nhau, hơi nóng từ cơ thể cậu dường như xuyên qua không khí, phả lên người cô, cô ngửi thấy một mùi thơm dịu, là mùi dầu gội và sữa tắm nam hòa lẫn, tim cô đập nhanh hơn một chút.</p>
+<p>"Ngọn núi đằng kia, cậu từng lên chưa?" Cô nhìn đường nét núi Azuki trong đêm tối, hỏi Minami Yuuki.</p>
+<p>"Chưa từng, chỉ nghe nói thôi. Ngọn núi đó không khó leo lắm, hơn nửa tiếng là lên tới đỉnh."</p>
+<p>"Vậy à."</p>
+<p>Nakajima Reina nhìn ngọn đồi phía xa, không biết đang nghĩ gì.</p>
+<p>"Tôi có thứ này cho cậu." Minami Yuuki dắt cô gái đến góc chòi, từ dưới ghế dài trong chòi, cậu lấy ra một túi ni lông.</p>
+<p>Nakajima Reina mở miệng túi, bên trong là rất nhiều đồ ăn vặt.</p>
+<p>"Bác sĩ không nói là không được ăn mấy thứ này chứ?" Minami Yuuki lấy từ trong ra khoai tây chiên, bánh baumkuchen, <span class="tip" tabindex="0" role="button" data-tip="(百奇) Bánh que phủ socola của Nhật; trò cùng ngậm hai đầu một thanh rồi ăn dần vào giữa là mô-típ lãng mạn kinh điển trong phim và anime." data-n="2">bánh Pocky</span> và một chai <span class="tip" tabindex="0" role="button" data-tip="(波子汽水) Loại nước ngọt có ga đóng chai thủy tinh, nắp là viên bi, hay gọi là Ramune ở Nhật." data-n="1">soda bi</span>.</p>
+<p>"Chỉ dặn là chủ yếu ăn suất dinh dưỡng của bệnh viện thôi." Nakajima Reina chẳng cần Minami Yuuki khuyên, đã tự tìm cho mình cái cớ.</p>
+<p>"Cho chắc ăn, cậu ăn một chút thôi, phần còn lại đưa tôi."</p>
+<p>Nakajima Reina cầm miếng khoai tây chiên lên trước, hương vị và cảm giác từng bị lãng quên từ thuở nhỏ lại trở về đầu lưỡi cô. Cô suy nghĩ, từ khi nào mà mình chỉ còn ăn suất dinh dưỡng của bệnh viện và hoa quả nhỉ?</p>
+<p>Cô nhìn thiếu niên trước mặt, nếu không có cậu, cô đã quên mất thế giới bên ngoài phòng bệnh.</p>
+<p>"Muốn thử cái này không?" Minami Yuuki ngậm một thanh Pocky trong miệng, nhìn Nakajima Reina. Thanh bánh dài lắc lên lắc xuống giữa đôi môi cậu, như đang thúc giục cô.</p>
+<p>Hai người cùng ăn một thanh Pocky là tình tiết tình yêu kinh điển, Nakajima Reina đã xem nhiều lần trên tivi, cô chưa từng nghĩ cảnh này cũng sẽ xảy ra với mình.</p>
+<p>Cô do dự một lúc, rồi ngẩng chiếc cổ thon dài lên.</p>
+<p>Đúng lúc này, tầm mắt cô vượt qua vai thiếu niên, trông thấy ánh đèn sáng rực của tòa nhà điều dưỡng.</p>
+<p>Cô lại nghĩ đến trong ký ức, chàng thiếu niên của mùa xuân tên Minami Yuuki, tuy không biết dáng vẻ ra sao, nhưng mỗi đêm đều bầu bạn cùng cô.</p>
+<p>Chiếc cổ cô lại cúi xuống, không cắn thanh bánh trong miệng thiếu niên trước mặt.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-115.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-117.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>soda bi</b>: (波子汽水) Loại nước ngọt có ga đóng chai thủy tinh, nắp là viên bi, hay gọi là Ramune ở Nhật.</li>
+    <li id="n2"><b>bánh Pocky</b>: (百奇) Bánh que phủ socola của Nhật; trò cùng ngậm hai đầu một thanh rồi ăn dần vào giữa là mô-típ lãng mạn kinh điển trong phim và anime.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
