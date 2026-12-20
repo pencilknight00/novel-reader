@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 159: Nhận nuôi thay cho sinh con? · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 159</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 159: Nhận nuôi thay cho sinh con?</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Reina hồi phục rất thuận lợi, hai năm trôi qua, tim cô ngày càng khỏe. Bạn nhìn báo cáo xét nghiệm trong tay, nghĩ, với tình trạng cơ thể Reina, có lẽ đã đủ chịu được gánh nặng sinh con.】</p>
+<p>【Nhưng bạn lo cho Mako, nếu bạn và Reina có con, bạn sẽ không còn lý do nhận nuôi Mako.】</p>
+<p>【Phải bỏ rơi cô bé từng trọn đời vì bạn ở tuyến thế giới trước, giúp bạn tìm ra cách cứu Reina sao?】</p>
+<p>【Hay sinh với Reina một đứa trước, rồi tìm quan hệ nhận nuôi Mako? Thế lại không công bằng với Reina, chỉ khi nhận nuôi là đồng thuận của bạn và Reina mới là con đường đúng.】</p>
+<p>【Reina đã đến tuổi tình mẫu tử dâng trào, màn vai diễn buổi tối của bạn không thỏa mãn được cô, tuy cô không nói ra, nhưng ánh mắt cô nhìn con nhà người khác bộc lộ kỳ vọng tha thiết.】</p>
+<p>"……?"</p>
+<p>Minami Yuuki hít một hơi lạnh, trong lòng chấn động.</p>
+<p>Vai diễn buổi tối là có ý gì?</p>
+<p>Nakajima Reina đáng ghét, lại biến thái đến thế!</p>
+<p>Trong lòng lên án thậm tệ cô gái ốm yếu này, Minami Yuuki lướt qua vấn đề này, nhớ lại diễn biến lần mô phỏng này.</p>
+<p>Trong mô phỏng, cậu vẫn chọn con đường y học.</p>
+<p>Điều này không ngoài dự liệu của cậu ngoài đời.</p>
+<p>Nếu cậu chỉ có một cơ hội Trích xuất kỹ năng, thì sau khi trích xuất kỹ thuật van nhân tạo và kinh nghiệm phẫu thuật, cậu chỉ có thể nhờ Ichinose Shiori giúp triển khai kỹ thuật, không cần cố gắng tìm hiểu y học nữa.</p>
+<p>Nhưng trong lần mô phỏng trước, cậu lại có thêm một cơ hội Trích xuất kỹ năng.</p>
+<p>Có cơ hội này, đương nhiên phải tiếp tục cố gắng, tranh thủ không dựa vào Ichinose Shiori vẫn cứu được Nakajima Reina!</p>
+<p>Tìm Ichinose Shiori là chắc chắn phải bộc lộ một số điều siêu thực, dù nhân cách Ichinose Shiori vững vàng, không cắt lát cậu, cũng không kéo cậu đi lấy giống, nhưng nếu không bộc lộ được thì tốt nhất đừng bộc lộ.</p>
+<p>Như truyện người lớn trong điện thoại, bị bạn gái phát hiện cũng chẳng sao, nhưng nếu có khả năng thì đại đa số người đều sẽ giấu kỹ.</p>
+<p>Nói mới nhớ, Ichinose Shiori đi đâu rồi?</p>
+<p>Minami Yuuki kéo chữ mô phỏng lên, đã lâu cậu không thấy Ichinose Shiori xuất hiện.</p>
+<p>Thật là một người bí ẩn.</p>
+<p>Cậu tiếp tục xem phần mô phỏng tiếp theo, không ngờ, xuống dưới vài dòng là một lựa chọn.</p>
+<p>【Tâm tư của Reina nhanh chóng bị Honoka phát hiện, sau đó hai nhà đều biết. Mẹ bóng gió, khuyên bạn mau sinh một đứa, hoặc nhận nuôi một đứa. Nakajima Youhei cũng thường ám chỉ bạn.】</p>
+<p>【Yuuko lặng lẽ để một cuốn truyện tranh trên bàn học của bạn, nội dung truyện là, người chị đã lấy chồng vì sự nghiệp không muốn sinh con, cô em gái chưa chồng đành sinh thay.】</p>
+<p>【Kokoa nhồi nhét cho bạn khái niệm phong thủy, cố làm bạn tin rằng nếu ở quê, con sẽ đến nhanh hơn.】</p>
+<p>【Bạn vứt truyện tranh của Yuuko, từ chối phong thủy của Kokoa, hơi đau đầu.】</p>
+<p>【Bạn nghĩ, trước hết phải tìm Mako đã. Nhưng bạn tìm khắp các viện phúc lợi quanh Misaki mà không tìm được cô bé, tính theo chênh lệch tuổi của hai người, Mako lúc này chắc mới ba tuổi, có lẽ chưa bị đưa vào viện phúc lợi.】</p>
+<p>【Đối mặt hoàn cảnh này, bạn chọn……】</p>
+<p>【1. "Yuuko, Nao và Kazumi đều chưa có con."; 2. "Cốt truyện cuốn truyện tranh đó cũng không tệ."; 3. "Giúp tôi với, Ichinose!"; 4. Mô phỏng tự do】</p>
+<p>Minami Yuuki phân tích ba lựa chọn, lựa chọn một nghĩa là giao Mako cho Yuuko hoặc Nao hoặc Kazumi nuôi, lựa chọn hai loại thẳng không cần phân tích, lựa chọn ba là nhờ Ichinose Shiori giúp, tiếp tục tìm Mako.</p>
+<p>Chọn gì?</p>
+<p>Giao Mako cho hai người phụ nữ ngoài Yuuko cũng không tệ, Nao và Kazumi đều dịu dàng, sẽ chăm sóc cô bé tốt. Như vậy, cậu có thể yên tâm cùng Reina nuôi con ruột.</p>
+<p>Dù sao, Reina có thể sinh con thì chắc chắn sẽ không nghĩ đến chuyện nhận nuôi, cậu không thể bỏ qua cảm nhận của Reina mà nhận nuôi Mako. Điều đó quá vô tình với Reina, cậu không cho phép tình cảm hai người nảy sinh khúc mắc như vậy.</p>
+<p>Chọn một à?</p>
+<p>Minami Yuuki do dự, cậu nhớ lại cô bé chăm sóc cậu quá mức, lo nghĩ cho cậu quá mức ấy. Cậu quay lại nhìn lựa chọn ba, lựa chọn ba là ý tìm Mako, nhưng không nói tìm được rồi thì sao.</p>
+<p>Lựa chọn ba có phải lựa chọn nhận nuôi Mako không? Minami Yuuki không chắc.</p>
+<p>Nếu coi ba lựa chọn là ba tương lai, lựa chọn ba là tương lai nhận nuôi Mako, nhưng nếu chỉ coi ba lựa chọn là ba quá trình thì sao?</p>
+<p>Con đường tưởng chừng thẳng về phía trước, có thể ở nơi bất ngờ bỗng rẽ một khúc, lạc sang chỗ khác.</p>
+<p>Trong lòng Minami Yuuki bỗng nảy ra một phỏng đoán, cuối cùng cậu chọn ba.</p>
+<p>【Bạn tìm Ichinose Shiori, nhờ cô giúp.】</p>
+<p>【Bạn và Ichinose Shiori luôn giữ liên lạc, khi cả hai rảnh, hai bạn sẽ đi uống rượu, trò chuyện. Tất nhiên, mỗi lần bạn đều đưa Reina theo.】</p>
+<p>【Năm bạn tốt nghiệp tiến sĩ, Ichinose Shiori tham gia bầu cử, trở thành nghị sĩ Hạ viện, bước vào chính giới, hiện giờ cô là thứ trưởng chính vụ xây dựng.】</p>
+<p>【Lần gặp này, bạn không đưa Reina theo.】</p>
+<p>Một đoạn ngắn cảnh tượng ký ức hiện ra.</p>
+<p>Trong thư phòng, Ichinose Shiori chững chạc hơn nhiều mặc bộ vest, ngồi trên sofa, cô cắt tóc ngắn, ánh mắt sáng quắc, cả người trông rất khôn khéo. Việc đổi kiểu tóc là cần thiết cho tranh cử, hình tượng cô gây dựng là người phụ nữ thành công.</p>
+<p>"Lần này không dẫn cô người yêu nhỏ của cậu à?" Ichinose Shiori nhìn Minami Yuuki trước mặt, trêu.</p>
+<p>"Cô ấy lớn hơn cậu một tuổi đấy." Minami Yuuki ngồi trên sofa.</p>
+<p>"Thế nên, cậu định bỏ cô người yêu nhỏ già nua mà lao vào lòng tôi à?"</p>
+<p>Ichinose Shiori đùa, quan hệ của cô và Minami Yuuki đã là bạn thân, có thể nói những lời người thường nghe thấy quá đáng.</p>
+<p>"Lần này tôi đến là muốn nhờ cô tìm một bé gái." Dạo này Minami Yuuki phiền lắm, không còn tâm trạng đùa với Ichinose Shiori, cậu vào thẳng vấn đề, đưa ra ảnh của Mako.</p>
+<p>Ichinose Shiori nhận lấy, cô bé mặc đồng phục thủy thủ đen trong ảnh dung mạo đáng yêu, tư thế quá thân mật lúc chụp khiến người ta suy nghĩ.</p>
+<p>"Đây là ai?"</p>
+<p>"Tôi không biết tên hiện giờ của cô bé, tấm ảnh này là lúc cô bé mười một tuổi, bây giờ cô bé mới hai ba tuổi."</p>
+<p>"Cậu còn mang được đồ từ tương lai về à?"</p>
+<p>"Đây là tấm duy nhất."</p>
+<p>"Dựa vào ảnh mười một tuổi tìm người ba tuổi? Cảnh sát có nhân tài đoán dung mạo tội phạm lúc lớn từ ảnh nhỏ, đến chỗ cậu lại phải làm ngược."</p>
+<p>"Cô bé rất quan trọng với tôi."</p>
+<p>"Quan trọng thế nào?"</p>
+<p>Ichinose Shiori truy hỏi, trong đầu cô hiện lên đủ thứ tưởng tượng.</p>
+<p>Người chế tạo cỗ máy thời gian? Người cải cách gây loạn thế giới tương lai? Không đúng, Minami Yuuki nói là quan trọng với cậu, là thân phận khá riêng tư à?</p>
+<p>Người tình nhỏ tương lai? Con gái ngoài giá thú lưu lạc bên ngoài?</p>
+<p>"Là con gái tôi nhận nuôi năm bốn mươi mốt tuổi."</p>
+<p>"Hứ!"</p>
+<p>"……Tôi đã nói rồi, tôi không phải nhân vật chính truyện khoa học viễn tưởng, bớt tưởng tượng mấy tình tiết thế giới hủy diệt, ngày tận thế loài người đi."</p>
+<p>"Được rồi, tôi sẽ cố giúp cậu tìm. Ngoài ra không còn thông tin gì khác nữa à?"</p>
+<p>"Tôi chỉ nhớ, tôi nhận nuôi cô bé khi cô mười một tuổi, ở viện phúc lợi gần Misaki."</p>
+<p>【Bạn đưa ảnh Mako cho Ichinose Shiori, nhờ cô giúp tìm. Bạn không hy vọng nhiều, Misaki lớn thế này, tìm một đứa trẻ ba tuổi quá khó.】</p>
+<p>【Bạn không ngờ, Ichinose Shiori rất nhanh gửi tin chiến thắng.】</p>
+<p>【Tối đó, bạn tan làm về nhà, thấy trên bàn có một bức thư của bạn, thư do Ichinose Shiori gửi.】</p>
+<p>【Trong thư là hồ sơ bệnh án của một bệnh nhân nữ mắc bệnh thận. Bạn thắc mắc sao Ichinose Shiori lại gửi cái này cho bạn, đến khi bạn thấy ảnh bệnh nhân, thắc mắc của bạn được giải đáp.】</p>
+<p>【Người phụ nữ rất giống Mako.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-158.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-160.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
