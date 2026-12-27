@@ -33,7 +33,7 @@ Vì thế, cô không tiếc tung ra Asagiri Mizuki, quyết định này tốt 
 "Đàn chị Yuuko cũng hứng thú với Asagiri Mizuki à?"
 "Hơi tò mò."
 "Nếu em quyết định đi xem Asagiri Mizuki thì sẽ dẫn đàn chị Yuuko theo."
-Ibuki Yuuko gửi lại một sticker "Ngựa con thả tim".
+Ibuki Yuuko gửi lại một sticker "Ngựa con bấm like".
 "Minami, em trả lời câu này." Thầy vật lý lão luyện nhìn ra Minami Yuuki đang lơ đãng, điểm tên cậu.
 Minami Yuuki điềm tĩnh đứng dậy, tuy đến câu hỏi cậu còn chẳng nghe thấy, nhưng chuyện đó không ảnh hưởng việc cậu trả lời hoàn hảo.
 Cô bạn ngồi trước lấy vở nháp, viết đáp án ra, cậu cứ thế đọc theo.
@@ -65,4 +65,4 @@ Minami Yuuki tìm được đoạn tin nhắn ấy, đối phương không phả
 Cái tài khoản bạn của Asagiri Mizuki bị cậu cho leo cây ấy đến giờ vẫn theo dõi cậu, đủ thấy người bạn đó không oán giận mấy, nhiều khả năng sẽ nhận lời mời lần này.
 Quả nhiên, trước giờ vào lớp, Asagiri Mizuki gửi câu trả lời đồng ý, họ hẹn giờ giấc.
 ## Ghi chú
-- sticker "Ngựa con thả tim" :: Sticker chat hình chú ngựa con; bản gốc là tên tệp ảnh "小马点赞.jpg" (ngựa con bấm like).
+- sticker "Ngựa con bấm like" :: Sticker chat hình chú ngựa con; bản gốc là tên tệp ảnh "小马点赞.jpg" (ngựa con bấm like).
