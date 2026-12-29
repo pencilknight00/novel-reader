@@ -125,7 +125,7 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
   <div class="in">
     <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
     <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
-    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
   </div>
 </div>
 
@@ -167,9 +167,9 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 
 <main>
   <header class="ch">
-    <p class="book">{{BOOK}} · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <p class="book">{{BOOK}} · Tác giả: {{AUTHOR}}</p>
     <h1>{{TITLE}}</h1>
-    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="meta">{{DATE}}<span id="words"></span><span id="mins"></span></div>
     <div class="divider"></div>
   </header>
 
@@ -291,6 +291,11 @@ article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;
 
   // progress bar, auto-hide top bar, back-to-top, remember position
   const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if ({{LEGACY}}) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
   function onScroll() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';

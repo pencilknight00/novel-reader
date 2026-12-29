@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 189: Dãy Himalaya · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 189: Dãy Himalaya</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Hồi nhỏ, cơ thể phát triển quá nhanh so với những người cùng trang lứa, khiến cô trở nên lạc lõng, là một trong những nguồn cơn phiền muộn của Senju Kazumi.</p>
+<p>Khi lớn lên, cô dần nhận ra rằng nguồn cơn phiền muộn ấy dường như lại là một điểm cộng rất lớn trong mắt đám con trai.</p>
+<p>Thế nhưng, sự ngưỡng mộ của đám con trai chẳng liên quan gì đến cô. Cảm giác đau mỏi vai vì chạy nhảy trong giờ thể dục, hay mồ hôi thấm ướt quần áo vào mùa hè oi bức, mới là những trải nghiệm thực tế của cô. Những ánh mắt mà cả nam lẫn nữ thường xuyên hướng về phía cô vì chuyện đó càng khiến cô, một người chỉ muốn làm kẻ vô hình, khó mà chịu đựng nổi.</p>
+<p>Mãi đến tháng Tư năm nay, khi bước chân vào trường cấp ba, cô cuối cùng cũng có được chàng trai mình thích. Thứ từng khiến cô phải chịu đựng vô số ánh nhìn của đám con trai, vì thế cũng có giá trị tồn tại, trở thành vũ khí trong tay cô, mang lại cho cô đôi chút an tâm.</p>
+<p>Nửa tháng trước, khi tỏ tình với Minami Yuuki, chính nhờ ngắm nhìn thật lâu át chủ bài này mà cô mới có được dũng khí, mới hạ quyết tâm.</p>
+<p>Điều cô không ngờ tới là món vũ khí thuộc cấp T0 này lại suy yếu nhanh đến vậy.</p>
+<p>Trong suốt cuộc đời trước đó, ngoại trừ một số phụ nữ trung niên và những bức ảnh trên mạng chẳng biết thật giả ra sao, Senju Kazumi chưa từng gặp ai có ưu thế rõ rệt hơn mình, nhiều nhất cũng chỉ là ngang ngửa.</p>
+<p>Cho đến khi cô gặp Asano Nao.</p>
+<p>Dãy Alps mà cô vẫn luôn tự hào đã được xem là cao chót vót, nhưng trước sự hùng vĩ của dãy Himalaya thì lại trở nên lép vế.</p>
+<p>Buổi tối nằm trên giường, cô cứ nghĩ mãi về sự hùng vĩ ấy.</p>
+<p>Không phải cô thèm muốn cơ thể của Asano Nao, mà chuyện này có cả một quá trình diễn biến tâm lý phức tạp. Ban đầu, cô nghĩ đến Minami Yuuki, sau đó nghĩ đến khả năng thành công giữa mình và cậu, rồi bắt đầu liệt kê những lợi thế của bản thân. Cô nhớ đến dãy Alps của mình, tự hào vì độ cao của nó, rồi lại tính toán thứ hạng các dãy núi, cuối cùng nghĩ đến dãy Himalaya đứng đầu.</p>
+<p>Càng tiếp xúc với Minami Yuuki nhiều, càng thường nghĩ đến cậu vào ban đêm, thì dãy Himalaya lại càng xuất hiện nhiều hơn trong tâm trí cô.</p>
+<p>Vì thế, khi nhìn Asano Nao và cân nhắc xem nên hỏi câu gì, câu hỏi bị chôn sâu trong lòng cô đã tự động bật ra.</p>
+<p>Lời vừa ra khỏi miệng, Senju Kazumi đã nhận ra không ổn, cô trợn tròn mắt, muốn lấp liếm, nhưng bộ óc vốn đang rối không nghĩ ngay ra được cớ gì hay.</p>
+<p>Asano Nao ngẩn ra, cô ôm gối tựa trước ngực, nhảy vụt qua sofa, trốn ra sau. Chỉ thấy một trận đất trời rung chuyển, dãy Himalaya đã ẩn mình đi mất.</p>
+<p>"Ra Senju em là người bạo gan thế cơ à." Ibuki Yuuko đánh giá Senju Kazumi, ra chiều muốn làm quen lại với cô bé.</p>
+<p>"Chị cũng hơi muốn biết." Nakajima Reina mặt hơi đỏ, đầy vẻ tò mò.</p>
+<p>"Đây là luật chơi đấy, mau trả lời đi." Ibuki Yuuko cũng rất muốn biết đáp án.</p>
+<p>Senju Kazumi cuối cùng cũng tìm được cớ, lại phát hiện câu hỏi đường đột của mình được hai đồng đội ủng hộ, cô kinh ngạc đến không biết có nên nói hay không.</p>
+<p>Có điều, thấy bộ dạng khó xử của Asano Nao, cô vẫn quyết định nói cái cớ ra: "Là tuổi, tuổi ạ!"</p>
+<p>Cô chỉ hỏi to cỡ nào, đâu nói cái gì to cỡ nào, cô nhất định là hỏi tuổi!</p>
+<p>Asano Nao thở phào, định đứng dậy từ sau sofa.</p>
+<p>Ibuki Yuuko lại không muốn để Asano Nao lấp liếm cho qua, biết người biết ta là then chốt của chiến tranh, Asano Nao là đại địch số một của cô, nhất định phải biết càng tường tận càng tốt!</p>
+<p>Cô nhìn Minami Yuuki, cậu trai nằm trên sofa, bàn tay chống cằm, không có vẻ gì định can thiệp, trên mặt còn mang thần thái xem náo nhiệt không sợ chuyện to, cô yên tâm.</p>
+<p>Cô nói: "Sửa câu hỏi không phải hành vi tốt."</p>
+<p>"Ể?" Senju Kazumi giật mình, "Em không……"</p>
+<p>"Không biết." Asano Nao rụt lại sau sofa, cô chẳng để tâm mấy thông tin này, chỉ sợ ánh mắt trần trụi của ba cô gái và Minami Yuuki.</p>
+<p>"Sao cái này lại không biết được?" Nakajima Reina khó hiểu hỏi.</p>
+<p>Senju Kazumi và Ibuki Yuuko cùng một thái độ, số liệu kiểu này làm sao không rõ được.</p>
+<p>"Thế chị Nao mua đồ lót kiểu gì?" Senju Kazumi truy hỏi, giờ cô chỉ muốn biết đáp án.</p>
+<p>Cô và Ibuki Yuuko đều cho rằng đây là Asano Nao đang từ chối trả lời, không biết gì chứ, quá hoang đường!</p>
+<p>"Bạn của mẹ đặt may giúp tôi, số đo cũng là cô ấy đo giúp." Asano Nao ló đầu ra, dè dặt nói.</p>
+<p>Senju Kazumi và Ibuki Yuuko lùi nửa bước, sóng to ập đến từ nơi họ không ngờ tới.</p>
+<p>Thì ra, khi họ còn bám víu trong khuôn khổ cấp bậc, Asano Nao đã nhảy ra ngoài quy tắc!</p>
+<p>Giữa họ đã không còn là chênh lệch đẳng cấp, mà là khác biệt chiều không gian!</p>
+<p>"Ra là vậy, lợi hại quá!" Chỉ có Nakajima Reina đơn thuần trầm trồ.</p>
+<p>Tiếp đến là yêu cầu của người chơi tài sản dương với người phá sản, Minami Yuuki bắt Asano Nao đeo tai mèo, Ibuki Yuuko và Senju Kazumi mỗi người bắt Asano Nao mặc thêm một chiếc áo khoác, Nakajima Reina cúi đầu, để Asano Nao xoa tóc mình.</p>
+<p>Giờ board game kết thúc, Asano Nao hớn hở mặc hai chiếc áo khoác thể thao, khuân ba máy chơi game và màn hình của mình ra, đặt trên sàn, chuyển sang mục điện tử.</p>
+<p>Senju Kazumi và Ibuki Yuuko vẫn còn trầm mặc, xem ra cú sốc Asano Nao giáng cho họ chưa tan.</p>
+<p>Minami Yuuki nhớ lại thứ hạng trong ván board game vừa rồi, phát hiện ra một chuyện khá thú vị.</p>
+<p>Người đứng đầu là cậu, người đứng cuối là Asano Nao. Nếu đảo ngược thứ hạng này lại, nó vừa khéo tương ứng với độ rộng lớn trong lòng của năm người.</p>
+<p>Cậu không nhịn được mà bật cười.</p>
+<p>Bốn cô gái đều nhận ra nụ cười của cậu. Ibuki Yuuko suy nghĩ năm giây, là người đầu tiên hiểu ra. Cô lần lượt nhìn Minami Yuuki, bản thân mình, Nakajima Reina, Senju Kazumi rồi đến Asano Nao.</p>
+<p>Cô bước đến trước mặt Minami Yuuki, chọc vào má cậu: “Đồ xấu tính.”</p>
+<p>Nakajima Reina và Senju Kazumi nhìn theo ánh mắt cô, cũng lần lượt hiểu ra. Trên má hai người hiện lên những rặng mây hồng rực rỡ, tuy sắc độ khác nhau nhưng đều vô cùng nổi bật. Họ nhìn nhau một cái rồi cúi đầu xuống.</p>
+<p>“Ừm? Sao thế?” Asano Nao đang phân vân không biết nên chơi đĩa game nào, khó hiểu nhìn bốn người có bầu không khí kỳ lạ.</p>
+<p>"Không có gì, chơi game đi." Minami Yuuki chiếm một chỗ trước máy, chọn đĩa game, "Ai chơi Ninja Rùa Truyện với em nào?"</p>
+<p>Senju Kazumi và Nakajima Reina ngồi hai bên cậu, Asano Nao và Ibuki Yuuko ở trước máy khác.</p>
+<p>Asano Nao lấy ra mấy đĩa game, hỏi Ibuki Yuuko thích trò nào, Ibuki Yuuko chọn một trò đối kháng.</p>
+<p>Nửa tiếng sau, Ibuki Yuuko rời Asano Nao, ngồi ra sau lưng Minami Yuuki.</p>
+<p>Minami Yuuki liếc màn hình trước mặt Asano Nao, cả ba nhân vật của Ibuki Yuuko đều nằm đo đất, nhân vật đang ra sân của Asano Nao còn một vạch máu mỏng, còn hai nhân vật chưa ra trận.</p>
+<p>Cô nàng búp bê tưởng có thể lặp lại chiến thắng ở board game, hành Asano Nao thêm lần nữa, cô không ngờ Asano Nao đã nghiền ngẫm game nhiều năm, lại thiên tư xuất chúng, cô bị hành ngược suốt nửa tiếng.</p>
+<p>Ibuki Yuuko phồng má, tỏ cho Minami Yuuki thấy mình ấm ức.</p>
+<p>"Ai bảo chị định đi bắt nạt chị Nao." Minami Yuuki đưa cô một tay cầm, cho cô vào chơi Ninja Rùa.</p>
+<p>Lúc Ibuki Yuuko chọn game đối kháng, Minami Yuuki đã biết trước kết cục này.</p>
+<p>Mất đối thủ, Asano Nao cũng đi tới, may là Ninja Rùa hỗ trợ sáu người cùng chơi.</p>
+<p>Minami Yuuki nhẩm tính, giờ mới năm người, thêm cả Asagiri Mizuki cũng chơi chung được.</p>
+<p>Nhưng, có thật sự nên thêm Asagiri Mizuki không?</p>
+<p>Mặt trời gắt lên, ánh sáng rọi vào cửa sổ chói lạ thường, Asano Nao nhìn đồng hồ, đã gần mười hai giờ. Cô đặt tay cầm xuống, vào bếp chuẩn bị bữa trưa, Senju Kazumi sang phụ. Trước máy game chỉ còn Minami Yuuki, Ibuki Yuuko và Nakajima Reina.</p>
+<p>Ibuki Yuuko chẳng có cảm giác gì đặc biệt với game, trước đây cô hoàn toàn chưa chơi bao giờ, cách bấm tay cầm còn là Asano Nao dạy cho, cô điều khiển nhân vật, thấp thoáng bên bờ lười biếng.</p>
+<p>Nakajima Reina thì hơi mê, cô nhìn chằm chằm màn hình, rất cố gắng diệt địch, mỗi khi nhân vật bị hạ, cô đều lộ vẻ ỉu xìu.</p>
+<p>Minami Yuuki phát hiện, mỗi khi đến màn nhỏ hơi khó, Ibuki Yuuko lại cố ý thả lỏng, để sót quái sang chỗ Nakajima Reina, đẩy Nakajima Reina vào khổ chiến.</p>
+<p>Cậu vỗ đầu Ibuki Yuuko: "Nghiêm túc đi."</p>
+<p>Đúng lúc đánh boss, nhân vật của Nakajima Reina bị boss dùng một bộ liên chiêu giết chết, Ibuki Yuuko thôi lười biếng, dọn sạch tiểu quái trước mặt, đến bên Nakajima Reina, hồi sinh cô.</p>
+<p>"Cảm ơn." Nakajima Reina cười nói.</p>
+<p>Ibuki Yuuko ngoái nhìn Minami Yuuki, nghe thấy chưa, chị ấy còn phải cảm ơn chị đấy!</p>
+<p>Minami Yuuki dở khóc dở cười, gõ đầu cô một cái.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-188.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-190.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-189";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (true) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

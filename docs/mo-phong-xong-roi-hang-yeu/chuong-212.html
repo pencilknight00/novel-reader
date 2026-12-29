@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 212: Bắt đầu mô phỏng tự do! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 212: Bắt đầu mô phỏng tự do!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Nhận thành công】</p>
+<p>【Đã phát phần thưởng bí ẩn】</p>
+<p>【Đã phát phần thưởng bí ẩn】</p>
+<p>Quả nhiên phim mộng cảnh đã được tự động nhận rồi!</p>
+<p>Bộ phim về giấc mơ chỉ được 90 điểm, trong mắt cậu còn chẳng mấy viên mãn ấy, đã rơi vào tay Asagiri Mizuki!</p>
+<p>Hai bên thái dương Minami Yuuki âm ỉ đau, cậu nhớ lại tình tiết trong phim mộng cảnh. Trừ mấy năm cuối đời ra, cậu vẫn luôn ở bên Nao, Yuuko và Reina.</p>
+<p>Tuy vẫn tự cho mình là nhạy bén, nhưng trong đời mô phỏng, Asagiri Mizuki chẳng để lộ chút thay đổi nào, thêm vào đấy là thành kiến sẵn có và cả việc cậu cố tình làm ngơ, thành thử cậu chẳng nhận ra tình cảm của Asagiri Mizuki.</p>
+<p>Không, có lẽ cậu cũng lờ mờ nhận ra, có lẽ mấy năm cuối đời, cậu đã cho Asagiri Mizuki điều cô hằng mong mỏi.</p>
+<p>Minami Yuuki chẳng rõ nữa, cậu trút cơn giận trong lòng lên Trình Mô Phỏng Tình Yêu trước mặt.</p>
+<p>Cậu chụm ngón trỏ và ngón giữa lại, chọc thật lực vào bảng giao diện mô phỏng.</p>
+<p>Thằng khốn con này, tự động nhận là cái quái gì! Tao cứ để đấy thì đã sao! Vướng víu gì đến mày à!</p>
+<p>Mày nhận hộ tao, mày thì sướng rồi, Asagiri Mizuki phải làm sao! Tao phải làm sao!</p>
+<p>Minami Yuuki ôm trán, trong bóng tối, cậu cố nghĩ xem nhận phim mộng cảnh rồi sẽ dẫn đến những hậu quả gì.</p>
+<p>Đã được 90 điểm, thế thì chứng tỏ với Asagiri Mizuki, những gì diễn ra trong phim mộng cảnh cũng khá hạnh phúc... nhỉ?</p>
+<p>Tức là Asagiri Mizuki cũng sẽ có cảm nhận như Nao, Yuuko và Reina? Với cô, bộ phim mộng cảnh này chẳng phải ác mộng, mà là một chiếc chìa khóa gỡ khúc mắc trong lòng?</p>
+<p>Lý trí bảo cậu tình hình hẳn chẳng đến nỗi tệ, nhưng tình cảm lại khiến cậu chẳng sao thản nhiên gác chuyện này sang một bên được.</p>
+<p>Phim mộng cảnh chẳng sửa được nữa, nhưng thêm vài tình tiết vào thì vẫn được.</p>
+<p>Cậu đã quyết.</p>
+<p>【Trình Mô Phỏng Tình Yêu】</p>
+<p>【Người chơi liên kết: Minami Yuuki】</p>
+<p>【Số lượt mô phỏng còn lại: 2 (Lượt mô phỏng hồi phục theo thời gian, cũng có thể chủ động kiếm thêm)】</p>
+<p>【Đối tượng có thể mô phỏng: Minami Ruri, Minami Kokoa, Minami Kobato, Asano Nao, Ibuki Yuuko, Nakajima Reina, Asagiri Mizuki, ████】</p>
+<p>【Đã chọn [Asagiri Mizuki], có bắt đầu mô phỏng không】</p>
+<p>Có.</p>
+<p>【Có tải cuộc đời mô phỏng đã trải qua không】</p>
+<p>Có, tải đời mô phỏng trước lần vừa rồi.</p>
+<p>【Vui lòng chọn một cảnh tượng ký ức, hoặc một đoạn văn tự mô phỏng làm nút thắt】</p>
+<p>Chọn 「Bạn chẳng đành lòng để Mayu ở quê, thường đón cô bé đến nhà mình chơi」.</p>
+<p>【Mô phỏng bắt đầu】</p>
+<p>【Số lượt mô phỏng còn lại: 1】</p>
+<p>【Đối tượng mô phỏng: Asagiri Mizuki】</p>
+<p>【Thời điểm tải: Giữa Giai đoạn ấm áp】</p>
+<p>【Do nút thắt quá mơ hồ, hệ thống sẽ chọn ngẫu nhiên một ngày trong khoảng thời gian này làm bối cảnh cho quý khách】</p>
+<p>【Tóm tắt chuyện trước đó: Bạn quá tham lam, muốn giữ quan hệ thân thiết với cả Nao, Yuuko, Reina và Kazumi, thế nên bạn giao dịch với Asagiri Mizuki, hẹn hò với cô, kéo cô ra làm lá chắn. Bạn chẳng ngờ mình đánh bậy đánh bạ lại giải được câu đố trong lòng Asagiri Mizuki, xua tan bóng mây u ám trong cô. Đêm tân hôn, chính trong sự hờ hững của bạn, cô đã hiểu ra tình cảm mình dành cho bạn.】</p>
+<p>【Hôm nay là một ngày bình thường. Bạn 35 tuổi, được mệnh danh là người có ngón tay hóa vàng của làng nhạc, bài hát nào bạn sáng tác cũng thành kinh điển. Ngoài ra, tài hội họa của bạn cũng được chú ý, một người bạn trong giới văn nghệ mời bạn đem tranh đến phòng tranh của anh ấy triển lãm. Minami Mizuki 35 tuổi, làm tổng biên tập ở một tòa soạn tạp chí mà bạn có cổ phần. Cô rất nhạy với thời trang, dưới sự dẫn dắt của cô, gu thẩm mỹ của tờ tạp chí ngày một tinh tế. Công việc của cả hai đều nhàn nhã.】</p>
+<p>【Tối qua, Kokoa đến thăm hai người, ngủ lại nhà bạn một đêm. Sáng nay, bạn tiễn Kokoa ra cửa, quay vào nhà, Minami Mizuki nhìn sang bạn.】</p>
+<p>【Sắp vào mô phỏng tự do, xin quý khách nằm xuống ở nơi an toàn. Lần mô phỏng tự do này sẽ tiêu hao 30 phút ngoài đời (24 giờ trong mô phỏng)】</p>
+<p>Minami Yuuki nằm trở xuống giường, thở dài.</p>
+<p>Những tiếc nuối trong phim mộng cảnh, đành trông vào chiếc kính VR, vào lần mô phỏng tự do này mà bù đắp phần nào vậy.</p>
+<p>Hơn nữa, còn phải cố giữ cho tình cảm của mình khỏi chệch quá xa so với trong phim mộng cảnh, bằng không Minami Mizuki sẽ thấy lạ.</p>
+<p>Cậu nhắm mắt, phòng ngủ tối đen biến mất, trước mắt hiện ra một phòng khách sáng sủa.</p>
+<p>Minami Yuuki đứng yên một lát, từ từ làm quen với cảm giác lạ lẫm khi đổi từ thế giới này sang thế giới khác.</p>
+<p>Mấy lần mô phỏng tự do với Nao, Yuuko và Reina, cậu hết nằm trên ghế dài lại nằm trên giường trong phòng ngủ, đứng thế này vẫn là lần đầu tiên. Huống hồ vừa rồi còn tối om, thoắt cái đã sáng choang.</p>
+<p>Cậu chống tay lên bức tường bên cạnh, day day trán.</p>
+<p>"Sao thế?"</p>
+<p>Minami Mizuki liếc cậu một cái, ánh mắt lại trở về màn hình máy tính xách tay trên tay. Cô kìm nét mặt mình lại, Kokoa mà còn đây, cô có thể tỏ ra lo lắng, nhưng Kokoa vừa đi rồi, cô đã chẳng còn lý do gì để "diễn" nữa.</p>
+<p>Cô thấy vừa buồn cười vừa xót xa. Chồng cô tưởng, trước mặt người ngoài, cô âu yếm cậu là giả, lúc chỉ có hai người, cô lạnh nhạt với cậu mới là thật. Sự thật lại ngược hẳn, cô của những lúc đắm đuối nhìn chồng mới là cô thật, vẻ lạnh nhạt giờ đây mới là lớp ngụy trang.</p>
+<p>Thấy sắc mặt Minami Yuuki không ổn, Minami Mizuki muốn vứt máy tính sang một bên, rảo bước đến bên cậu, xem sắc mặt cậu, day trán giúp cậu.</p>
+<p>Nhưng cô không thể.</p>
+<p>Cô phải giữ lớp ngụy trang ấy, bởi cuộc hôn nhân của cô và Minami Yuuki chẳng bắt nguồn từ tình yêu. Trái lại, chính vì không yêu nhau họ mới kết hôn, một khi cô để lộ tình yêu của mình, mối tình này của cô cũng sẽ chẳng còn.</p>
+<p>Cô siết chặt tay, cố giữ bình tĩnh.</p>
+<p>Minami Yuuki nào hay bao tâm tư rối ren trong lòng vợ, cậu nhìn theo tiếng nói trong như chuông gió ấy. Giữa vạt nắng vàng xuyên qua cửa kính sát đất, Minami Mizuki ngồi trên sofa, đôi chân trắng ngần vắt chéo.</p>
+<p>Trời nóng, ngoài cửa sổ lại có tường bao cao ngất, ở nhà cô ăn mặc rất phóng khoáng, trên áo ba lỗ, dưới quần soóc ngắn cũn. So với Minami Mizuki thuở thiếu nữ, Minami Mizuki khi đã thành thiếu phụ có thân hình nảy nở hơn, phong thái cũng quyến rũ hơn.</p>
+<p>"Nắng chói mắt anh một cái." Minami Yuuki tiện miệng kiếm cớ.</p>
+<p>Minami Mizuki yên tâm rồi, nắng ngoài kia đúng là chói mắt thật. Cuối cùng cô cũng có thể yên lòng tập trung vào công việc.</p>
+<p>Cô chẳng nhìn Minami Yuuki, chỉ nghe tiếng chân chồng chậm rãi đến gần. Phòng khách chỉ có một chiếc sofa dài, chồng đến ngồi cùng cô chẳng có gì lạ, lạ ở chỗ tiếng chân đến đầu ghế rồi vẫn chẳng dừng, cứ tiến sát lại.</p>
+<p>Thoạt tiên là hai bàn chân chồng lọt vào tầm mắt cô, rồi đến đôi chân, đến nửa người dưới. Chồng cô đến tận bên cạnh cô rồi.</p>
+<p>Minami Mizuki hạ máy tính xuống, ngẩng đầu lên, khó hiểu.</p>
+<p>Vừa nhìn, cô đã giật nảy mình, suýt nữa để lộ vẻ kinh ngạc ra mặt.</p>
+<p>Người chồng ngày thường muốn gặp lấy một lần cũng khó ấy, giờ lại ngồi xuống sát bên cô, bờ vai trần của cô cách lớp áo phông của chồng vẫn cảm nhận được hơi nóng hừng hực từ người cậu.</p>
+<p>Chưa hết, cánh tay chồng vòng qua lưng cô, ôm lấy eo cô, bàn tay rộng vuốt dọc bên eo, đặt lên đùi cô.</p>
+<p>Hương dầu gội nam len vào mũi khiến lòng cô ngây ngất.</p>
+<p>Tiếp xúc thân mật thế này, chỉ có hồi trước khi cưới, lúc hai người ra mắt bố mẹ đôi bên mới từng có. Muốn bố mẹ tin họ yêu nhau, màn kịch ấy không diễn không được.</p>
+<p>Sao giờ tự dưng lại thân mật thế? Kokoa nấp ngoài sân nhìn trộm à?</p>
+<p>Cô đảo mắt thật nhanh qua khoảng sân rộng, ngoài đáy bể bơi ra, đâu đâu cũng trông rõ mồn một, chẳng thấy bóng Kokoa.</p>
+<p>Chẳng phải vì người khác sao?</p>
+<p>Tim cô đập nhanh lắm. Lẽ nào, vì chính mình?</p>
+<p>Cô mặc áo ba lỗ với quần soóc, quả có ý quyến rũ cậu, nhưng quyến rũ bao nhiêu năm rồi, sao cố tình đến tận lúc này mới có tác dụng?</p>
+<p>Trong tình cảnh này, cô nên phản ứng thế nào?</p>
+<p>Chẳng biết phải làm sao, cô đành giữ vẻ mặt bình thản, nhìn chằm chằm gò má Minami Yuuki.</p>
+<p>Nắng rọi lên mặt chồng, hắt xuống những bóng nhỏ, bóng hàng mi mờ mờ lay động mỗi lần chồng chớp mắt khiến cô mê mẩn.</p>
+<p>Minami Yuuki cũng thấy mái tóc dài vàng óng của vợ lấp lánh dưới nắng đẹp lắm. Đôi mắt long lanh ánh lên vẻ thông tuệ, vòng eo mềm mại, hương thơm trên da cô, tất cả đều khiến cậu say mê.</p>
+<p>Cậu nghĩ, có lẽ mình cũng hơi thích Minami Mizuki, nhưng tuyệt đối chẳng thích đến mức này. Thứ quyến rũ cậu lúc này là vẻ đẹp Minami Mizuki đang phô bày, là bản thân cái đẹp.</p>
+<p>Cậu lại nghĩ, chính mái tóc dài vàng óng của Minami Mizuki đem đến cho mình cảm giác ấy. Tóc dài đen nhánh cậu thấy nhiều rồi, tóc dài vàng óng chỉ có mình Minami Mizuki. Dưới nắng, những sợi tóc vàng kia như hòa làm một với ánh sáng, hóa thành chính ánh sáng.</p>
+<p>Cậu cúi đầu, muốn thoát khỏi mê lực của mái tóc vàng, nào ngờ thoát được xoáy nước màu vàng, lại rơi vào cạm bẫy màu xanh. Những ngón tay Minami Mizuki đặt trên đùi, những ngón chân cô gác trên bàn con, móng đều sơn xanh.</p>
+<p>Sắc xanh nhàn nhạt tôn làn da Minami Mizuki càng thêm trắng trẻo mềm mại, cậu muốn đưa tay chạm thử, sờ thử.</p>
+<p>May mà ý chí cậu kiên định. Cậu chợt nhận ra một chuyện, lòng giật thót.</p>
+<p>Cậu nghĩ, ngoài đời đối diện với Minami Mizuki, mình đâu có cảm giác này, thật sự là mình thấy sắc nổi lòng ư?</p>
+<p>Hay đây mới là cảm nhận thật sự của mình trong đời mô phỏng này?</p>
+<p>Cậu chẳng phân biệt nổi.</p>
+<p>Nhưng cậu biết, mình phải giải thích hành động vừa rồi thôi.</p>
+<p>Cậu ghé sát mặt Minami Mizuki, gác cằm lên vai vợ, áp má cọ vào mái tóc vàng buông xõa của cô.</p>
+<p>Những sợi tóc mềm lướt trên da, nhồn nhột dễ chịu.</p>
+<p>Giữa những sợi tóc vàng được nắng ủ ấm, môi cậu chạm vành tai lành lạnh của Minami Mizuki.</p>
+<p>Cậu thì thầm, "Có khi Kokoa đặt camera trong nhà đấy."</p>
+<p>Lòng Minami Mizuki đang ngây ngất, nghe câu ấy chợt tỉnh hẳn. Cô hơi hụt hẫng, lại hơi yên lòng.</p>
+<p>Cô đặt chiếc máy tính trên đùi sang một bên, vòng hai tay ôm cổ Minami Yuuki, xoay người ngồi vắt ngang, hai chân hai bên đùi cậu.</p>
+<p>"Giờ mình làm sao? Ra ngoài à?" Cô áp má vào má Minami Yuuki, hỏi.</p>
+<p>Lồng ngực rắn chắc của chồng tì vào ngực cô, cô muốn ôm chặt hơn, nhưng tim cô đập nhanh quá, ôm chặt hơn chút nữa chồng sẽ nhận ra mất.</p>
+<p>Lời đề nghị của cô lạnh nhạt lắm, cô chỉ có thể đưa ra một lời đề nghị lạnh nhạt như thế. Cô chẳng muốn ra ngoài, nếu được, cô muốn cứ ôm Minami Yuuki mãi thế này.</p>
+<p>"Giải quyết một lần cho xong đi, cứ để con bé giám sát cho đã."</p>
+<p>Thân thể mềm mại ấm áp của vợ khiến Minami Yuuki hơi chống đỡ không nổi, may mà Minami Mizuki tuy ôm chặt, người hai bên thật ra chẳng áp sát vào nhau, bằng không tâm tư cậu đã lộ rồi.</p>
+<p>"Camera ở đâu? Sao con bé lại sinh nghi?" Minami Mizuki khép chân lại một chút, chẳng phải cô không muốn áp sát, là cô không thể.</p>
+<p>"Chẳng biết lắp ở đâu rồi. Tai mắt của anh bên chỗ Kokoa vừa nhắn tin cho anh, bảo con bé mua năm cái camera tí hon. Pin mấy cái camera ấy chỉ trụ được hơn nửa ngày, mình cứ cố chịu hơn nửa ngày là được." Bàn tay Minami Yuuki dịch xuống đỡ lấy eo vợ, cảm giác mềm mại của vòng eo thon thả hóa thành chiếc lông vũ, cù cho lòng cậu ngứa ngáy.</p>
+<p>Cậu nói tiếp, "Anh hay sang nhà Asano, đợt vừa rồi về quê với em cũng chẳng giả vờ thân mật, chắc vì thế mà con bé sinh nghi. Con nhóc ấy vừa tinh ý vừa to gan."</p>
+<p>"Đúng là em gái tiền bối, phiền phức với biến thái y hệt tiền bối."</p>
+<p>Minami Mizuki dần hết căng thẳng, nghe nói có đến năm cái camera, lại quay được hơn nửa ngày, niềm vui trong lòng cô sắp tràn cả ra ngoài.</p>
+<p>Chồng bảo giải quyết một lần cho xong, cũng có nghĩa là suốt hơn nửa ngày này, dù ở bất cứ đâu trong nhà, hai người cũng phải thân mật với nhau.</p>
+<p>Phần thưởng gì mà hậu hĩnh thế này!</p>
+<p>Cô nghĩ, xong chuyện này sẽ đem chiếc túi đắt nhất trong phòng thay đồ tặng Kokoa. Không, tặng hết cho con bé!</p>
+<p>"Bàn xem tiếp theo làm gì đi, trong phòng khách chắc chắn phải có một cái camera."</p>
+<p>"Hình ảnh không lọt ra ngoài đấy chứ?"</p>
+<p>"Không đâu, chuyện này Kokoa biết chừng mực lắm. Hình ảnh lưu trong thẻ nhớ, mai Kokoa đến thu camera mới lấy được, chẳng truyền qua mạng."</p>
+<p>Trên sofa đột nhiên im ắng, Minami Mizuki và Minami Yuuki đều chẳng biết bước tiếp theo phải làm gì. Minami Yuuki chỉ kịp nghĩ ra lý do, còn thực hiện thế nào thì chưa nghĩ xong.</p>
+<p>"Tiền bối không làm gì à?" Minami Mizuki ngẩng đầu, áp trán mình vào trán chồng, trong mắt hai người chỉ còn gương mặt đối phương.</p>
+<p>"Dù sao cũng là chuyện Kokoa gây ra, anh thế nào cũng được, chuyện này em cứ xem nên làm thế nào thì làm." Minami Yuuki tuy dày dạn kinh nghiệm, nhưng đối diện với một người phụ nữ mà chính cậu cũng chẳng biết mình có yêu hay không, muốn làm những chuyện ấy, trong lòng khó tránh khỏi chút đắn đo.</p>
+<p>"Thế em làm đây nhé." Tim Minami Mizuki đập thình thịch.</p>
+<p>Cứ nghĩ đến chuyện mình muốn làm gì thì làm với người chồng đã thèm thuồng bấy lâu, tim cô sắp nhảy ra ngoài, phải dốc hết sức mới nén nổi niềm vui.</p>
+<p>Cô hơi nhấc trán lên, khẽ nghiêng đầu, đặt đôi môi ươn ướt lên môi Minami Yuuki.</p>
+<p>Động tác của cô vụng về lắm, nhưng đủ nồng nhiệt, Minami Yuuki vốn định ngồi yên mặc cô muốn làm gì thì làm cũng bất giác nâng mặt cô lên, dẫn dắt cô.</p>
+<p>Môi rời nhau, má hai người đều ửng đỏ.</p>
+<p>Minami Mizuki hơi hụt hơi, lồng ngực dưới lớp áo ba lỗ phập phồng không ngớt, đôi mắt nhìn Minami Yuuki gợn sóng nước.</p>
+<p>"Sao tiền bối thành thạo thế? Hôn ai, hôn bao nhiêu lần rồi?" Má ửng hồng, mắt long lanh nước, gương mặt cô thêm phần quyến rũ, giọng nói vì thở dốc mà nhuốm vẻ hờn dỗi, bàn tay Minami Yuuki đỡ bên eo cô bất giác siết chặt hơn.</p>
+<p>"Lúc chỉ có hai đứa mình, đừng nhắc đến người phụ nữ khác." Minami Yuuki lại cắn lấy môi cô.</p>
+<p>Hai người ngả xuống sofa.</p>
+<p>Minami Mizuki được tình yêu của chồng bao bọc, cô chẳng biết tình yêu ấy thật hay giả, cô nghĩ, dẫu là giả, cảm giác này vẫn chân thật vô cùng. Nắng làm cô hoa mắt, cô muốn đắm mình trong biển mộng chập chờn ánh sáng ấy.</p>
+<p>Ánh mắt cô nhìn Minami Yuuki đượm vẻ van nài, cô mong chồng lúc này đừng nói lời nào khiến cô sực nhớ mình đang diễn, đừng đánh tan giấc mộng của cô, đừng đánh thức cô khỏi cơn say.</p>
+<p>Cô ôm cổ chồng, "Rèm cửa chưa kéo."</p>
+<p>Minami Yuuki bế cô lên, đi lên gác.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-211.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-213.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-212";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (true) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

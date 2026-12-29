@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 268: Akino đáng yêu ghê · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 268: Akino đáng yêu ghê</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Vốn dĩ bà cụ chẳng định tiết lộ bí mật này với cô bé, hay nói đúng hơn, chẳng định nói cho cô bé sớm thế.</p>
+<p>Một mặt, bà thấy cô bé còn nhỏ, chưa cần biết chuyện kín đáo nhường ấy. Mặt khác, vẫn là vì cô bé còn nhỏ, trẻ con chẳng giữ được bí mật, có khi lại sinh chuyện phiền phức.</p>
+<p>Giờ thấy cô bé đã đoán ra sự thật, còn biết cách kiểm chứng, bà thấy giấu giếm cũng vô nghĩa. Đầu óc cô bé này đã chín chắn lắm rồi.</p>
+<p>"Chẳng cần xét nghiệm nữa." Bà lặp lại lời vừa rồi, nhìn vào mắt Akino.</p>
+<p>Cảm xúc trong mắt cô bé nhạt lắm. Bà cụ ngỡ vẻ thản nhiên ấy là một màn sương mù, một nỗi hoang mang, lòng thương xót dâng lên, ôm chặt cô bé vào lòng.</p>
+<p>"Mẹ chính là mẹ ruột của cháu." Bà nói.</p>
+<p>Với người ngoài, nhà Ichinose vẫn bảo Akino là con gái Ichinose Shiori nhận về làm con thừa tự từ nhà một người họ hàng xa.</p>
+<p>Điều Akino muốn biết lại chẳng phải chuyện này. Lấy tóc mẹ cũng chỉ là để gián tiếp xác minh chuyện bố.</p>
+<p>Cô bé hỏi, "Thế còn chú ạ?"</p>
+<p>"Chú…" Bà cụ chẳng biết có nên nói không, "Lát nữa Akino đi hỏi chú nhé."</p>
+<p>Bà đá quả bóng sang cho Minami Yuuki.</p>
+<p>"Lát nữa là bao lâu ạ?" Akino hỏi tiếp.</p>
+<p>Bà cụ nhớ lại giờ giấc tiểu thư ra ngoài và về nhà những lần trước, ước chừng, "Độ bốn năm tiếng nữa."</p>
+<p>Một già một trẻ chẳng nói gì thêm. Bà cụ bế cô bé vào bồn tắm, tráng người cho cô bé.</p>
+<p>Giữa màn hơi nước bốc lên, cả hai cùng nghĩ tới bóng dáng một người đàn ông.</p>
+<p>Bà cụ chăm chú nhìn gương mặt nhỏ của Akino, tìm được bóng dáng Minami Yuuki trong màu mắt và nước da sáng mịn của cô bé.</p>
+<p>Bà nghĩ, chẳng trách tiểu thư chọn cậu Minami. Bà mà trẻ lại bốn mươi tuổi, có phải bù thêm tiền bà cũng chịu!</p>
+<p>…</p>
+<p>Cậu Minami và tiểu thư Ichinose đang đùa nghịch trong bể bơi.</p>
+<p>Akino đi rồi, Ichinose Shiori định theo con gái đi tráng người, thay quần áo, sau đó cùng Minami Yuuki vào biệt thự, cởi quần áo.</p>
+<p>Xét kết quả sau cùng, công đoạn thay quần áo có phần thừa thãi. Minami Yuuki vốn coi trọng hiệu suất bèn ngăn cô lại.</p>
+<p>Ichinose Shiori quay đầu. Hai bàn tay ấm nóng của người đàn ông phủ trên đôi vai trần lành lạnh của cô, sức từ mười ngón tay truyền tới giữ chặt bước chân cô.</p>
+<p>"Ở đây cũng hay mà." Minami Yuuki đưa ra đề nghị khiến Ichinose Shiori ngạc nhiên.</p>
+<p>Cô ngoảnh nhìn làn nước xanh biếc, hơi chần chừ rồi thuận theo sức kéo từ tay Minami Yuuki, cùng cậu ngã xuống bể.</p>
+<p>Cô nghĩ, thế này đúng là hay, còn tiếp tục được buổi tập bơi vừa bị cắt ngang.</p>
+<p>Ngoài mái vòm bằng kính, trời tối đi đôi chút. Mặt trời sợ quấy rầy cuộc vui của hai người, biết ý kéo tấm rèm mây lại.</p>
+<p>Gió dần nổi lên, lấp đi tiếng nước.</p>
+<p>Bà Chiyo đoán rất chuẩn. Năm tiếng sau, qua ba chặng bể bơi, bồn tắm và phòng ngủ, Minami Yuuki cùng Ichinose Shiori tạm nguôi ngọn lửa nóng trong lòng. Hai người ôm nhau, một người ngắm đồ trang trí trên tường, một người ngắm hoa văn trên trần.</p>
+<p>Họ chẳng nhìn nhau, lại đang ngắm khoảng không gian tràn ngập sự hiện diện của nhau. Cũng như những đôi tình nhân ôm nhau thường nhắm mắt, dùng khứu giác cảm nhận cái tuyệt vời của đối phương.</p>
+<p>Ấy là một dáng vẻ khác của tình yêu nồng cháy. So với những lúc lời muốn nói nhiều đến nỗi chỉ hận chẳng thể dùng cả thuật nói tiếng bụng phụ họa, những lúc ôm hôn mãi chẳng đủ chỉ hận chẳng mọc thêm ba đầu sáu tay, lúc này ung dung hơn, nhàn tản hơn, cũng thanh nhã hơn.</p>
+<p>Ichinose Shiori hơi mệt. Cô vươn cánh tay trắng ngần vén một góc rèm màu lông lạc đà, ngó mặt trời đằng tây một cái rồi nhắm mắt.</p>
+<p>Cả thế giới bị ngăn bên ngoài mi mắt. Trong cảm nhận của cô chỉ còn lại lồng ngực rắn chắc của người đàn ông áp sau lưng.</p>
+<p>Ý thức dần mơ màng, cảm giác cũng nhòe đi. Hơi ấm ấy vấn vít quanh cô, hóa thành một bàn tay dịu dàng vuốt tóc, dỗ cô vào giấc ngủ.</p>
+<p>Chẳng biết qua bao lâu, giữa lúc nửa tỉnh nửa mê, một thứ gì thừa thãi chợt chen vào làm chao đảo cơn buồn ngủ, xô vào hơi ấm đang bao bọc cô.</p>
+<p>Cô khẽ động chân theo bản năng, rồi ý thức chậm chạp mới từ động tác ấy nhận ra có thứ gì đang sờ lòng bàn chân mình.</p>
+<p>Cô né đi, đối phương vẫn chẳng chịu thôi, lại vuốt qua bắp chân cô.</p>
+<p>Cô tỉnh thêm đôi chút, cơn buồn ngủ cũng đậm thêm đôi chút. Vươn tay ra, cô đẩy đẩy người trên chân mình.</p>
+<p>Đối phương vẫn chẳng chịu lui, còn được đằng chân lân đằng đầu, bò lên tận ngang eo cô.</p>
+<p>Cô cau mày, mắt vẫn chẳng mở nổi.</p>
+<p>Cô lại đẩy đẩy người trên mình, "Để tôi ngủ một lát, dậy rồi lại tiếp."</p>
+<p>"Tiếp gì ạ?" Đối phương đáp lời, giọng non choẹt.</p>
+<p>Ichinose Shiori choàng tỉnh, bốn mắt nhìn nhau với Akino đang bò trên người mình.</p>
+<p>"Dậy rồi lại tiếp gì ạ?" Akino hỏi tới. Cô bé hơi tò mò.</p>
+<p>"Lại chơi tiếp với Akino." Minami Yuuki bế con gái lên, đặt trước ngực mình.</p>
+<p>Cậu liếc sang Ichinose Shiori, mắt đầy ý cười.</p>
+<p>Dưới chăn, Ichinose Shiori véo Minami Yuuki một cái thật đau. Gã này thừa biết con gái vào phòng mà chẳng thèm nhắc cô. Con gái bò lên người cô chắc chắn cũng do cậu xúi.</p>
+<p>"Sao con vào đây? Chẳng phải đi chơi với ngựa con rồi à?" Cô véo mũi con gái, nghĩ cách dụ cái bóng đèn nhỏ này ra ngoài.</p>
+<p>"Ngựa con đi chơi với bố mẹ nó rồi." Akino chống tay lên ngực Minami Yuuki ngồi dậy, từ trên cao nhìn xuống gương mặt chú bên dưới. Gương mặt ấy khiến cô bé thấy thân thương.</p>
+<p>"Nên con cũng đến tìm bố mẹ con." Cô bé nói tiếp.</p>
+<p>Minami Yuuki giật thót, nhìn sang Ichinose Shiori, ánh mắt hỏi chuyện này là sao.</p>
+<p>Cậu chẳng có ý giấu thân phận mình, song cũng chưa định chủ động nói rõ. Chuyện quan hệ giữa họ do Ichinose Shiori làm chủ.</p>
+<p>"Thế con tìm nhầm chỗ rồi, con phải ra chỗ tập kết rác tìm thử xem." Ichinose Shiori ngáp một cái, chẳng để tâm đến lời con gái.</p>
+<p>Minami Yuuki thấy hai má con gái phồng lên, cô bé siết nắm tay nhỏ, đấm về phía ngực Ichinose Shiori.</p>
+<p>Minami Yuuki vội cản lại. Cậu nắm gọn nắm đấm của cô bé trong lòng bàn tay, bảo, "Chỗ này không được đánh, bảo bối của chú đấy, đánh chỗ khác đi."</p>
+<p>Lần này đến lượt Ichinose Shiori đấm mạnh một cái vào ngực Minami Yuuki.</p>
+<p>"Bố." Akino chỉ Minami Yuuki rồi lại chỉ Ichinose Shiori, "Mẹ."</p>
+<p>Ichinose Shiori thở dài, đón con gái từ lòng Minami Yuuki về, mỉm cười, "Con có bằng chứng gì?"</p>
+<p>Biết thân thế Akino chỉ có Chiyo. Chiyo chẳng thể nào tiết lộ cho Akino, vậy chỉ có thể là chính Akino phát hiện ra sự thật.</p>
+<p>Akino ba tuổi rưỡi đã suy ra bố mẹ ruột mình là ai, nghe thần kỳ lắm, kỳ thực chẳng lạ. Chỉ xem đứa trẻ đã hiểu rõ khái niệm bố mẹ hay chưa thôi. Cô có giấu giếm gì chuyện mình thân mật với Yuuki đâu, Akino bò lên giường cô và Yuuki cũng đâu phải lần đầu.</p>
+<p>Nếu Akino chỉ dựa vào trực giác đoán mò, Ichinose Shiori sẽ chẳng thừa nhận.</p>
+<p>"Con lấy được tóc mẹ với tóc bố rồi." Akino cúi đầu, "Nhưng bị bà vứt mất rồi."</p>
+<p>"Lấy tóc làm gì?"</p>
+<p>"Xét nghiệm huyết thống."</p>
+<p>"Đúng là con gái mẹ." Nụ cười của Ichinose Shiori càng thêm rạng rỡ. Cô đã thừa nhận.</p>
+<p>Minami Yuuki nằm bên nghe, ngạc nhiên vô cùng.</p>
+<p>Nên biết, Miu, con gái cậu và Nao, mãi đến phút cuối đời cậu mới biết thân thế mình. Tuy một phần do Miu chẳng chủ động đi tìm sự thật, song qua đó cũng đủ thấy Akino sớm khôn đến mức nào.</p>
+<p>Mấy câu đối đáp tiếp theo giữa hai mẹ con càng khiến cậu kinh ngạc.</p>
+<p>Ichinose Shiori hỏi tiếp, "Con vào phòng ngủ định làm gì?"</p>
+<p>"Bà bảo con vào hỏi bố mẹ." Akino nói lý do ngoài mặt trước, rồi mới khai kế hoạch dự phòng, "Con đến lấy thêm hai sợi tóc."</p>
+<p>Cô bé xòe bàn tay nhỏ, trong lòng bàn tay lại có thêm hai sợi tóc một dài một ngắn.</p>
+<p>"Khá lắm." Ichinose Shiori vuốt tóc con gái, hài lòng hết sức.</p>
+<p>Cô lại hỏi, "Nếu mẹ không nhận thì sao?"</p>
+<p>"Đi tìm dì Kazumi, nhờ dì giúp con làm xét nghiệm huyết thống."</p>
+<p>"Nếu Kazumi cũng như bà Chiyo, vứt tóc của con đi thì sao?"</p>
+<p>Akino im lặng một lát rồi đáp, "Thế thì con chịu thôi."</p>
+<p>"Tốt lắm." Ichinose Shiori hôn má con gái, "Chuyện đúng như Akino nghĩ đấy."</p>
+<p>Minami Yuuki nghe mà hơi nhức đầu, ngắt lời hai mẹ con, hỏi Ichinose Shiori.</p>
+<p>"Bình thường cậu dạy con thế đấy à?"</p>
+<p>Ichinose Shiori đặt câu hỏi để khảo sát khả năng xử lý tình huống của Akino. Đặc biệt ở câu cuối cùng, Akino cho biết nếu bà Chiyo và dì Kazumi đều từ chối giúp mình xét nghiệm huyết thống, cô bé sẽ thôi truy xét.</p>
+<p>Cô bé biết rất rõ giới hạn ở đâu, biết chuyện tìm hiểu này chẳng thể để lan ra ngoài nhà Ichinose.</p>
+<p>Biết được chừng ấy, sau này dù chẳng làm nên trò trống gì, ít ra cô bé cũng chẳng rước họa về nhà.</p>
+<p>Nghe giọng trách móc của Minami Yuuki, Ichinose Shiori liếc cậu, "Akino thông minh, chẳng phải chuyện tốt à?"</p>
+<p>"Con bé nên vô lo vô nghĩ hơn một chút." Minami Yuuki nói ra suy nghĩ của người bình thường.</p>
+<p>"Thông minh có bao giờ là nguồn cơn của lo âu đâu. Chỉ ham cái sướng của sự ngu muội thì sớm muộn cũng thành loài sâu bọ." Ichinose Shiori đặt Akino nằm giữa mình và Minami Yuuki.</p>
+<p>Cô lại ngáp một cái. Giải quyết xong chuyện con gái, cơn buồn ngủ lại quấn lấy cô.</p>
+<p>Cô hỏi ngược Minami Yuuki, "Hồi bằng tuổi Akino, cậu làm những gì?"</p>
+<p>Minami Yuuki chìm vào hồi ức. Nguyên chủ hồi ba tuổi rưỡi đi bắt nòng nọc, chơi với chó con. Còn cậu hồi ba tuổi rưỡi… đang tò mò nghiên cứu xem tại sao chị hàng xóm lại mặc nhiều hơn mình một món quần áo.</p>
+<p>Nghĩ thế thì Akino chỉ làm việc có trình tự hơn đôi chút thôi, lành mạnh hơn cậu hồi bé nhiều.</p>
+<p>"Hết nói được rồi chứ gì?" Ichinose Shiori cười đắc ý. Cô nhắm mắt, lời nói cũng vương cơn buồn ngủ, chậm chạp uể oải dần, "Tôi cũng có dạy nó gì đâu, tự nó thích ở bên cạnh lúc tôi làm việc đấy chứ."</p>
+<p>Dứt lời, cô ngủ say.</p>
+<p>Akino chẳng buồn ngủ. Cô bé bò dậy, ngồi lên eo Minami Yuuki, ngắm Minami Yuuki vừa có thân phận mới.</p>
+<p>Gương mặt chẳng chút cảm xúc của con gái khiến Minami Yuuki căng thẳng. Nghĩ tới chuyện thân phận mình đã lộ, trong nỗi căng thẳng lại xen thêm áy náy.</p>
+<p>"Để mẹ ngủ nhé, bố với Akino ra ngoài chơi." Minami Yuuki ôm con gái ngồi dậy.</p>
+<p>Akino lắc đầu, cô bé chẳng muốn ra ngoài chơi.</p>
+<p>"Thế Akino muốn gì? Gì cũng được." Minami Yuuki hứa.</p>
+<p>"Muốn có em gái, em trai cũng được."</p>
+<p>"…Chuyện này chẳng phải cứ cố là được. Bố sẽ cố hết sức."</p>
+<p>"Cố lên." Cô bé siết chặt nắm tay nhỏ, cổ vũ Minami Yuuki.</p>
+<p>"Tiện hỏi một câu, Akino muốn có em gái làm gì?" Minami Yuuki dịu dàng nhìn cô bé. Cậu nghĩ có lẽ con gái hơi cô đơn, thầm tính có nên dẫn Miu và mấy đứa sang đây không.</p>
+<p>"Lừa em là em được nhặt về từ chỗ tập kết rác, bố mẹ chẳng phải bố mẹ ruột của em."</p>
+<p>"…"</p>
+<p>Minami Yuuki nhìn đăm đăm con gái một hồi lâu mới chắc chắn cô bé chẳng nói mát, thật lòng cô bé nghĩ thế.</p>
+<p>Thích đem nỗi khổ của mình truyền cho người khác à?</p>
+<p>Hình như sinh ra một tiểu ác ma rồi.</p>
+<p>"Còn nữa." Akino lại nói.</p>
+<p>"Còn gì nữa?" Minami Yuuki đang nghĩ chẳng biết tiểu ác ma này còn trò gì hành hạ người ta, nào ngờ lần này điều ước con gái nói ra hết sức bình thường.</p>
+<p>"Muốn chụp ảnh cả nhà."</p>
+<p>"…Chụp ngay bây giờ, để bố đỡ mẹ dậy."</p>
+<p>Điện thoại kêu tách một tiếng, tấm ảnh cả nhà chụp trên giường nóng hổi ra lò.</p>
+<p>Trong ảnh, bố cười hơi cứng, con gái mặt không cảm xúc, mẹ nhắm nghiền hai mắt. Nhìn tư thế của mẹ có thể đoán ra cả người mẹ đang được ai đó đỡ từ phía sau.</p>
+<p>Minami Yuuki thấy tấm ảnh này gửi đăng tạp chí chuyện ma được đấy.</p>
+<p>Akino lại thích mê, cầm điện thoại ngồi trong lòng bố ngắm mãi.</p>
+<p>Một lát sau, cô bé chợt nhớ ra gì đó, nhảy xuống giường, "Bố cố lên, sinh em gái nhé."</p>
+<p>Cầm theo điện thoại Minami Yuuki, cô bé chạy ra khỏi phòng ngủ.</p>
+<p>Minami Yuuki nhìn cánh cửa đã khép, lại nhìn Ichinose Shiori nằm bên cạnh ngủ ngon lành, rất muốn giải thích với Akino rằng muốn sinh em gái, một mình cậu cố chẳng đủ, còn phải đợi Ichinose Shiori tỉnh dậy cùng cố mới được.</p>
+<p>Khoan, biết đâu Ichinose Shiori chẳng cần tỉnh dậy cũng được?</p>
+<p>Minami Yuuki phát hiện ra châu lục mới.</p>
+<p>…</p>
+<p>Akino áp tai vào cửa nghe ngóng động tĩnh bên trong một lúc, thất vọng đứng thẳng lại. Phòng ngủ cách âm tốt quá, chẳng nghe được gì.</p>
+<p>Cô bé vừa ra khỏi gian ngủ phía trong. Bên ngoài còn một gian dùng để nghỉ ngơi và làm việc. Cô bé ngồi xuống sô pha gian ngoài, lục điện thoại Minami Yuuki.</p>
+<p>Chắc bố tưởng cô bé cầm điện thoại đi để ngắm tiếp tấm ảnh cả nhà. Bố ngây thơ quá, mẹ thì còn lâu mới giao điện thoại cho cô bé.</p>
+<p>Cô bé lần lượt mở Twitter, Instagram và TikTok, lướt qua lịch sử hoạt động trong đó, rồi mở Amazon xem giỏ hàng và hóa đơn mua sắm, thu thập tình báo.</p>
+<p>Cuối cùng, cô bé mở LINE, tìm tài khoản của năm người phụ nữ, gửi tấm ảnh cả nhà vừa chụp đi.</p>
+<p>Cô bé chẳng quên che mặt, lần lượt dán dưa hấu, dâu tây và việt quất lên mặt bố, mẹ và mình. Nhãn dán chỉ che nửa mặt, người quen nhìn nửa còn lại vẫn nhận ra.</p>
+<p>Cô bé nghĩ, đám hồ ly tinh của bố thấy ảnh nhất định sẽ giận lắm, sẽ đuổi bố ra khỏi nhà. Thế là bố có thể ở mãi bên mẹ, cùng mẹ sinh em gái.</p>
+<p>Đợi em gái ra đời, cô bé cũng sẽ vứt tóc trong tay em đi, bảo em tự đi mà hỏi.</p>
+<p>Chẳng bao lâu sau, cả năm người đều trả lời.</p>
+<p>Bốn người gửi tin nhắn, một người gửi ảnh.</p>
+<p>Trong tin nhắn có mấy chữ Hán cô bé chưa biết, may có chức năng đọc thành tiếng, cô bé đã giải mã thành công.</p>
+<p>「Akino đáng yêu quá!」</p>
+<p>「Hóa ra tiền bối thích chơi trò ngủ… kiểu này à?」</p>
+<p>「Trong lúc em tăng ca, hai người làm chuyện này đấy à?」</p>
+<p>「Thêm mấy tấm nữa đi!」</p>
+<p>Tấm ảnh kia là ảnh chụp thật. Một chị gái có bộ ngực hết sức dữ dằn gửi ảnh tự sướng giơ tay chữ V, bên cạnh còn có một chú hươu con.</p>
+<p>Mấy tin nhắn đã khiến Akino chẳng hiểu mô tê gì, đến tấm ảnh tự sướng lại khiến cô bé nghi mình gửi nhầm ảnh.</p>
+<p>Sao chẳng giống người ta kể thế nhỉ? Cô bé hơi rầu.</p>
+<p>Thu hồi ảnh, xóa lịch sử trò chuyện, cô bé vờ như chưa có gì xảy ra, lại chạy ra cửa nghe ngóng động tĩnh bên trong.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-267.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-269.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-268";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (true) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

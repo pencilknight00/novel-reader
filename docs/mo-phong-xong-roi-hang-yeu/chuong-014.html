@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 14: Cô em gái đáng thương · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 14: Cô em gái đáng thương</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Tổng kết lần này】</p>
+<p>【Điểm số: 80】</p>
+<p>Chỉ hơn lần mô phỏng trước có một điểm thôi à. Minami Yuuki thở dài.</p>
+<p>Cũng phải, cuộc đời lần này so với lần trước chỉ khác ở chỗ không có con. Đó là chuyện may, nhưng cũng là một kiểu tiếc nuối.</p>
+<p>【Giai đoạn đã trải qua: Giai đoạn theo đuổi, Giai đoạn yêu say đắm, Giai đoạn ấm áp】</p>
+<p>【Lời bình: Chuyện tình của hai người tuy có trắc trở, nhưng nhìn chung vẫn thuận lợi, hai người đã trải qua một đời hạnh phúc. Nhưng trong lòng bạn và cô ấy đều ẩn giấu tiếc nuối. Cả đời bạn đều nhân nhượng cô ấy, bạn chưa thể thỏa chí tung hoành, điều đó khiến bạn ôm hận, khiến cô ấy áy náy.】</p>
+<p>【Phần thưởng: Bạn nhận được điểm thuộc tính [Tinh thần ×1]】</p>
+<p>Được một điểm Tinh thần, cũng không tệ. Nếu cậu không hiểu sai thì Tinh thần hẳn có liên quan tới ý chí và trí lực của cậu.</p>
+<p>Cậu cộng điểm thuộc tính trước.</p>
+<p>【Tinh thần: 9】</p>
+<p>Chỉ số Tinh thần đã cao ngang Mị lực.</p>
+<p>Thử sơ qua một chút, cậu phát hiện trí nhớ của mình đã tăng lên. Cậu lôi tập ảnh dưới gầm giường ra, lật nhanh một lượt, nhắm mắt lại vẫn nhớ được kích cỡ của tất cả người mẫu.</p>
+<p>Khả năng tính nhẩm cũng tăng lên. Cậu xếp loại các người mẫu theo kích cỡ, quá trình tính toán diễn ra rất nhanh.</p>
+<p>Chỉ riêng hai khả năng này tăng lên thôi đã đủ kinh người. Trong cuộc đời mô phỏng đầu tiên, cậu đỗ Đại học Waseda. Nếu bây giờ đi lại con đường ấy, cậu nhất định có thể đỗ Đại học Misaki.</p>
+<p>Có nên đi con đường đại học không nhỉ? Cậu chợt nghĩ tới kế hoạch tương lai. Hiện giờ, bản kế hoạch vẫn còn trắng trơn.</p>
+<p>Đi bước nào hay bước nấy vậy, bây giờ chưa vội.</p>
+<p>Cậu mở bảng trình mô phỏng, tiếp tục đọc những dòng chữ trên đó.</p>
+<p>【Quý khách đã hoàn thành một cuộc đời hạnh phúc (Điểm số ≥ 80)】</p>
+<p>【Quý khách nhận được một cơ hội Mô phỏng tự do】</p>
+<p>【Quý khách nhận được một cơ hội Trích xuất kỹ năng】</p>
+<p>Trên trình mô phỏng xuất hiện hai phần thưởng mới.</p>
+<p>Mô phỏng tự do thì khỏi phải nói. Trong cuộc đời mô phỏng, lần lựa chọn nào cũng có nó. Nó tự xưng có thể đưa Minami Yuuki vào trong cảnh tượng, chân thực cảm nhận mọi thứ trong cảnh ấy, nhưng phải tiêu tốn năm lượt mô phỏng mới dùng được.</p>
+<p>Minami Yuuki xoa cằm.</p>
+<p>Cậu nhớ lần mô phỏng trước, cậu đã nhận được quyền sử dụng chức năng Mô phỏng tự do ở bất kỳ thời điểm nào.</p>
+<p>"Nghĩa là mình có thể dùng Mô phỏng tự do này ở một cảnh nào đó sau khi cưới, đích thân trải nghiệm một đêm?"</p>
+<p>Phần thưởng này đúng là tuyệt vời quá đi!</p>
+<p>Để dành lần sau dùng.</p>
+<p>Minami Yuuki dời mắt khỏi Mô phỏng tự do, nhìn sang phần thưởng mới thứ hai: Trích xuất kỹ năng.</p>
+<p>Đây là cái gì?</p>
+<p>Cậu nhấn thử một cái.</p>
+<p>【Quý khách có muốn sử dụng cơ hội Trích xuất kỹ năng không?】</p>
+<p>【Quý khách có thể chọn một cuộc đời mô phỏng, trích xuất toàn bộ kinh nghiệm trong lĩnh vực sở trường của cuộc đời mô phỏng đó】</p>
+<p>Mô phỏng tự do đã khiến Minami Yuuki mừng rỡ lắm rồi, Trích xuất kỹ năng còn hơn một bậc.</p>
+<p>Mô phỏng tự do chỉ sướng nhất thời, Trích xuất kỹ năng thì sướng cả đời! Đó là kinh nghiệm của cả một đời người đấy!</p>
+<p>Nếu trong cuộc đời mô phỏng cậu chọn con đường học thuật, trở thành học giả, rồi dùng Trích xuất kỹ năng, cậu sẽ có được toàn bộ tri thức, toàn bộ tài học trong lĩnh vực nghiên cứu của mình!</p>
+<p>Trong cuộc đời mô phỏng cậu học được gì, cậu sẽ có được thứ đó!</p>
+<p>Thứ tốt thế này đương nhiên phải dùng ngay. Để mình nghĩ xem, trong bốn lần mô phỏng, mình đã học được những gì.</p>
+<p>Lần mô phỏng thứ nhất, tốt nghiệp là kết thúc, suốt ngày học hành, chắc là nhận được trọn bộ kiến thức cấp ba.</p>
+<p>Lần mô phỏng thứ hai, cũng tốt nghiệp là kết thúc, suốt ngày chạy bộ, chắc là nhận được kiến thức điền kinh chuyên nghiệp.</p>
+<p>Lần mô phỏng thứ ba, nửa đời đầu cùng Asano Nao mặn nồng chẳng biết ngượng, nửa đời sau <span class="tip" tabindex="0" role="button" data-tip="(下海) Cách nói ở Trung Quốc chỉ việc bỏ công việc ổn định để ra kinh doanh." data-n="1">xuống biển làm ăn</span>, chắc là nhận được chút kiến thức kinh doanh.</p>
+<p>Lần mô phỏng thứ tư, cả một đời đều mặn nồng chẳng biết ngượng, chắc là nhận được trọn bộ tư thế với Asano Nao.</p>
+<p>"…"</p>
+<p>Mình đã làm cái gì thế này!</p>
+<p>Minami Yuuki ôm mặt, đau lòng nhức óc.</p>
+<p>Minami Yuuki ơi là Minami Yuuki, sao mày có thể không chịu tiến thủ như vậy, chỉ biết ăn no chờ chết như vậy! Với tài hoa của mày, sao mày có thể nằm thẳng tới mức này!</p>
+<p>Trong bốn cuộc đời mô phỏng, thứ duy nhất trông có vẻ hữu dụng là kiến thức kinh doanh ở kiếp thứ ba. Nhưng bây giờ cậu mới mười sáu tuổi, chẳng lẽ giờ bỏ học đi làm ăn? Căn bản không dùng tới được!</p>
+<p>Lúc nãy thấy trình mô phỏng nhận xét "bạn chưa thể thỏa chí tung hoành, đó là nỗi hận của bạn, là sự áy náy của cô ấy", Minami Yuuki chẳng mảy may xúc động. Dù sao hoài bão lớn nhất của cậu chính là thoải mái ăn no chờ chết, mà điều đó đã được thực hiện trong cuộc đời mô phỏng. Tới giờ cậu mới hiểu được nỗi khổ tâm của trình mô phỏng!</p>
+<p>May mà vẫn còn một lượt mô phỏng.</p>
+<p>Minami Yuuki nhanh tay bấm "Không", không dùng cơ hội Trích xuất kỹ năng, để dành sau này.</p>
+<p>Lượt mô phỏng cuối cùng không được lãng phí. Minami Yuuki suy nghĩ kỹ càng, nghĩ xem đời này nên làm gì.</p>
+<p>Giá mà có thêm nhiều lượt mô phỏng thì tốt.</p>
+<p>Cậu nghĩ tới em gái, bấm số gọi đi.</p>
+<p>"Kokoa à, hạc giấy gấp tới đâu rồi? Tối qua gửi đi chưa?" Cậu hỏi thẳng.</p>
+<p>"Buổi tối sao mà ra ngoài gửi được! Anh giao hàng vừa mới đóng gói mang đi rồi đấy!" Giọng Minami Kokoa rất dữ.</p>
+<p>Không phải kiểu dữ như sư tử trên thảo nguyên vồ con hươu sao, máu thịt be bét, mà là kiểu dữ như mèo con trong ổ vồ lấy cánh tay chủ, làm nũng lăn lộn.</p>
+<p>Giọng nói ấy chẳng những không đáng sợ, còn đem lại cho người ta một khoái cảm khác lạ.</p>
+<p>Có lẽ đây chính là tâm lý của mấy tên biến thái thích bị người khác mắng? Minami Yuuki như ngộ ra điều gì.</p>
+<p>"Alo? Sao không nói gì thế? Tiền giấy gấp với tiền ship phải hoàn lại cho em, còn cả tiền nước uống để em tỉnh táo gấp hạc cho anh buổi tối nữa, đều phải trả em hết! Tổng cộng năm nghìn yên!"</p>
+<p>Lời em gái khiến Minami Yuuki giật thót, cậu nghĩ tới chiếc ví rỗng tuếch của mình. Năm nghìn yên chắc chắn là con số nói bừa, nhưng dù chỉ một nghìn yên cậu cũng chẳng có.</p>
+<p>Chỉ còn cách kéo dài thời gian thôi.</p>
+<p>Cậu nói chậm lại: "Vì lâu lắm rồi không được nghe giọng Kokoa, anh hơi nhớ."</p>
+<p>"Ơ?"</p>
+<p>Đầu dây bên kia sững lại, rất lâu sau mới có tiếng: "Chẳng phải hôm qua mới gọi điện sao?"</p>
+<p>Vẻ dữ dằn trong giọng nói biến mất, giọng em gái trở nên dịu dàng, pha chút thẹn thùng.</p>
+<p>"Một ngày cũng đã là lâu lắm rồi mà. Không biết bao giờ mới nhận được hạc giấy của Kokoa đây. Bên Misaki này tuy phồn hoa, nhưng không có người nhà bên cạnh thì vẫn thấy hơi cô đơn. Có hạc giấy ở bên, có lẽ sẽ đỡ hơn một chút."</p>
+<p>"…Anh đợi chút, em đi gọi anh giao hàng ngay, đổi sang gửi <span class="tip" tabindex="0" role="button" data-tip="(宅急便) Dịch vụ chuyển phát tận nhà nổi tiếng ở Nhật, nhanh hơn chuyển phát thường." data-n="2">Takkyubin</span>!"</p>
+<p>Điện thoại cúp máy. Em gái không những không nhắc tới chuyện tiền nong, còn nâng cấp cả dịch vụ chuyển phát.</p>
+<p>Gửi Takkyubin thì khoảng ba ngày là từ tỉnh Ino tới được Misaki.</p>
+<p>Không biết chỗ hạc giấy ấy có quy đổi được thành lượt mô phỏng không.</p>
+<p>Đợi ba ngày vậy. Ngoài phía Kokoa ra, phía Asano Nao cũng có thể trông đợi một chút, tìm một cái cớ để bà chị ru rú trong nhà này tặng cậu một món quà có tâm.</p>
+<p>Còn bây giờ, tiếp tục mô phỏng!</p>
+<p>Không nghĩ xem cuộc đời mô phỏng nên làm gì nữa, giao cho bản thân trong cuộc đời mô phỏng suy nghĩ!</p>
+<p>【Có tải cuộc đời mô phỏng đã trải qua hay không】</p>
+<p>Không!</p>
+<p>Bắt đầu lại!</p>
+<p>Tình hình hôm nay đã khác hôm qua, cậu đã trở thành bạn của Asano Nao, phát triển được một tình bạn sâu đậm!</p>
+<p>Điều này sẽ mang tới thay đổi gì cho cuộc đời mô phỏng?</p>
+<p>Cậu có chút mong chờ.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-013.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-015.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>xuống biển làm ăn</b>: (下海) Cách nói ở Trung Quốc chỉ việc bỏ công việc ổn định để ra kinh doanh.</li>
+    <li id="n2"><b>Takkyubin</b>: (宅急便) Dịch vụ chuyển phát tận nhà nổi tiếng ở Nhật, nhanh hơn chuyển phát thường.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-014";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (true) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

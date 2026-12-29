@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 258: Kokoa được cho phép · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 258: Kokoa được cho phép</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Minami Yuuki đọc tin nhắn của em gái hai lượt, phân tích ngụ ý đằng sau câu hỏi ấy.</p>
+<p>Thường thì hỏi người ta đã có kế hoạch gì chưa tức là muốn chen thêm một kế hoạch vào lịch người ta. Cậu chẳng muốn nghe theo sự sắp đặt của em gái.</p>
+<p>「Yuuki: Có hẹn rồi, mấy chị rủ anh sang nhà chơi.」</p>
+<p>「Kokoa: Cấm đi!」</p>
+<p>「Yuuki: Cứ đi đấy!」</p>
+<p>「Kokoa: Em mách mẹ bây giờ!」</p>
+<p>Lại chiêu này! Minami Yuuki tặc lưỡi.</p>
+<p>「Yuuki: Có chuyện gì?」</p>
+<p>「Kokoa: Mẹ hỏi cuối tuần anh có về nhà không.」</p>
+<p>Thì ra bố mẹ nhớ cậu.</p>
+<p>Minami Yuuki nhớ lại những đời mô phỏng. Chẳng lần nào nhắc đến cuộc trò chuyện hôm nay, xem chừng chẳng phải sự kiện quan trọng gì.</p>
+<p>Cậu lại nghĩ tới bố mẹ kiếp này. Bố tên Minami Ryouta, mẹ tên Minami Haruna, đều là những ông bố bà mẹ bình thường, những người thân chu đáo. Trong các đời mô phỏng, hai người cũng có không ít đất diễn.</p>
+<p>Gọi cậu về nhà chắc là ý mẹ. Có điều bố tuy ngoài miệng chẳng nói, trong lòng hẳn cũng nhớ cậu lắm.</p>
+<p>Có về không đây? Cậu chần chừ.</p>
+<p>Có tàu cao tốc chạy thẳng về quê. Cậu chỉ cần xếp quần áo đủ mặc một ngày, lên tàu, ngồi bên ô cửa kính in bóng đồng quê nghịch điện thoại bốn tiếng, hoặc chợp mắt một giấc ngắn, là được thấy lại cảnh sắc quê nhà, thấy gương mặt bố mẹ và em gái.</p>
+<p>Qua bao nhiêu đời mô phỏng, cậu cũng khiến bố mẹ và em gái lao đao chẳng ít.</p>
+<p>Cậu quyết rồi.</p>
+<p>「Yuuki: Tuần sau anh về.」</p>
+<p>「Kokoa: Tuyết nữ kinh hoàng.jpg」</p>
+<p>Kokoa chẳng ngờ ông anh từng tuyên bố sẽ ở Misaki cả đời, vĩnh biệt cái thành phố bé tí tồi tàn quê mình, thế mà lại chịu nghe lời cô, nhận lời về thật!</p>
+<p>Chẳng lẽ trải qua cảnh bách quỷ dạ hành ở Misaki rồi, anh hai rốt cuộc đã tỉnh ngộ, biết quê nhà mới là chốn bồng lai dưới trần gian?</p>
+<p>Kokoa phác họa chân dung anh hai trong đầu. Chẳng ai chăm sóc, mặt mày hốc hác. Chẳng kết được bạn, ngày ngày chỉ biết vùi đầu lên mạng, tinh thần tiều tụy. Giấc mơ Misaki tan vỡ, cả người chìm trong hoang mang.</p>
+<p>Trong tình cảnh ấy, chỉ cần cô tỏ ra quan tâm đôi chút, anh hai sẽ bám lấy cô như bám lấy cọng rơm cứu mạng, mặc cô sắp đặt.</p>
+<p>Cô lại giới thiệu bạn thân cho anh hai, thế là cả đời anh hai nằm gọn trong tay cô!</p>
+<p>Cô nén niềm vui trong lòng, quyết tiến từng bước vững chắc, bắt đầu từ việc quan tâm anh trước.</p>
+<p>Cô gõ mấy chữ, rồi xóa sạch.</p>
+<p>Mấy dòng chữ lạnh tanh này an ủi sao nổi trái tim tan nát của anh hai?</p>
+<p>Cô nhấn nút ghi âm.</p>
+<p>「Kokoa: "Anh hai có hành lý gì phải dọn đâu, cầm hai bộ quần áo, mai về nhà luôn đi mà, em với mẹ ra ga đón anh."」</p>
+<p>Cô dốc hết sức thốt ra câu ấy bằng giọng dịu dàng nhất mình có, bấm gửi.</p>
+<p>Minami Yuuki trả lời rất nhanh. Vừa liếc qua nội dung, cô đã thở gấp, tim đập thình thịch, hai má đỏ bừng.</p>
+<p>「Yuuki: Tuần này bạn gái anh bận.」</p>
+<p>Đồ anh hai khốn kiếp! Thì ra về nhà để khoe bạn gái!</p>
+<p>「Thông báo hệ thống: Kokoa đã thu hồi một tin nhắn」</p>
+<p>「Yuuki: Em thu hồi tin nhắn thoại làm gì?」</p>
+<p>「Kokoa: Anh hai không xứng!」</p>
+<p>「Yuuki: ?」</p>
+<p>「Kokoa: Mẹ bảo tối thứ Sáu tuần sau hai người về luôn đấy!」</p>
+<p>Kokoa úp chiếc điện thoại màu hồng xuống bàn. Cô mím môi, chau mày, trừng mắt nhìn chiếc điện thoại kiểu nữ vốn là vật cưng của mình.</p>
+<p>Cô lại nhìn sang bên bàn học. Trong chiếc hộp đựng giày nho nhỏ xếp đầy hạc giấy đủ màu. Cô vốn định nếu anh hai chẳng chịu về, sẽ dùng đám hạc giấy anh hai vẫn đòi bấy lâu để dụ anh.</p>
+<p>Ai ngờ anh hai lại nhận lời nhanh thế. Thà anh hai chẳng nhận lời, cô cũng chẳng muốn nghe tin anh có bạn gái.</p>
+<p>Cô bạn gái kia chắc là người Misaki nhỉ? Nếu hai người tiến triển thuận lợi, anh hai nhất định sẽ ở lại Misaki.</p>
+<p>Cô lại nghĩ, rõ ràng tháng trước lúc đòi hạc giấy còn bảo mình lẻ loi một thân một mình, tháng này đã dẫn bạn gái về nhà rồi! Đây là tốc độ của thành phố lớn đấy à!</p>
+<p>Có điều yêu nhanh, chắc chắn chia tay cũng nhanh. Huống hồ ở nhà còn có bố, trùm cuối sờ sờ ra đấy.</p>
+<p>Có một chuyện anh hai chẳng biết, cô lại biết rõ mồn một. Nửa năm trước, cô nấp sau cửa chực dọa anh hai, tình cờ nghe được cuộc điện thoại của bố. Bố đang âm mưu với bạn thân ghép đôi con hai nhà.</p>
+<p>Chỉ là thái độ của bố trong điện thoại chẳng lấy gì làm kiên quyết. Giọng điệu ấy hệt như lúc cô hẹn bạn hôm nào đi chơi. Cái "hôm nào" ấy có thể thành thật, cũng có thể chỉ là lời khách sáo.</p>
+<p>Nếu bạn gái anh hai khá khẩm một chút, có lẽ bố sẽ chẳng phản đối.</p>
+<p>Nghĩ đến đây, Kokoa lấy trên giá sách xuống một con búp bê, chắp tay khấn vái.</p>
+<p>Con búp bê này trong mặc đạo bào, ngoài khoác cà sa. Hễ có việc cần thần Phật giúp đỡ, cô lại vái nó mấy vái.</p>
+<p>Nhắm mắt lại, cô nói ra ước nguyện.</p>
+<p>Mong bạn gái anh hai tệ hại hết sức… Ưm, để một đứa con gái tệ hại chà đạp anh hai thì tức lắm, thôi khỏi tệ hại hết sức, tệ chút xíu là được rồi…</p>
+<p>Chẳng hạn… một đứa u ám chỉ thích ru rú trong nhà, ngày ngày ngồi lì chơi game xem anime, chẳng đi đâu cả. Hay một cô gái ốm yếu chẳng sống được bao lâu nữa. Hoặc là học sinh tiểu học, cho bố đánh gãy chân anh hai. Còn không thì một đứa chỉ định chơi đùa với anh hai, chẳng có tí tình cảm nào với anh…</p>
+<p>Cô nghĩ liền một hơi ra bao nhiêu hạng người, ban đầu còn là khiếm khuyết về thể chất và tính cách, về sau thêm cả yếu tố phạm pháp hình sự vào.</p>
+<p>Cô tưởng tượng người phụ nữ anh hai dẫn về thật ra là một kẻ giết người hàng loạt mắc chứng rối loạn nhân cách chống đối xã hội, hẹn hò với anh hai chỉ để che giấu khiếm khuyết nhân cách của mình. Bố kịp thời phát hiện tội ác của ả, tóm cổ giải thẳng về đồn.</p>
+<p>Bố thăng chức tăng lương, anh hai trở lại độc thân, đáng mừng đáng mừng!</p>
+<p>Ước chừng đã nghĩ ra hai ba chục kiểu, lòng cô yên hơn đôi chút. Ngần ấy chắc đủ cho thần linh lựa chọn rồi.</p>
+<p>Cô vỗ vỗ đầu búp bê, giục nó mau thực hiện nguyện vọng của mình, bằng không cô sẽ lột sạch quần áo nó, nhốt chung với heo bông.</p>
+<p>Một lát sau, cô lại thấy chưa chắc ăn. Búp bê chỉ mặc đạo bào và cà sa, e rằng thần lực vẫn hơi kém.</p>
+<p>Cô ra khỏi phòng, đi đến trước cửa phòng bên cạnh. Đây là phòng ngủ của Yuuki. Trước khi đi, Yuuki đã khóa phòng mình, mang theo cả ba chiếc chìa khóa gốc. Cậu chẳng hay Kokoa còn một chiếc chìa đã ra tiệm đánh thêm.</p>
+<p>Mở cửa phòng anh hai, cô tìm đúng ngăn kéo, mở ra lấy một cây thánh giá.</p>
+<p>Nghĩ một lát, cô lại lấy thêm một cây pháp trượng đầu lâu.</p>
+<p>Thánh giá đeo lên cổ búp bê, Chúa Giê-su áp sát lớp vải cà sa vàng óng. Cây pháp trượng đầu lâu hơi bé so với búp bê, nắm trong tay nó trông như đũa phép của mấy cô bé phù thủy.</p>
+<p>Kokoa quỳ trên ghế, mặc kệ tạo hình quái dị của búp bê. Giờ cô cần công hiệu, đẹp xấu tính sau. Búp bê dung hợp bốn giáo phái, sức mạnh tăng gấp đôi so với trước!</p>
+<p>Cô vỗ tay hai cái, nhắm mắt cúi đầu, khấn lại một lượt những điều vừa ước.</p>
+<p>Lúc bước xuống ghế, lòng cô về cơ bản đã bình yên trở lại.</p>
+<p>"Kokoa, xuống ăn cơm!"</p>
+<p>Giọng mẹ vọng từ dưới lầu lên. Cô gái dạ một tiếng, chạy nhanh xuống cầu thang. Còn ba bậc cuối, cô nhảy phắt xuống, dang thẳng hai tay, tiếp đất vững vàng như một nữ vận động viên thể dục dụng cụ vừa thực hiện xong cả chuỗi động tác đẹp mắt.</p>
+<p>"Cẩn thận chút đi, lớn tướng rồi còn hấp ta hấp tấp, học anh con ấy." Minami Haruna mắng con gái.</p>
+<p>"Anh hai cũng hấp ta hấp tấp mà! Hồi trước anh ấy đi đứng chậm rì là vì xem hoạt hình rồi bắt chước ông vua trong ấy đấy!" Kokoa cãi.</p>
+<p>"Thế à?" Minami Haruna ngạc nhiên.</p>
+<p>"Không tin mẹ hỏi bố đi, bố cũng nghe anh hai lẩm bẩm cái gì mà vương quốc, kỵ sĩ, goblin đấy nhỉ!"</p>
+<p>Minami Ryouta đang xem ti vi trên sô pha bật cười, "Trẻ con mười mấy tuổi, bình thường mà."</p>
+<p>Gần đây công việc Minami Ryouta nhàn hạ, tâm trạng ông rất khá. Mọi khi bố vui con gái cũng vui lây, giờ Kokoa chỉ thấy ông chướng mắt.</p>
+<p>Nghĩ đến mình vất vả cầu nguyện, còn bố cứ việc ngồi mát ăn bát vàng, tâm trạng Kokoa lập tức xấu đi.</p>
+<p>Cô bảo, "Con trai bố còn kiếm được một cô bạn gái ở Misaki đấy! Thế cũng bình thường luôn nhỉ?"</p>
+<p>Lời vừa thốt ra, Minami Haruna và Minami Ryouta đều giật nảy mình.</p>
+<p>Minami Ryouta hết giữ nổi bình tĩnh, tới bên con gái, nghe vợ hỏi con gái đầu đuôi câu chuyện.</p>
+<p>Lúc ấy Kokoa mải giận, quên bẵng chuyện hỏi thăm tin tức cô bạn gái. Giờ cô chẳng muốn nhắn thêm cho Yuuki câu nào. Cô vẫn còn giận.</p>
+<p>Hỏi gì cô cũng chẳng biết, càng khiến Minami Haruna và Minami Ryouta rối ruột rối gan.</p>
+<p>Minami Ryouta lẩm bẩm, đến tuổi này có bạn gái cũng bình thường, cố tự trấn an mình. Nếu ông thật sự yên tâm, đâu cần nói ra câu ấy.</p>
+<p>Ăn tối xong, chịu hết nổi nỗi thấp thỏm trong lòng, ông nhìn sang con gái.</p>
+<p>"Kokoa này, mai con có muốn đi Misaki chơi một chuyến không?" Minami Ryouta dịu giọng hỏi, vẻ mặt hiền từ.</p>
+<p>Bàn tính trong bụng ông gảy lách cách, Kokoa nghe rõ mồn một.</p>
+<p>Đi Misaki chơi là giả, làm đặc vụ đi dò la tin tức mới là thật!</p>
+<p>"Anh hai bảo tuần sau dẫn bạn gái về nhà rồi mà." Kokoa chẳng hiểu bố sốt ruột làm gì. Đằng nào còn một tuần nữa người đã về tận nhà, giờ dò la gì nữa?</p>
+<p>"Bây giờ là bây giờ, một tuần nữa tình hình lại khác." Làm việc ở đồn cảnh sát, Minami Ryouta hiểu rõ tầm quan trọng của thời gian.</p>
+<p>Trong bao nhiêu vụ án liên quan đến trẻ vị thành niên, chính vì phụ huynh quá đủng đỉnh nên lỡ mất cơ hội uốn nắn con. Đợi họ tỉnh ra thì sai lầm lớn đã đúc thành.</p>
+<p>"Mẹ gọi điện cho Yuuki, bảo anh chơi với con trọn một ngày." Minami Haruna biết con út thích bám anh, bèn vận dụng quyền uy của mình hứa cho con một món hời.</p>
+<p>"Vâng!" Kokoa nhận lời ngay.</p>
+<p>Thật ra vừa đáp lời bố xong Kokoa đã hối hận. Cô muốn đến Misaki lắm, muốn thăm anh hai, xem ảnh mình và mấy con hạc giấy của mình.</p>
+<p>Đang phân vân có nên rút lại lời vừa nói không, nào ngờ mẹ còn đưa ra điều kiện hấp dẫn hơn!</p>
+<p>Cô nghĩ một lát, lại bảo, "Giờ mẹ đừng nói vội, mai con đến tìm anh hai rồi mẹ hẵng nói."</p>
+<p>Cô gái quyết định mở cuộc tập kích bất ngờ, chẳng để anh hai có cơ hội chuẩn bị. Cô phải xem thật kỹ dưới gầm giường và trên tủ đầu giường anh hai mới được.</p>
+<p>"Được, bố gửi địa chỉ căn hộ của anh cho con." Minami Ryouta nói.</p>
+<p>Tập kích bất ngờ đúng ý ông quá. Điều tra thì phải đánh lúc đối phương chưa phòng bị mới thu được chứng cứ quan trọng.</p>
+<p>Ông nghĩ một lát, lại bảo, "Con tới nơi cũng khỏi báo cho anh. Bố gọi điện cho quản lý chung cư, con lấy chìa khóa vào thẳng luôn."</p>
+<p>Kokoa thấy hạnh phúc sao đến bất ngờ thế. Chỉ qua mấy câu nói, cô đã có quyền đi tìm anh hai, quyền bắt anh hai chơi với mình, quyền đột kích phòng anh hai.</p>
+<p>"YES, SIR!" Cô giơ tay chào, lòng hân hoan.</p>
+<p>"Làm thế có hơi quá không?" Minami Haruna ngần ngại nhìn chồng. Bà sợ con cả phật ý. Bọn trẻ mới lớn rất coi trọng không gian riêng của mình, chẳng chịu để người khác xâm phạm.</p>
+<p>"Anh em chúng nó thì chẳng sao, cùng lắm Kokoa bị mắng một trận. Chứ mình mà vào, có khi cãi nhau dài dài đấy."</p>
+<p>Minami Ryouta cười ha hả, nhìn Kokoa, "Đội viên Kokoa, đồng chí đã sẵn sàng hy sinh vì vụ án chưa?"</p>
+<p>"Không thành vấn đề!" Kokoa chẳng bận tâm chút nào.</p>
+<p>Hồi ở nhà, cô cũng bị Yuuki mắng bao lần vì tùy tiện vào phòng cậu rồi.</p>
+<p>"Thế thì mau đi ngủ, sáng mai hành động! Giải tán!" Minami Ryouta phất tay.</p>
+<p>Kokoa đặt đũa xuống, nhảy khỏi ghế, chạy vù lên lầu.</p>
+<p>"Quay lại đây, ăn hết cơm đã!" Minami Haruna đuổi theo lên lầu.</p>
+<p>…</p>
+<p>Lúc này Minami Yuuki đang nằm trên giường, vẫn mải nghĩ xem tuần sau nên dẫn ai về quê.</p>
+<p>Chắc chắn chẳng thể dẫn tất cả về. Bố mẹ sẽ khiếp vía, nhà cũng chẳng đủ chỗ ở.</p>
+<p>Trong đời mô phỏng trước, cậu dám dẫn một lượt Nao, Yuuko, Reina, Mizuki và Kazumi về nhà là vì khi ấy cậu đã công thành danh toại, có quyền tự quyết.</p>
+<p>Giờ cậu vẫn là thiếu niên chưa thành niên sống nhờ bố mẹ nuôi.</p>
+<p>Trước cứ dẫn từng người một về, cho bố mẹ chuẩn bị tinh thần dần vậy.</p>
+<p>Nghĩ tới đời mô phỏng trước, Minami Yuuki lướt ngón tay, chạm vào Trình Mô Phỏng Tình Yêu.</p>
+<p>Từ sau lượt mô phỏng tự do, cậu chẳng ngó ngàng gì đến Trình Mô Phỏng nữa.</p>
+<p>Vẫn còn vài phần thưởng để đọng trong Trình Mô Phỏng, cậu chưa nhận. Đáng kể nhất là những mảnh ký ức được thưởng cho cuộc đời viên mãn lần trước.</p>
+<p>Nhận thử xem sao nhỉ?</p>
+<p>Minami Yuuki bất giác chùn bước, hệt như trai gái chia tay rồi, đi gần tới nơi từng hẹn hò trong ký ức đều chọn đường vòng.</p>
+<p>Đã quyết chia tay thì phải tránh xa hết thảy những gì gợi mình nhớ đến đối phương.</p>
+<p>Hiểu ra vì sao mình chùn bước, cậu bất giác bật cười. Cậu tự giễu, kiếp trước mình làm gì có cái vẻ thuần tình thế này. Mấy chỗ hẹn hò trong trường đại học, chỗ nào chẳng lưu giữ kỷ niệm đẹp giữa cậu với dăm cô bạn gái.</p>
+<p>Cậu bấm nhận.</p>
+<p>Mấy mảnh ký ức thôi mà, sao lại chẳng nhận? Nhận lấy những mảnh ký ức này, biết thêm ít chuyện tương lai, cậu lại có thêm vốn liếng để lòe Ichinose Shiori.</p>
+<p>【Đã phát các mảnh ký ức】</p>
+<p>Nhắm mắt lại, cậu cẩn thận giở xem thông tin trong từng mảnh ký ức. Lần này nhiều hơn lần trước hẳn, có chuyện thường ngày, có chuyện vẽ tranh, còn có cả… cái chết.</p>
+<p>Minami Yuuki mở bừng mắt, cau chặt mày. Từ sau vụ Nao, Yuuko và Reina bài xích lẫn nhau, đây là lần đầu cậu thấy chuyện khó giải quyết đến thế.</p>
+<p>Đồng thời, cậu cũng nhận ra hai điều.</p>
+<p>Thứ nhất, những mảnh ký ức Trình Mô Phỏng ban thưởng chẳng riêng gì của đời mô phỏng vừa trải qua, còn có cả ký ức từ những đời mô phỏng khác.</p>
+<p>Thứ hai, cái Trình Mô Phỏng này quả nhiên vẫn luôn dắt mũi cậu.</p>
+<p>Trong những mảnh ký ức ấy có một mảnh thuộc đời mô phỏng với Mizuki, một mảnh ký ức về cái chết.</p>
+<p>Lần mô phỏng ấy, cậu dọn khỏi căn hộ, thuê một căn biệt thự gần nhà Asano, rồi cuộc mô phỏng đột ngột chấm dứt.</p>
+<p>Lúc ấy cậu đoán có lẽ mình đột tử. Chỉ có cái chết mới khiến mô phỏng kết thúc đường đột đến thế. Phỏng đoán ấy ít nhiều dựa vào trí tưởng tượng.</p>
+<p>Sau đó mô phỏng bao nhiêu lần, sự kiện này chẳng xảy ra thêm lần nào, cậu bèn bỏ qua. Bất kể lần ấy rốt cuộc đã xảy ra chuyện gì, chỉ cần cậu không thuê căn biệt thự kia là bình an vô sự.</p>
+<p>Giờ đây, cậu đã nhận được ký ức ngày hôm ấy.</p>
+<p>Quả thật cậu đã chết, hơn nữa còn bị người ta giết.</p>
+<p>Trong nhà tối đen, cậu chẳng nhìn rõ mặt đối phương, song qua đường nét vóc người có thể khẳng định, đối phương là phụ nữ.</p>
+<p>Một người phụ nữ chỉ thấp hơn cậu đôi chút.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-257.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-259.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-258";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (true) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
