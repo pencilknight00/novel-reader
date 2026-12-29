@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 211: Cách ngủ chung không ổn cho lắm · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 211</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 211: Cách ngủ chung không ổn cho lắm</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Nhắn LINE với Komori Ai xong, Asagiri Mizuki nằm trên giường, nhìn đăm đăm trần nhà xanh nhạt, hơi mệt.</p>
+<p>Komori Ai là một cô bé giàu tình cảm, chính vì điểm ấy mà cô chọn cô bé. Cô bé vừa là bộ đồ ngụy trang của cô, vừa là kho dữ liệu để cô hoàn thiện chương trình mô phỏng tình cảm của mình.</p>
+<p>Giờ đây, cô lại bắt đầu ngờ vực, chẳng biết mình chọn có đúng không.</p>
+<p>Komori Ai trong sáng quá, trong sáng hơn hết thảy những người "bạn" cô từng qua lại, hơn hết thảy những kho dữ liệu cô từng quan sát. Những ác ý và tội lỗi cô thường thấy ở những người bạn khác, đến Komori Ai chỉ còn chút ranh mãnh ngây thơ của thiếu nữ.</p>
+<p>Ở bên những cô bạn khác, Asagiri Mizuki có thể nghĩ thế này — "Hóa ra tình cảm của họ cũng có phần giả dối, hóa ra xét cho cùng mình với họ cũng chẳng khác gì nhau."</p>
+<p>Nhưng ở Komori Ai, có cố mấy cô cũng chẳng tìm được bằng chứng như thế. Ví ác ý và tội lỗi như đầm lầy, thì trên người Komori Ai, cô chỉ tìm thấy chút nước đọng nông choèn trên mặt đường sau cơn mưa hạ, một vũng nước xinh đẹp in bóng trời xanh mây trắng.</p>
+<p>Đôi lúc Asagiri Mizuki ác ý nghĩ, có lẽ tại Komori Ai ngốc quá, ngốc đến nỗi những tội lỗi vẫn sinh sôi nơi tình cảm rối ren cũng chẳng nảy mầm nổi.</p>
+<p>Mỗi lần nghĩ thế, lòng cô lại dấy lên nỗi ghen tị, trong đầu lại nảy ra những ý nghĩ tội lỗi, mưu tính chuyện xấu. Cô biết thật ra Komori Ai thích Minami Yuuki, cô muốn ôm Minami Yuuki vào lòng, ngắm Komori Ai gượng cười chúc phúc cho mình.</p>
+<p>Chút ghen tị nhàn nhạt ấy khiến cô bất an, cô chẳng biết mình đang mô phỏng thứ tình cảm gọi là ghen tị, hay trong lòng thật sự ghen tị.</p>
+<p>Nhưng có một điều cô dám chắc, có Komori Ai bên cạnh, cô thấy không thoải mái.</p>
+<p>Chỉ ghen tị thôi thì chẳng có gì, cô vẫn hay ghen tị, nhưng ngoài ghen tị ra, Komori Ai còn thường đem đến cho cô một cảm giác khác. Cô chẳng phân biệt nổi đấy là gì, cô nghĩ, có lẽ cũng là một kiểu chán ghét, bởi lần nào theo sau cảm giác ấy cũng là nỗi sợ hãi và ý muốn gạt bỏ.</p>
+<p>Cô sợ, cô muốn gạt bỏ chính cảm giác ấy.</p>
+<p>Cô nghĩ, có lẽ nên tìm cách rời xa Komori Ai. Bố đã làm việc ổn định ở Misaki gần ba năm rồi, có khi sắp được điều đi nơi khác. Có điều, cô đã lên cấp ba, bố mẹ có thể sẽ nghĩ đến việc học của cô mà để cô ở lại Misaki.</p>
+<p>Cứ quan sát thêm một dạo đã, quen được với Komori Ai thì ở lại Misaki, chẳng quen được thì nghĩ cách rời xa Komori Ai.</p>
+<p>Soạt —</p>
+<p>Cô kéo tấm rèm bên giường, ngăn thành phố dưới ánh trăng ngoài tầm mắt.</p>
+<p>Đèn tắt, cô nằm trong chăn. So với tiết trời mùa này, chăn hơi dày, ủ ấm quá.</p>
+<p>Cô thò chân ra ngoài chăn, người mát dần, cô nghĩ, chăn dày cũng chẳng sao.</p>
+<p>Nhắm mắt lại, bóng dáng Minami Yuuki chợt hiện lên trong đầu cô. Thiếu niên ấy có lẽ cũng có một tấm lòng như Komori Ai, lạ ở chỗ, đối diện với thiếu niên, cô chẳng hề thấy muốn đẩy cậu ra xa như với Komori Ai. Vì thân phận Komori Ai và Minami Yuuki khác nhau sao?</p>
+<p>Cô mơ mơ màng màng nghĩ một lát, tâm trí dần lắng xuống, cô chìm vào giấc mơ, mà lại như chẳng phải đang mơ.</p>
+<p>Nhìn chiếc ghế sofa hẹp dưới mình, Asagiri Mizuki ngơ ngác. Mơ à? Rõ ràng vừa rồi mình còn nằm trên giường, sao thoắt cái đã đến đây?</p>
+<p>Cô nhìn ra trước mặt, một màn ảnh khổng lồ đang sáng, hắt ánh sáng lờ mờ ra xung quanh, bốn bề là những bức tường chẳng rõ màu gì.</p>
+<p>Đây là... rạp chiếu phim?</p>
+<p>Cô nhìn vào giữa màn ảnh.</p>
+<p>【《Yuuki và Mizuki》】</p>
+<p>【Đạo diễn: Minami Yuuki, Asagiri Mizuki】</p>
+<p>【Diễn viên chính: Minami Yuuki, Asagiri Mizuki】</p>
+<p>【Điểm số: 90】</p>
+<p>Yuuki? Minami Yuuki?</p>
+<p>Dưới ánh mắt cô, những hàng chữ đen dần tan đi, hình ảnh hiện lên, âm thanh từ bốn phía vọng tới.</p>
+<p>Hình ảnh và âm thanh ấy như in thẳng vào đầu cô, phòng chiếu này dường như nằm ngay bên trong cơ thể cô, những gì đang chiếu trên màn ảnh dường như chính là ký ức của cô. Cả những cảm xúc trong đó cũng theo âm thanh và hình ảnh hiện lên trong lòng cô.</p>
+<p>Thú vị đấy, sau này mọi chuyện sẽ diễn ra thế này à? Hay là mình tưởng tượng ra nhỉ?</p>
+<p>Cô chống khuỷu tay lên tay vịn, bàn tay đỡ cằm, vừa xem vừa thầm bình phẩm.</p>
+<p>Đi chơi với Minami Yuuki và Komori Ai à, mấy chỗ này nhìn thôi đã thấy chán rồi, quả nhiên thiếu niên này là một tên <span class="tip" tabindex="0" role="button" data-tip="Cách gọi đùa của dân mê anime, game dành cho những người có cuộc sống ngoài đời phong phú, có bạn bè và người yêu." data-n="1">riajuu</span> hết sức bình thường.</p>
+<p>Ồ? Ba người đi chơi xong, hai người lại đến tiệm bánh? Sắp tỏ tình rồi à?</p>
+<p>...Sao có thể, làm thế nào cậu ta biết mình đang ngụy trang!</p>
+<p>May quá, hóa ra là muốn đàm phán, hẹn hò để làm lá chắn cho nhau à? Cũng hay đấy.</p>
+<p>Chà chà, cậu ta thân với ba người phụ nữ kia thế cơ à? Đúng là đồ trăng hoa!</p>
+<p>Ơ? Chẳng làm chuyện gì thân mật hơn với ba người kia sao? Để mình làm lá chắn, chẳng phải là để dẹp yên cuộc tranh giành giữa họ, biến quan hệ công khai thành lén lút, rồi lần lượt vụng trộm với từng người một à?</p>
+<p>Chỉ để giữ quan hệ bạn bè thôi sao? Thà có một tình bạn trong sáng còn hơn một mối tình chẳng vẹn toàn?</p>
+<p>Xì — thằng nhóc ngây thơ. Phải mình thì cứ nuôi mỗi người một nơi, rồi chia thời gian ra, một phần tư cho thú nhân, một phần tư cho người lùn, một phần tư cho tinh linh, còn một phần tư để dành tán tỉnh những người phụ nữ khác.</p>
+<p>Theo quan niệm của xã hội về đàn ông, có ba cô bạn thì tài cán gì, có ba gia đình mới là bằng chứng của thành đạt!</p>
+<p>Họ sẽ coi nhau như kẻ địch? Nhìn họ sống chung thân thiết thế kia, có tí dấu hiệu thù địch nào đâu. Bảo là thù địch, chẳng qua trước kia chưa thân nhau cho lắm thôi nhỉ?</p>
+<p>Khoan, tên này chẳng lẽ định làm thế thật?</p>
+<p>Asagiri Mizuki lấy tay gõ gõ trán, vận dụng kiến thức tích lũy được từ bao nhiêu sách truyện thiếu nhi không nên đọc, cùng kinh nghiệm quan sát trong đời sống, bắt đầu liên tưởng.</p>
+<p>Cô nhìn chằm chằm màn ảnh, phát hiện sự tình chẳng tiến triển như mình tưởng tượng.</p>
+<p>Ba cô gái đã thân như chị em, Minami Yuuki lại chẳng hề thừa cơ làm bừa.</p>
+<p>Chẳng lẽ cậu ta không đi theo con đường cô nghĩ?</p>
+<p>Trước hết để ba cô gái thành bạn chí cốt, sau đó mập mờ với cả ba. Thiếu niên đã có bạn gái, ba cô gái sẽ bớt kỳ vọng, sẽ nghĩ chỉ cần có được một phần tình cảm của cậu là tốt rồi. Đến lúc ấy, họ sẽ bớt ham muốn độc chiếm, dễ chấp nhận chuyện chia sẻ hơn, thêm tình bạn sâu đậm sẵn có, nhất định có thể cùng chung sống yên ổn thuận hòa bên thiếu niên. Thiếu niên chỉ việc vứt nốt công cụ là cô, Mizuki đây, là có ngay một gia đình bốn người viên mãn.</p>
+<p>Cách này chắc được chứ nhỉ?</p>
+<p>Asagiri Mizuki chẳng hiểu chuyện yêu đương, cách này là cô dựa vào kinh nghiệm tranh giành tình cảm trong mấy nhóm con gái, bắt chước nghĩ ra.</p>
+<p>Năm nhất cấp hai, cô đã dùng cách ấy khiến mẹ của bảy bạn cùng lớp đều coi mình là con gái chung của họ. Bố mẹ đẻ bận việc quá, cô bèn kiếm cho mình mấy bà mẹ mới.</p>
+<p>Được bảy bà mẹ chăm sóc sướng thì sướng thật, nhưng gây dựng tình cảm với bảy người, lại khiến họ chung sống hòa thuận với nhau, tốn của cô khối thời gian và sức lực. Xong xuôi, có dạo cô mệt lắm. Còn chưa kịp tận hưởng tình thương của bảy bà mẹ, bố đã được điều đến Misaki. Lúc chia tay, bảy bà mẹ khóc lóc thương tâm, còn cô chỉ thấy hơi phiền.</p>
+<p>Lúc cô lơ đãng chẳng chú ý đến màn ảnh, bộ phim cũng dừng lại. Cô thôi hồi tưởng, nhìn lên màn ảnh, phim lại chiếu tiếp.</p>
+<p>Ơ? Mình nhắc cậu ta rồi à? Bảo cậu ta cứ yên tâm qua lại với ba cô gái? Thế chẳng phải tự chuốc phiền vào thân sao? Sao mình lại làm thế?</p>
+<p>Cậu ta chẳng làm theo? Mình nhắc đến thế rồi vẫn chưa vỡ lẽ à?</p>
+<p>Cũng có thể là nghĩ ra rồi, nhưng chẳng muốn làm thế, dù sao cách này trông cũng giống thao túng tinh thần quá. Thiệt tình, quả nhiên cậu giống hệt Komori Ai.</p>
+<p>Asagiri Mizuki ngáp một cái, bắt đầu thấy chán.</p>
+<p>Cô muốn xem xung đột gay gắt hơn nữa, muốn thấy máu chảy thành sông, thế mà nhà Asano cứ mãi sóng yên biển lặng.</p>
+<p>Ghen tuông tranh giành không có, lén lút tư tình không có, tu la tràng không có, dao phay không có, đến chút đau thương tuổi thanh xuân cũng chẳng có nốt.</p>
+<p>Hệt như một quả xanh chua chát.</p>
+<p>Cô mong được xem lúc quả ấy thối rữa hơn.</p>
+<p>Mắt vẫn nhìn màn ảnh, hồn cô bắt đầu để tận đâu đâu. Cô nhớ lại những biến chuyển trong cảm xúc của Komori Ai hôm nay, dùng lý trí phân tích, viết thành chương trình có thể tự động phản ứng, cài vào lòng mình.</p>
+<p>Lòng cô dần bứt rứt. Ban đầu cô tưởng là vì mình muốn đẩy Komori Ai ra xa, nhưng khi cô thôi phân tích Komori Ai, chuyển sang phân tích những bạn học khác, nỗi bứt rứt ấy vẫn cứ tăng chứ chẳng giảm.</p>
+<p>Cô nhận ra nỗi bứt rứt ấy chẳng bắt nguồn từ lòng mình, mà đến từ bộ phim trước mắt.</p>
+<p>Bộ phim chỉ truyền đến những cảm giác khó nói thành lời, chẳng có suy nghĩ, chẳng có diễn biến nội tâm. Cô chẳng biết mình trong phim gặp phải chuyện gì, nhìn những gì diễn ra trên màn ảnh, rõ ràng có sóng gió gì đâu.</p>
+<p>Cô ngừng hết mọi suy nghĩ, chăm chú nhìn màn ảnh, lắng lòng cảm nhận những gì truyền đến.</p>
+<p>Ngoài một cảm giác chẳng rõ tên, còn có bất an, ngờ vực và sợ hãi.</p>
+<p>Cảm giác này giống hệt cảm giác Komori Ai đem đến cho cô. Quả không hổ là hai người giống nhau, thiếu niên này cũng khiến mình sinh lòng chán ghét sao?</p>
+<p>Asagiri Mizuki tin chắc mình biết đấy là cảm giác gì.</p>
+<p>Đã có cảm giác này, hẳn mình sẽ chọn ra đi nhỉ?</p>
+<p>Thế nhưng, dẫu cảm giác ấy mãnh liệt đến đâu, cô trong phim vẫn chẳng chịu đi.</p>
+<p>Quen rồi chăng?</p>
+<p>Nghĩ kỹ thì quả thật cũng chẳng sao, dù sao cả ngày thiếu niên chỉ có lúc ngủ mới ở nhà, hai người ngủ riêng, có khi suốt ngày chẳng gặp nhau lấy một lần.</p>
+<p>Khoan, đây là cảm giác gì, cô đơn? Sao lại cô đơn đến thế? Xem phim, chơi game cũng chẳng đỡ à?</p>
+<p>Đi kiếm một cô bạn mới đi chứ, cùng bạn mới dạo phố ăn uống, sao cứ chịu cô đơn ngồi nhà thế? Cậu ta từ sáng đến tối chẳng thấy bóng dáng đâu, việc gì cậu phải ở nhà như một bà vợ đảm đang? Dẫu có giữ gìn thanh danh, chỉ đi chơi với con gái thì có sao đâu!</p>
+<p>Asagiri Mizuki dần thấy không ổn, cô chống hai tay lên tay vịn, ngồi thẳng dậy.</p>
+<p>Nỗi ngờ vực trong lòng mỗi lúc một lớn, rồi sinh ra sợ hãi. Cô chẳng phân biệt nổi ngờ vực và sợ hãi ấy từ màn ảnh truyền đến, hay từ chính lòng mình mà ra.</p>
+<p>Tim cô đập rất nhanh.</p>
+<p>Cô thấy bố mẹ thiếu niên, cô trên màn ảnh cũng giới thiệu thiếu niên với bố mẹ mình.</p>
+<p>Họ kết hôn rồi.</p>
+<p>Nỗi ngờ vực, sợ hãi trong lòng cô lên đến tột cùng trong lễ cưới, đến đêm tân hôn thì quấn quýt, hòa vào nhau, mục ruỗng rồi tái sinh, cuối cùng hóa thành một thoáng tỏ tường.</p>
+<p>Sáng hôm sau, cô trên màn ảnh nhìn Minami Yuuki bước ra ngoài, nở nụ cười.</p>
+<p>Cảm giác từ màn ảnh truyền đến tràn ngập cõi lòng Asagiri Mizuki. Vẫn là cảm giác đã quanh quẩn trong lòng cô bấy lâu, giờ mãnh liệt hơn, rõ ràng hơn, đã gạn hết bất an, ngờ vực và sợ hãi, cũng tựa như cảm giác cô dành cho Komori Ai sau khi được chắt lọc cho thật tinh thuần.</p>
+<p>Trái tim đập dồn dập của cô dần bình lặng. Đâu chỉ nhịp tim chậm lại, còn có cả cảm giác dễ chịu, thư thái, có niềm vui, có bình yên, có cả nỗi khát khao. Cô nhớ đến mùa hè thuở bé, cô đứng ngoài hiên nhà cũ, dang hai tay đón trời xanh biếc và nước xanh trong, gió cuốn hơi mát trên mặt sông về vuốt ve cô.</p>
+<p>Chẳng mấy chốc, nắng gắt đã thiêu rụi chút mát lành ấy. Trên màn ảnh, Minami Yuuki ra ngoài, sang nhà Asano.</p>
+<p>Những cảm giác quen thuộc ùa đến, là hối hận, ghen tị, buồn tủi, là thuở bé ngồi trên xe tải chuyển nhà, là ngày mưa ra đường bị bánh xe chạy ngang bắn nước ướt sũng người, là lúc chẳng theo kịp những biến chuyển trong lòng Komori Ai...</p>
+<p>Cô siết chặt tay vịn, mắt dán chặt vào màn ảnh, người gần như bật khỏi sofa, cô cảm thấy cả tâm trí mình đang co giật.</p>
+<p>Cảm giác từ màn ảnh truyền đến là một chiếc bàn chải bện bằng dây thép, ấn mạnh lên trái tim nhơ nhuốc trong lồng ngực cô, chà xát ken két, cào bật máu, khoét cả thịt, đâm buốt dây thần kinh. Trận cọ rửa thô bạo ấy khiến tim cô sứt sẹo, rách nát, cô giận dữ, cô kinh hoàng, nhưng đến khi bàn chải thép cạo đi lớp thịt và mạch máu quấn chằng chịt bên ngoài, cô ngỡ ngàng phát hiện, dưới trái tim nhơ nhuốc kia, trong lòng nó, còn có một trái tim nhỏ xíu, đỏ tươi, đang đập tràn trề sức sống.</p>
+<p>Trên màn ảnh, cô lặng lẽ nằm trên sofa, chẳng nói năng gì, cũng chẳng có lời độc thoại nào, nhưng những gì cô cảm nhận được đã nói lên tất cả.</p>
+<p>Cô ngồi phịch xuống sofa trong phòng chiếu, hoảng hốt luống cuống, chẳng biết điều mình vừa vỡ lẽ là thật hay giả, chẳng hiểu đây là đâu, trên màn ảnh đang chiếu thứ gì.</p>
+<p>Cô hoang mang.</p>
+<p>Phim vẫn chiếu, cô lặng lẽ xem, nỗi đau trong lòng cứ đeo đẳng mãi. Cô nghĩ, đây là nỗi đau hối hận, là nỗi oán hờn vì uổng công vô ích, hận mình hiểu ra quá muộn, oán mình quá đỗi cố chấp.</p>
+<p>Cô từng chẳng tin vào tình yêu vì chưa nếm trải cảm giác yêu đương, giờ thì nếm được rồi, nhưng mối tình này chỉ ngọt ngào trong thoáng chốc, còn lại là đắng cay vô tận.</p>
+<p>Cô thấy Nao, Yuuko và Reina qua đời, thấy mình đã là một bà lão tuổi cao, cuối cùng được độc chiếm Minami Yuuki cũng đã già như mình.</p>
+<p>Cô cảm nhận được niềm vui của tình yêu.</p>
+<p>Màn ảnh vụt tối đen, đôi môi tươi cười, đôi mắt ấm áp của cô chìm vào bóng tối.</p>
+<p>Cô giật mình tỉnh giấc trên giường, chẳng màng nước mắt trên má, để chân trần đẩy cửa phòng, băng qua hành lang, xông vào phòng bố mẹ.</p>
+<p>"Bố, có phải cuối năm bố sắp đi Bắc Mỹ không?"</p>
+<p>Trên giường, hai người đang ôm nhau đẩy bật nhau ra như phải điện giật. Người đàn ông ngẩng đầu, hồn vía chưa hoàn, nhìn con gái đứng ngoài cửa.</p>
+<p>Ông nói, "Công ty có kế hoạch mở rộng làm ăn sang Bắc Mỹ, có thể bố sẽ qua đấy, vẫn chưa chắc chắn. Nếu kế hoạch thuận lợi thì đúng là cuối năm, sao con biết?"</p>
+<p>Asagiri Mizuki chẳng còn tâm trí đâu trả lời bố, cô về phòng mình, nằm xuống giường.</p>
+<p>Đấy là tương lai sao?</p>
+<p>Ôm ngực, cô nhớ lại dư vị của tình yêu, cái cảm giác khiến lòng người hân hoan ấy hiện lên rõ mồn một trong lòng cô, đây là bằng chứng trực tiếp nhất.</p>
+<p>Cô cười khổ. Hóa ra thứ cô mất bao nhiêu năm giả vờ cho giống, cô vốn đã có rồi.</p>
+<p>Cô nhớ lại giấc mơ, nhớ đến niềm hạnh phúc chỉ vỏn vẹn vài năm cuối đời mình.</p>
+<p>Cô chẳng biết phải làm sao mới phải, mệt mỏi, cô lại thiếp đi trong đắng chát.</p>
+<p>Đây là...?</p>
+<p>Cô kinh ngạc phát hiện mình lại về đến phòng chiếu kia, hơn nữa, bên cạnh cô còn đặt một chiếc kính VR.</p>
+<p>[Lược lời tác giả]</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-210.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-212.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li id="n1"><b>riajuu</b>: Cách gọi đùa của dân mê anime, game dành cho những người có cuộc sống ngoài đời phong phú, có bạn bè và người yêu.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 235: Các cô gái đang mưu tính · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 235</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 235: Các cô gái đang mưu tính</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Gạt đi mấy hình dung viển vông của mình, Minami Yuuki nhìn giao diện mô phỏng. Những dòng chữ đang khựng lại bỗng tuôn trào như nước.</p>
+<p>【Trông thấy Mayu, trong lòng bạn lần lượt thoáng qua niềm vui, nỗi lo và cả chút mệt mỏi chán chường. Trong đầu bạn lướt qua đủ mọi khả năng.】</p>
+<p>【Chuyện Mayu tìm đến, bạn đã chuẩn bị tinh thần. Song bạn chẳng ngờ cô lại xuất hiện ở xưởng vẽ của mình, càng chẳng ngờ người đưa cô đến đây lại là Ibuki Yuuko.】</p>
+<p>【Mấy năm nay, xưởng vẽ của bạn chủ yếu do hai người trông coi. Một là cậu đàn em khá thân với bạn hồi đại học, phụ trách mọi việc lớn nhỏ trong xưởng. Người còn lại là Ibuki Yuuko. Những lúc rảnh rỗi ngoài giờ làm, cô lại ghé qua xem sao, giở sổ sách thu chi của xưởng ra kiểm tra, giúp bạn giám sát đôi chút.】</p>
+<p>【Mayu là cô trợ lý nhỏ của Yuuko. Yuuko mỗi tháng đến xưởng một lần, Mayu cứ hễ rảnh lại chạy sang ngó nghiêng.】</p>
+<p>【Cuối cùng cô cũng đợi được bạn.】</p>
+<p>【Lúc bạn trông thấy cô, cô cũng trông thấy bạn. Nụ cười cô nở trên môi rất đẹp. Trong xưởng ai nấy đều ra sức nở nụ cười đẹp nhất, thành thử cô chẳng mấy nổi bật.】</p>
+<p>【Cô chẳng chạy đến bên bạn, gọi bạn là Yuuki hay gọi anh. Cũng như những nhân viên khác, cô giữ khoảng cách nhất định.】</p>
+<p>【Khoảng cách ấy xóa tan cả nỗi chán chường lẫn niềm vui trong bạn, khiến nỗi buồn càng sâu thêm. Bạn cứ ngỡ đó là khoảng cách Mayu thật lòng mong muốn.】</p>
+<p>【Nhưng chẳng bao lâu, quan sát cô sinh viên này, bạn phát hiện cô cứ liếc trộm bạn mãi, cố tìm cách đến gần bạn mà chẳng vượt quá phận mình.】</p>
+<p>【Bạn lấy cớ hỏi chuyện công việc, gọi cô đến bên. Thế là cô hí hửng theo sau bạn luôn.】</p>
+<p>【Hóa ra cô chỉ đang cố diễn cho tròn vai một nhân viên tốt, biết giữ kỷ luật.】</p>
+<p>【Bạn dẫn cô cùng bốn người quản lý chủ chốt đi xem các bộ phận trong xưởng, nghe họ trình bày công việc gần đây.】</p>
+<p>【Trực thuộc xưởng vẽ của bạn còn có mấy công ty văn hóa. Mang danh bạn, hưởng tiếng tăm của bạn, công ty nào cũng làm ăn khá, chủ yếu mở lớp luyện vẽ và làm thiết kế liên quan đến hội họa.】</p>
+<p>【Mở mấy công ty này chẳng phải sở thích của bạn, tất cả đều do cậu đàn em một lòng mê kinh doanh kia bày ra. Mấy lần trước về thăm xưởng, bạn lười chẳng buồn đến các công ty ấy. Lần này, nhìn Mayu sau lưng, bạn đồng ý với đề nghị của đàn em.】</p>
+<p>【Thái độ khác thường của bạn khiến mấy vị quản lý cấp cao, kể cả cậu đàn em, đều đâm căng thẳng.】</p>
+<p>【Họ thận trọng đưa bạn đến thăm hai công ty lớn nhất. Tối ấy, cả nhóm cùng dùng bữa ở khách sạn.】</p>
+<p>【Sau bữa ăn, một tay quản lý ngỏ ý thu xếp vài trò vui kích thích, bị cậu đàn em của bạn túm lại. Cậu ấy đã hiểu nguyên do thái độ khác thường của bạn, hết nhìn bạn lại nhìn Mayu, vừa kinh ngạc vừa ngờ vực.】</p>
+<p>【Để họ khỏi nghĩ lung tung, bạn chủ động bắt chuyện với Mayu về những việc ngoài công việc. Bạn hỏi chuyện học hành của cô, hỏi Saki và Kouichi, hỏi Utajima, hỏi Rinka.】</p>
+<p>【Tiệc tối tan, Mayu chẳng uống rượu nên lái xe đưa bạn về nhà.】</p>
+<p>【Cảnh đêm Misaki như một cuộn tranh dài, theo nhịp xe chạy, chầm chậm trải ra trước mắt bạn.】</p>
+<p>【Bạn ngắm cảnh đêm, ngắm bóng cô thấp thoáng hiện trên nền cảnh đêm ấy.】</p>
+<p>【Những chuyện hỏi trên bàn ăn đều chẳng phải điều bạn thực sự bận lòng. Bạn muốn hỏi tiếp lắm, song chẳng hỏi. Cũng như bạn có bao điều muốn nói với Nao, Yuuko, Reina và Mizuki, song rốt cuộc chẳng nói gì.】</p>
+<p>【Bạn chẳng hỏi, Mayu lại chủ động mở lời.】</p>
+<p>Một cảnh tượng ký ức hiện lên trong đầu Minami Yuuki.</p>
+<p>"Sếp không có gì muốn hỏi ạ?" Mayu đảo mắt thật nhanh, liếc Minami Yuuki ngồi ghế phụ một cái rồi lại nhìn đường phía trước.</p>
+<p>Minami Yuuki quay đầu, ánh mắt rời khỏi bóng cô in trên cửa kính xe, chuyển sang con người cô rõ ràng, hiện hữu bên cạnh.</p>
+<p>Ba năm chẳng gặp, Mayu vẫn chưa rũ hết nét trẻ con. Hồi nhỏ cô khá cao, đến tuổi trưởng thành lại có phần thấp bé. Dù có thấp đến đâu vẫn cao hơn Yuuko nhiều.</p>
+<p>Nụ cười thoáng trên mặt Mayu khiến Minami Yuuki nhớ đến nụ cười của cô ba năm trước, lúc thốt ra ba tiếng vị hôn phu. Nụ cười có chút tinh quái, chút ranh mãnh.</p>
+<p>"Không cần gọi anh là sếp." Cậu nhìn những ánh đèn nê ông rực rỡ ngoài xe.</p>
+<p>"Thế sao được ạ, gọi khác đi là bất kính lắm, bị đuổi việc mất!" Giọng Mayu vui tươi như chuông bạc ngân lanh lảnh.</p>
+<p>Minami Yuuki nghe ra tiếng chuông bạc ấy hơi đục. Cậu quay lại nhìn người con gái đã có duyên với mình mấy kiếp, biết trong lòng cô vẫn còn đôi chút oán trách.</p>
+<p>Nghĩ một lát, cậu đưa tay vỗ nhẹ lên đỉnh đầu Mayu. "Lâu lắm rồi không gặp, Mayu."</p>
+<p>Cái vỗ nhẹ ấy phủi sạch lớp bụi trên chuông, tiếng chuông lại ngân trong veo như thuở nào.</p>
+<p>"Vâng, lâu lắm rồi không gặp, Yuuki." Mayu thôi cười, nghiêm túc nói trọn câu ấy.</p>
+<p>Trong xe lại chìm vào im lặng.</p>
+<p>Đèn nê ông ngoài cửa sổ đã biến mất. Xe rời khu thương mại phồn hoa, vào khu dân cư, hai bên chỉ còn đèn đường rọi xuống từng quầng sáng tròn.</p>
+<p>"Mấy bức tranh ấy em thích lắm." Mayu lại phá tan khoảng lặng.</p>
+<p>"Ừ."</p>
+<p>"Đợi hết hạn thuê nhà, em sang ở chỗ Yuuki được không? Nhà Yuuki chắc trống trải lắm nhỉ, em có thể quét dọn, nấu cơm trừ tiền thuê nhà." Mayu nói rất nhanh, như sợ chỉ chậm một chút thôi sẽ có thứ gì đuổi kịp, bịt miệng cô lại.</p>
+<p>"Anh có một căn hộ cạnh Đại học Misaki, em đến ở đấy được đấy." Minami Yuuki cũng đáp rất nhanh.</p>
+<p>"Xạo, ở xưởng em từng xem danh sách tài sản của Yuuki rồi, làm gì có căn hộ nào như thế!"</p>
+<p>"Sắp có rồi. Để anh bảo họ mua giúp anh cả tòa, Mayu thích căn nào thì ở căn ấy, ngày đổi một căn cũng được."</p>
+<p>Dẫu biết rõ khối tài sản đứng tên người đàn ông này đồ sộ nhường nào, Mayu vẫn choáng váng trước lời tuyên bố sặc mùi tiền ấy.</p>
+<p>Có điều, cả một tòa chung cư cạnh Đại học Misaki đâu có rẻ. Dù Yuuki đứng tên bao nhiêu sản nghiệp, gom tiền mua hẳn một tòa nhà vẫn là chuyện phá của lắm.</p>
+<p>Mayu chẳng biết nên giận Yuuki không cho mình sang nhà ở, hay nên cảm động vì Yuuki bằng lòng tiêu từng ấy tiền cho mình.</p>
+<p>Tranh thủ lúc đợi đèn đỏ, cô nhìn người đàn ông bên cạnh. Vẻ phân vân trong mắt dần hóa dịu dàng.</p>
+<p>Cô khẽ khuyên, "Rút một khoản tiền mặt lớn thế, xưởng vẽ sẽ phải cắt bỏ bao nhiêu dự án, xáo trộn lớn lắm đấy."</p>
+<p>"Ai bảo lấy tiền trong sổ sách của xưởng?" Minami Yuuki khó hiểu nhìn cô. "Anh còn tiền ở mấy tài khoản khác, mua tám, mười tòa như thế cũng chẳng thành vấn đề."</p>
+<p>Chưa kể mấy khoản đầu tư dựa vào ký ức tương lai, riêng việc dùng bút danh khác bán nhạc, cậu đã kiếm được kha khá. Phần tiền ấy do Reina và Kazumi quản lý.</p>
+<p>"..."</p>
+<p>Đèn xanh bật lên, Mayu cho xe chạy. Hai má phồng tướng, cô trừng mắt nhìn mặt đường phía trước như muốn đâm thẳng đầu xe xuống nền xi măng.</p>
+<p>Minami Yuuki bật cười, chẳng biết nói gì.</p>
+<p>Theo chỉ dẫn trên điện thoại, Mayu lái xe đến biệt thự của Minami Yuuki. Cô đỗ xe, động tác tháo dây an toàn trông có vẻ thô bạo, kỳ thực lại rất nhẹ nhàng.</p>
+<p>Minami Yuuki mở cửa xuống xe. "Em ở đâu? Cứ lái xe này về đi, mai đưa xe về xưởng là được."</p>
+<p>"Khỏi, có người đến đón em." Mayu đi ra ngoài gara.</p>
+<p>Minami Yuuki theo sau cô, định hỏi ai đến đón. Nhìn bóng lưng Mayu, nhìn chiếc áo vest nhỏ cô mặc trên người, rốt cuộc cậu chẳng hỏi.</p>
+<p>Mayu đã trưởng thành rồi.</p>
+<p>Hai người lặng lẽ đứng dưới đèn đường. Màn đêm bao phủ bốn bề, chẳng thấy bóng người, dưới đèn chỉ có hai người họ. Vài con thiêu thân lao vào bóng đèn bên cạnh, nghe lạch tạch.</p>
+<p>"Em chẳng cần căn hộ của Yuuki đâu, nhưng Yuuki có thể sang thăm em không?" Mayu hơi xoay người đi, tránh nhìn mặt Minami Yuuki. Cô như đang trốn tránh, sợ trông thấy vẻ mặt chẳng lành, cũng sợ để lộ nét buồn trên mặt mình.</p>
+<p>"Có tiện không?" Nhớ đến điều thắc mắc ban nãy, Minami Yuuki dò hỏi.</p>
+<p>"Không sao, em ở một mình trong căn hộ cho người độc thân." Mayu ngoảnh lại. Cô biết Yuuki đã hỏi thế thì nhất định sẽ nhận lời.</p>
+<p>Nụ cười lúc này của cô trong trẻo lắm. Nhưng trước khi cô quay lại, ngay khoảnh khắc nghe Minami Yuuki hỏi, trong ý cười dưới đáy mắt cô có ánh lên một tia ranh mãnh.</p>
+<p>"Chưa chắc anh đã rảnh." Minami Yuuki yên tâm rồi, song chẳng muốn hứa hẹn quá nhiều.</p>
+<p>Theo lý trí, tiếp đến hẳn nên bàn xem rốt cuộc có rảnh hay không. Nhưng giữa người với người, lúc trò chuyện, nhiều khi tình cảm mới là thứ chi phối.</p>
+<p>Mayu kể sang chuyện khác. "Sau khi em tốt nghiệp, bố mẹ muốn em về Sakuragaoka. Bố mẹ đã nhờ vả đâu vào đấy rồi, muốn em vào làm cùng công ty. Có sẵn những mối quan hệ bố mẹ vất vả nửa đời mới gây dựng được, thêm năng lực của em nữa, bét lắm cũng làm được quản lý cấp cao, biết đâu còn được thăng chức lên tận tổng hành dinh tập đoàn ấy chứ!"</p>
+<p>Minami Yuuki nhẩm tính, Mayu giờ hẳn đang học năm ba, tức là chỉ hơn một năm nữa cô sẽ về Sakuragaoka.</p>
+<p>Cô chỉ còn ở Misaki được hơn một năm.</p>
+<p>"Xe đón em đến rồi, em đi trước nhé, hẹn gặp lại Yuuki."</p>
+<p>Mayu cầm điện thoại vẫy vẫy về phía Minami Yuuki, chạy bước nhỏ sang bên kia đường. Một chiếc ô tô đen đỗ bên đường, cô lên ngồi ghế phụ.</p>
+<p>Minami Yuuki nhìn chằm chằm cửa kính bên ghế lái, muốn biết ai đến đón Mayu, khổ nỗi kính xe chống nhìn trộm, chẳng trông rõ bên trong.</p>
+<p>Đang tiếc rẻ, cậu chợt thấy cửa kính hạ xuống, người lái xe thò tay ra vẫy cậu.</p>
+<p>Gió lùa vào xe, thổi tung mái tóc dài đen nhánh như lông quạ ướt của người lái. Dây an toàn siết thành một rãnh sâu giữa ngực cô.</p>
+<p>Là Asano Nao.</p>
+<p>Chẳng đợi Minami Yuuki kịp phản ứng, bánh xe đã lăn, chỉ còn lại vệt đỏ của đèn đuôi xe.</p>
+<p>Minami Yuuki lo lắng vô cùng.</p>
+<p>Nao biết lái xe rồi cơ à? Chị ấy học lái lấy bằng ở đâu thế? Chị ấy thật sự lái xe an toàn được sao? Hai người họ liệu có nguy hiểm đến tính mạng không đấy?</p>
+<p>Còn nữa, Mayu nhờ Yuuko vào làm ở xưởng vẽ, lại nhờ Nao đến đón. Từ bao giờ cô thân với Nao và Yuuko đến thế?</p>
+<p>Còn Reina với Mizuki thì sao? Cũng có qua lại với cô rồi à?</p>
+<p>【Điều khiến bạn thở phào là Mayu chẳng hề hỏi tội bạn chuyện mấy kiện đồ năm ấy. Cô cứ coi chúng là quà tặng bình thường, dù cả hai đều biết đâu phải thế.】</p>
+<p>【Lần gặp lại này, cả bạn lẫn Mayu đều biết giữ ý. Cô đã là con gái lớn rồi.】</p>
+<p>【Bạn thấy thoải mái với mối quan hệ có chừng mực này. Bạn chẳng muốn xa cách Mayu, cũng chẳng muốn để Mayu ở bên mình. Khoảng cách thế này vừa khéo, hệt như giữa bạn với Nao, Yuuko, Reina và Mizuki.】</p>
+<p>【Mayu từ chối căn hộ của bạn, chỉ mong bạn năng sang thăm cô. Nghe cô kể, bạn mới biết tốt nghiệp xong cô sẽ về Sakuragaoka, hai người khó còn dịp gặp nhau.】</p>
+<p>【Điều ấy khiến bạn bâng khuâng, cũng khiến bạn yên lòng.】</p>
+<p>【Bạn và Mayu đã có ba lần bầu bạn bên nhau. Lần đầu, hai người chia xa vì hoàn cảnh. Lần thứ hai, bạn chủ động nói lời từ biệt. Giờ là lần thứ ba, vừa gặp lại, Mayu đã báo trước ngày đi.】</p>
+<p>【Trước lời mời của Mayu, bạn quyết định...】</p>
+<p>「1. Từ chối; 2. Đồng ý; 3. Phớt lờ; 4. Mô phỏng tự do」</p>
+<p>Nhìn các lựa chọn, Minami Yuuki ngạc nhiên lắm.</p>
+<p>Cậu cứ ngỡ câu chuyện đã sang giai đoạn tự diễn biến, chẳng ngờ vẫn còn được chọn.</p>
+<p>Mà các lựa chọn lần này lại ngắn gọn, rõ ràng lạ thường.</p>
+<p>Chọn gì đây?</p>
+<p>Cậu đọc lại các lựa chọn một lượt.</p>
+<p>Từ chối, đồng ý và phớt lờ.</p>
+<p>Phớt lờ chắc là lựa chọn hiệu quả nhất nhỉ?</p>
+<p>Phớt lờ tức là chẳng bận lòng. Trong bất cứ mối quan hệ nào, phớt lờ cũng đồng nghĩa với tình cảm đã hết. Phớt lờ là thẳng thừng phủ nhận ngay cả sự tồn tại của tình cảm ấy.</p>
+<p>Minami Yuuki giơ tay, dừng bên trên lựa chọn thứ ba một lát.</p>
+<p>Rốt cuộc cậu vẫn nhấn lựa chọn thứ hai, đồng ý.</p>
+<p>Cậu chẳng nỡ. Chẳng phải chẳng nỡ xa Mayu, mà là chẳng nỡ để con nhóc cậu coi như con gái ấy đau lòng.</p>
+<p>Dù sao một năm nữa Mayu cũng đi rồi, chẳng xảy ra chuyện gì được đâu.</p>
+<p>Nhấn xong, cậu chẳng vội đọc tiếp mà lướt ngược lên xem lại, muốn nhìn ra Mayu đang tính giở trò gì.</p>
+<p>Cậu vẫn chưa quên câu Trình Mô Phỏng nói, rằng có chỗ Mayu còn hiểu cậu hơn chính cậu.</p>
+<p>Chẳng tìm được manh mối nào, cậu nghĩ, chắc tại mình đa nghi quá. Dù có hiểu một người hơn đi nữa, chưa chắc đã hành động, có hành động cũng chưa chắc thay đổi được suy nghĩ người ấy. Nhất là cậu. Cậu tự thấy mình hơi cố chấp, có phần cực đoan.</p>
+<p>Kéo thanh cuộn xuống tận cùng, Minami Yuuki đọc tiếp trên giao diện mô phỏng.</p>
+<p>【Bạn nghĩ, một năm này là lời từ biệt của hai người. Bạn quyết định sang thăm cô, để cuộc chia tay ấy còn lưu lại đôi kỷ niệm đẹp.】</p>
+<p>【Bạn hơi tiếc, giá Mayu xuất hiện trước chuyến bạn lên Mặt Trăng thì hay. Bạn có thể đưa cô đến trung tâm vũ trụ huấn luyện, chọn Mặt Trăng làm nơi mở tiệc chia tay cuối cùng của hai người, lấy dấu chân trên bề mặt Mặt Trăng làm chứng cho cuộc chia ly.】</p>
+<p>【Sau đó, bạn còn có thể vẽ tặng cô một bức tranh cô ở trong khoang tàu vũ trụ. Lúc ấy nhất định cô sẽ đẹp lắm.】</p>
+<p>【Bạn nghĩ xem còn nơi nào mình chưa từng đặt chân đến, có thể dẫn Mayu đi cùng không.】</p>
+<p>【Nửa đời bạn trôi qua trên đường đi, thành thử vừa nghĩ đến chuyện bầu bạn, tự nhiên bạn nghĩ ngay đến cùng nhau đi du lịch.】</p>
+<p>【Bạn bỏ ý định ấy. Cùng đi du lịch thân mật quá, e chẳng thích hợp lắm.】</p>
+<p>【Tắm xong, nằm trên giường trong phòng ngủ, bạn phát hiện một vấn đề.】</p>
+<p>【Bạn chẳng biết số điện thoại của Mayu, cũng chẳng biết căn hộ của cô ở đâu.】</p>
+<p>【Bạn nghĩ, đây là trò đùa nho nhỏ của Mayu. Nhất định cô đã nghĩ đến điểm này, cố tình chẳng nói cho bạn biết.】</p>
+<p>【Bạn có hai lựa chọn. Một là hỏi bên xưởng vẽ, hai là hỏi Nao và Yuuko. Bên xưởng chưa chắc đã biết, Nao nhất định biết.】</p>
+<p>【Bạn chọn hỏi Saki.】</p>
+<p>【Bạn vòng vo tiếp cận, kể mình đã về Misaki, hỏi Saki với Kouichi có rảnh đến họp mặt một phen không. Saki hẹn ba tháng sau, lại nhắc đến cô con gái đang theo học ở Misaki, cho bạn địa chỉ và số điện thoại mới của con gái.】</p>
+<p>【Hai hôm sau, vào một buổi chiều trời trong nắng đẹp, bạn đến dưới tòa nhà nơi Mayu ở.】</p>
+<p>【Mayu vừa tan học về, trông thấy bạn, cô hơi mất vui.】</p>
+<p>【Cô cứ ngỡ bạn sẽ hỏi người ở xưởng, hỏi Yuuko và Nao, chẳng ngờ bạn lại chọn moi tin từ mẹ cô.】</p>
+<p>【Thế này chẳng đúng kế hoạch của cô.】</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-234.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-236.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

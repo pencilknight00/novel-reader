@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 276: Ichinose muốn cướp người · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 276</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 276: Ichinose muốn cướp người</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Ichinose Shiori hết sức khó hiểu. Cô chẳng hiểu vì sao một thiếu niên biết bao chuyện thâm cung bí sử chốn chính trường lại cứ xoay quanh phụ nữ.</p>
+<p>Gần đây cô đích thân ra tay, dò hỏi tin tức về Minami Yuuki từ thầy cô, Yuuko và Kazumi, kết hợp với những gì mình quan sát được thì thấy thiếu niên chỉ là một cậu học sinh cấp ba hết sức bình thường. Ngoài lên lớp ra, cậu toàn ở bên đám con gái, chẳng làm chuyện đứng đắn gì.</p>
+<p>Phân tích tới lui, cô chỉ rút ra được một kết luận. Thiếu niên rất tận hưởng quãng thanh xuân nhuốm màu tình ái phí thời giờ ghê gớm này.</p>
+<p>Nghĩ thế, chuyện Minami Yuuki tìm Mizuki Shizuka chỉ để lân la làm quen cũng chẳng đến nỗi khó chấp nhận. Trong bản hồ sơ chi tiết hơn mà cô giữ, giữa Minami Yuuki và Mizuki Shizuka vốn đã có liên hệ.</p>
+<p>Đâu riêng Minami Yuuki, đến chính cô sau khi đọc kỹ hồ sơ Mizuki Shizuka cũng hơi động lòng.</p>
+<p>Một người phụ nữ nghề gì cũng từng làm, mà nghề nào cũng làm ra trò, quả là ứng cử viên trời sinh cho chân thư ký chuyên lo việc vặt.</p>
+<p>Quan trọng hơn, người ta còn rất xinh đẹp.</p>
+<p>Ichinose Shiori chẳng nông cạn đến mức chỉ nhìn dung mạo, song cô cũng chẳng phải hạng ngụy quân tử tự cho mình thanh cao, coi nhan sắc như rác rưởi. Ai chẳng thích thứ đẹp mắt?</p>
+<p>Trong chuyện này cũng có phần ảnh hưởng của gia đình. Sinh ra trong nhà Ichinose, cô khó tránh khỏi nhiễm đôi chút thói quý tộc, thích những thứ trang nhã, tinh xảo.</p>
+<p>Ngũ quan Mizuki Shizuka rất thanh tú. Khí chất pha chút hung dữ, bình thường khó lòng gọi là thanh nhã, song nếu khoác cho Mizuki Shizuka cái nghề vệ sĩ, vẻ hung dữ ấy lập tức hài hòa với thân phận, trở thành nét thanh nhã của người luyện võ.</p>
+<p>Muốn đem cô thư ký vũ trang xinh đẹp này về nhà quá. Ichinose Shiori ngứa ngáy trong lòng, bất giác tính toán. Mizuki Shizuka rất thiếu tiền, cũng rất muốn kiếm tiền, chỉ cần trả lương cao nhất định sẽ kéo được về dưới trướng.</p>
+<p>Có điều…</p>
+<p>Niềm phấn khích trong lòng Ichinose Shiori tan đi. Cô thở dài, nhìn Minami Yuuki.</p>
+<p>Cô gái này đã lọt mắt xanh Minami Yuuki. Cô tự thấy mình với Minami Yuuki miễn cưỡng cũng tính là bạn bè, chuyện cướp người trong mộng của bạn, cô chẳng làm được.</p>
+<p>Cô lại nghĩ tới Kazumi và Yuuko. Hai thiếu nữ này một người nghiêm túc, một người thông tuệ, cũng rất hợp làm thư ký, vậy mà Minami Yuuki đã đặt trước rồi.</p>
+<p>À phải, còn cô gái nấu ăn ngon lắm, nghe Yuuko bảo tên Nao. Cô cũng muốn kéo về làm đầu bếp.</p>
+<p>Điểm lại một lượt như thế, Ichinose Shiori bất giác sinh lòng ghen tị.</p>
+<p>Sao bao nhiêu cô gái tốt đều ở cả bên Minami Yuuki thế này!</p>
+<p>Các cô ấy ở bên Minami Yuuki mà chăm chỉ làm việc thì thôi đi, đằng này Minami Yuuki cứ thả rông hết, khiến Ichinose Shiori tiếc đứt ruột. Phí phạm quá!</p>
+<p>Cô nghĩ, cướp người dễ chuốc thù, mấy cô gái ấy cũng chưa chắc chịu bỏ Minami Yuuki. Hay là đi theo con đường dùng chung?</p>
+<p>Đằng nào bình thường Minami Yuuki cũng thả rông, chi bằng thả sang nhà cô, lúc rảnh cho cô dùng nhờ, giúp cô xử lý công việc.</p>
+<p>Trước mắt cô bỗng rộng mở hẳn. Cô lại nghĩ, ngoài mấy cô gái ấy ra, bản thân Minami Yuuki cũng là hạt giống tốt để đào tạo thành thư ký.</p>
+<p>Có cách nào hốt trọn cả thiếu niên lẫn đám con gái của cậu không nhỉ? Ichinose Shiori chìm vào trầm tư.</p>
+<p>…</p>
+<p>Cậu cũng nhập bọn là xong. Nếu nghe được tiếng lòng Ichinose Shiori, Minami Yuuki nhất định sẽ đáp thế.</p>
+<p>Song tài đọc lòng người của thiếu niên chỉ dùng được với Nao, Yuuko và Reina tâm tư đơn giản. Ichinose Shiori quen giấu cảm xúc, Minami Yuuki chẳng thể dựa vào nét mặt đoán lòng cô.</p>
+<p>Huống hồ lúc này Minami Yuuki căn bản chẳng để ý quan sát vẻ mặt cô. Trong đầu thiếu niên toàn chuyện Mizuki Shizuka.</p>
+<p>Cậu đang nghĩ xem nên tạo mối liên hệ với Mizuki Shizuka thế nào.</p>
+<p>Lục lại kinh nghiệm trước đây, trừ Nao, Kokoa, Kobato và Ruri đã có tên ngay từ đầu, trừ cả Reina tự tìm tới cửa và Mayu quá đỗi đặc biệt, chỉ còn Yuuko và Mizuki để tham khảo.</p>
+<p>Yuuko xuất hiện trong Trình Mô Phỏng vì cậu đưa Honoka nguyên vẹn về nhà, chẳng làm chuyện gì Mayu không nên xem.</p>
+<p>Mizuki xuất hiện trong Trình Mô Phỏng vì cậu cùng Mizuki ăn một bữa điểm tâm.</p>
+<p>Cậu ước chừng, để có mối liên hệ này, ngoài tiếp xúc trực tiếp hay gián tiếp ngoài đời còn cần chút thiện cảm.</p>
+<p>Vậy vấn đề là làm thế nào để tăng thiện cảm của Mizuki Shizuka?</p>
+<p>Đi theo lối truyện tranh võ thuật, đánh cô một trận, hay theo lối truyện tranh tình yêu bình thường, cùng cô dọn nhà, hoặc nhảy thẳng sang truyện tranh dành cho thanh niên, dùng tiền ép cô?</p>
+<p>Cậu nhìn về phía Mizuki Shizuka vừa đi khuất, nghĩ vẩn vơ.</p>
+<p>Cậu chẳng hề có kế hoạch. Từ lúc Mayu giục cho tới giờ thật sự gặp mặt, cậu cứ tùy hứng mà làm.</p>
+<p>Yêu đương đâu phải mời khách ăn cơm. Mà dẫu mời khách ăn cơm, chủ nhà cũng phải có ý muốn đãi khách trước đã. Cậu chẳng có cái ý muốn ấy. Mizuki Shizuka quả rất đẹp, khí chất cũng đặc biệt, song chuyện tình cảm đâu phải cứ đẹp là xong.</p>
+<p>Cuối cùng cậu chọn chẳng làm gì cả, ngồi thưởng trà với Ichinose Shiori trong phòng khách. So với Mizuki Shizuka, Ichinose Shiori hấp dẫn hơn.</p>
+<p>Mặt trời khuất sau đường chân trời, bóng tối nhanh chóng trùm lên biệt thự. Cửa sổ hiện lên một màu xám mịt mờ. Xám là nhờ ánh đèn trong nhà chiếu ra.</p>
+<p>Ichinose Shiori đặt thêm dịch vụ nấu ăn, bảo Mizuki Shizuka đi tắm rồi chuẩn bị bữa tối.</p>
+<p>Tay nghề cô chẳng bằng Nao, song hơn Yuuko và Kazumi nhiều. Ichinose Shiori mời cô cùng ăn, cô lắc đầu từ chối, bảo trước khi đến đã ăn tối rồi.</p>
+<p>Tám giờ, Mizuki Shizuka dọn đến phòng khách. Minami Yuuki và Ichinose Shiori chuyển lên phòng khách nhỏ trên lầu ngồi.</p>
+<p>Đêm khuya, việc dọn dẹp rốt cuộc cũng xong. Mizuki Shizuka tới báo, mời Ichinose Shiori và Minami Yuuki đi kiểm tra một lượt.</p>
+<p>Ichinose Shiori nhìn Minami Yuuki. Thiếu niên đứng dậy đi theo Mizuki Shizuka.</p>
+<p>Minami Yuuki chẳng để tâm nhà cửa sạch sẽ thế nào, cũng chẳng chú ý đến Mizuki Shizuka.</p>
+<p>Buồn miệng, cậu hỏi, "Sao chị chỉ nhận đơn của khách nữ?"</p>
+<p>"Không thích đàn ông." Mizuki Shizuka đáp gọn lỏn, giọng đều đều như gió lùa qua lá.</p>
+<p>"…Em thấy trong hồ sơ chị có ghi biết võ, chị giỏi đến đâu?" Minami Yuuki nhớ lại giới tính của mình, đổi đề tài.</p>
+<p>Cậu hiểu vì sao trên thẻ giới thiệu Mizuki Shizuka ghi chẳng giỏi trò chuyện rồi.</p>
+<p>"Tùy đối phương có bao nhiêu ý chí chiến đấu. Loại chẳng có ý chí chiến đấu, bao nhiêu cũng chẳng thành vấn đề. Người lớn ý chí chiến đấu bình thường, tôi đối phó được bốn năm người. Nếu tinh thần chiến đấu cao thì hai ba người là hết mức." Mizuki Shizuka đáp.</p>
+<p>Đời thực đâu phải game, hay nói đúng hơn, đời thực đâu phải loại game chỉ cần đắp chỉ số. Cũng như Undead hay Tarnished có mạnh đến đâu, bị cả bầy quái tép riu vây đánh cũng sẽ lên đường trong chớp mắt. Một lúc đối phó được bốn năm người đã là ghê gớm lắm rồi.</p>
+<p>Mizuki Shizuka ngừng một lát, muốn chào hàng dịch vụ vệ sĩ, bèn bổ sung, "Misaki có một câu lạc bộ đối kháng lớn, trước tôi từng tham gia. Trong ấy chỉ độ ba đến năm người là tôi đánh không lại. Tôi còn biết dùng thương, có thương trong tay, tôi đối phó được cả đám."</p>
+<p>"Thời buổi này ai còn dùng binh khí lạnh nữa?" Minami Yuuki lắc đầu.</p>
+<p>"Phải." Mizuki Shizuka ngậm ngùi.</p>
+<p>Xét trên phương diện nào đó, Minami Yuuki cũng là người chẳng biết ăn nói.</p>
+<p>Cái người cố tình chẳng biết ăn nói ấy lại cố tình nhè đúng chuyện chẳng nên nhắc mà hỏi.</p>
+<p>Cậu hỏi, "Chị bảo trước đây từng tham gia câu lạc bộ đối kháng, sao giờ lại nghỉ rồi?"</p>
+<p>"Ra tay hơi nặng, đánh một ông mạnh thường quân của câu lạc bộ nhập viện."</p>
+<p>"…?"</p>
+<p>[Lược lời tác giả]</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-275.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-277.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

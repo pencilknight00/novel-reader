@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 205: Tặng tiền bối đôi tất đấy · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 205</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 205: Tặng tiền bối đôi tất đấy</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Trước yêu cầu thất lễ của Minami Yuuki, Asagiri Mizuki chẳng lấy làm khó xử chút nào, cũng chẳng mảy may vui mừng, cô hơi tò mò, tuột đôi tất trên chân xuống.</p>
+<p>Tất là loại tất dài đến giữa đùi, bằng vải bông, màu xanh xám. Mấy ngón tay thon nhỏ của cô gái túm lấy miệng tất, thoăn thoắt kéo xuống, để lộ làn da trắng mịn.</p>
+<p>Cảnh tượng ấy khiến Minami Yuuki nghĩ đến bóc măng, bóc lớp bẹ măng bên ngoài đi, nõn măng trắng non bên trong liền lộ ra. Cậu bất giác hơi thèm, bụng bảo dạ, tối nay đi ăn lẩu vậy, gọi một đĩa nõn măng.</p>
+<p>Động tác rút chân ra khỏi tất của Asagiri Mizuki lại khiến Minami Yuuki nghĩ đến hái củ ấu, mặt nước dập dềnh, một cây ấu chưa đến độ thu hoạch được nhấc lên, bên dưới lủng lẳng năm củ ấu non.</p>
+<p>Đặt chiếc tất dài chân trái lên bàn, Asagiri Mizuki lại cởi chiếc bên phải.</p>
+<p>Hai chiếc tất dài vo thành một cục, nằm im ở góc bàn. Asagiri Mizuki chăm chú nhìn Minami Yuuki, xem tiếp theo cậu sẽ làm gì.</p>
+<p>Hơi ấm của cô gái còn vương trên tất khiến cảm giác của Minami Yuuki đâm lẫn lộn, cậu hơi phân vân, chẳng biết đôi tất mềm mại trơn mịn là nhờ chất vải vốn thế, hay cũng như hơi ấm kia, là món quà làn da cô gái để lại. Cậu cảm thấy có khi trên tất còn vương cả hương thơm, vội ghìm ý nghĩ chẳng lành ấy lại.</p>
+<p>Có một việc cậu phải thừa nhận, đứng trước một cô gái xinh đẹp chẳng chút đề phòng thế này, ý chí của cậu gặp phải thử thách vô cùng lớn.</p>
+<p>Cậu giũ chiếc tất ra, để hơi ấm tan vào bầu không khí lành lạnh.</p>
+<p>Tay phải cậu cầm miệng tất, tay trái túm mũi tất, tay phải duỗi thẳng trên mặt bàn, chĩa về phía Asagiri Mizuki, tay trái kéo về sau, chiếc tất xanh xám căng ra.</p>
+<p>Chiếc tất co giãn rất tốt, tay trái cậu vừa buông, nó đã bắn về phía mặt Asagiri Mizuki.</p>
+<p>Asagiri Mizuki né một cái, nhưng chẳng né được, để chiếc tất quét trúng trán.</p>
+<p>Cả hai ngẩn người, Asagiri Mizuki chẳng ngờ Minami Yuuki lại dùng tất của cô tập kích cô, Minami Yuuki chẳng ngờ đòn tấn công lộ liễu đến thế mà Asagiri Mizuki cũng chẳng tránh nổi.</p>
+<p>Im lặng giây lát, Asagiri Mizuki vớ lấy chiếc tất còn lại, ném vào mặt Minami Yuuki.</p>
+<p>Minami Yuuki né sang trái, chiếc tất rơi xuống gối cậu.</p>
+<p>"Thế ra tiền bối chỉ muốn lấy tất của em tập kích em đấy ạ?" Sắc mặt Asagiri Mizuki chẳng lấy gì làm dễ coi, "Em từng nói với tiền bối rồi nhỉ, em chỉ thấy một số chuyện sao cũng được, chứ đâu phải chẳng biết ghét cái gì."</p>
+<p>"Xin lỗi, không ngờ cậu lại chẳng tránh được."</p>
+<p>"Tấn công thân thể xong, giờ lại quay sang tấn công bằng lời nói ạ?"</p>
+<p>"Vào chuyện chính đi. Lúc thấy chiếc tất bắn về phía mình, cậu có né sang bên nhỉ?"</p>
+<p>"Em lại thấy câu ‘vào chuyện chính’ này giống đánh trống lảng hơn đấy. Vâng, em có né, rồi sao ạ?" Asagiri Mizuki liếc chiếc tất dưới sàn, chiếc tất này tập kích cô xong thì rơi xuống cạnh bàn.</p>
+<p>Cô ngẫm xem hành động ấy có thể ẩn chứa thâm ý gì, nhưng rất nhanh lại thấy nghe Minami Yuuki nói cũng thế, đỡ phải tự mình động não, bèn bỏ ý định tìm tòi.</p>
+<p>"Sao lại né?" Minami Yuuki hỏi.</p>
+<p>"Vì thấy tiền bối buông tay, không né thì chiếc tất sẽ đập vào người em chứ sao."</p>
+<p>"Sao buông tay ra chiếc tất lại đập vào người cậu?"</p>
+<p>"Câu hỏi cho trẻ mẫu giáo đấy ạ? Vì tất co giãn tốt, lại bị tiền bối kéo căng ra nhắm vào em."</p>
+<p>"Sao co giãn tốt lại bắn về phía cậu? Ở cấp độ vi mô hơn, cậu có hiểu rõ bên trong nó vận hành thế nào không?"</p>
+<p>Asagiri Mizuki nhíu mày, cô xếp bằng đôi chân trần, loáng thoáng hiểu ra vì sao Minami Yuuki nói thế.</p>
+<p>Cô đáp, "Quả thật em chẳng biết mấy thứ phân tử, nguyên tử trong chiếc tất vận hành thế nào mà sinh ra cái gọi là tính đàn hồi."</p>
+<p>"Cậu căn bản chẳng hiểu gì về lực đàn hồi, cậu chỉ tin là có nó, rồi vận dụng nó." Minami Yuuki tựa vào mép giường, cười nhìn Asagiri Mizuki.</p>
+<p>Asagiri Mizuki cảm thấy nụ cười này cũng như nụ cười của mình vừa rồi, mang ý giễu cợt, dẫu trên gương mặt tươi cười của Minami Yuuki chẳng lộ ra vẻ gì như thế. Cô hiểu ý Minami Yuuki rồi.</p>
+<p>"Cậu tin có tính đàn hồi, tin quả táo sẽ rơi xuống, tin cất bước sẽ tiến về phía trước, nhưng thật ra cậu chẳng hiểu những mối liên hệ ấy vận hành thế nào. Cậu chỉ biết kéo căng thì sẽ co lại, buông tay thì sẽ rơi xuống, nhấc chân lên là có thể bước về phía trước. Nào là lực đàn hồi, trọng lực, lực ma sát, mấy thứ ấy cậu chỉ biết tên, chứ chẳng biết rốt cuộc chúng sinh ra thế nào."</p>
+<p>Minami Yuuki nhìn cô gái, thấy cô chẳng phản bác, cậu bèn nói tiếp, "Cậu không hiểu những hiện tượng vật lý ấy, nhưng cậu tin là có chúng. Với cậu, trọng lực, lực đàn hồi, lực ma sát ấy, có gì khác tình yêu, tình bạn, lòng hổ thẹn đâu? Sao cậu chịu tin vào những mối liên hệ giữa các lực, lại chẳng chịu tin vào những mối liên hệ tình cảm ấy? Cậu bảo thứ tình cảm phải tin mới cảm nhận được là một thứ tín ngưỡng hư vô, vậy những quy luật vật lý phải tin mới vận dụng được linh hoạt, có phải cũng là một thứ tín ngưỡng hư vô không?"</p>
+<p>"Khoa học hiện nay căn bản chưa giải thích được cơ chế sâu xa nhất của các hiện tượng vật lý." Asagiri Mizuki phản bác, có điều trong lòng cô đã phần nào chấp nhận mớ lý lẽ xiên xẹo của Minami Yuuki.</p>
+<p>"Thế nên làm khoa học mới phải đưa ra đủ thứ giả thuyết đấy thôi, trước hết phải chọn tin vào một giả thuyết, mới có thể thật sự bắt tay vào nghiên cứu, tìm tòi." Minami Yuuki ngáp một cái, cậu nghĩ, mình đúng là rảnh quá hóa dở, mới đi nói mấy chuyện này với Asagiri Mizuki.</p>
+<p>Cậu chẳng phải nhà tư tưởng, nhà triết học gì, chẳng qua đang ngụy biện thôi, cậu biết, nói suông thế này chẳng thể thay đổi suy nghĩ của Asagiri Mizuki.</p>
+<p>"Có lẽ tiền bối nói cũng có lý, nhưng em vẫn giữ thái độ hoài nghi." Asagiri Mizuki nói, "Những hiện tượng vật lý này, em đều đích thân trải nghiệm rồi, còn mấy thứ tình yêu, tình bạn kia, em chưa từng cảm nhận được."</p>
+<p>"Nếu cậu không tin, có cảm nhận được đi nữa, cậu cũng sẽ cho là giả."</p>
+<p>Minami Yuuki chẳng định tranh luận tiếp, cậu quyết định đổi sang trò gì chạm đến lòng người hơn một chút, cậu nhìn Asagiri Mizuki, "Mizuki có muốn kết hôn với tôi không?"</p>
+<p>"Sao tự dưng lại nói đến chuyện này rồi?" Đôi mày thanh tú của Asagiri Mizuki lại nhíu vào, "Sao cũng được, chẳng kết hôn với tiền bối, em sống một mình cũng vui lắm."</p>
+<p>"Ồ? Mizuki định ở vậy cả đời à? Qua được cửa bạn bè với người nhà không?"</p>
+<p>"...Không qua được. Em không muốn bị đem ra làm gương xấu."</p>
+<p>"Tức là nhất định phải kết hôn rồi. Thế thì quay lại câu hỏi vừa nãy, Mizuki có muốn kết hôn với tôi không?"</p>
+<p>"...Muốn."</p>
+<p>Asagiri Mizuki biết rõ, ở bên Minami Yuuki, người hiểu cô, ở trước mặt cậu cô cũng chẳng cần ngụy trang, cuộc sống sau khi cưới của cô có thể thoải mái hơn. Cô muốn được thoải mái hơn một chút.</p>
+<p>Vả lại, Minami Yuuki rất đẹp trai, cô có thể chống cằm ngắm cậu cả ngày chẳng chán. Tất nhiên, cô cũng chẳng thấy nóng ran bứt rứt gì.</p>
+<p>"Xét về mặt hiện tượng," Minami Yuuki cảm thấy mình giống tên tội phạm cầm xúc xích dụ mèo con, "Quả táo rơi xuống là bằng chứng cho thấy có trọng lực, Mizuki muốn kết hôn với tôi là bằng chứng cho thấy có tình yêu."</p>
+<p>"Toàn lý lẽ xằng bậy." Asagiri Mizuki chẳng chấp nhận nổi, "Còn có người lấy nhau cho xong chuyện, có người lấy nhau vì lợi ích nữa."</p>
+<p>"Thế Mizuki lấy tôi là muốn kiếm đại một ông chồng, ai cũng được, hay là nhòm ngó tiền của tôi?"</p>
+<p>Đều không phải. Asagiri Mizuki thầm trả lời. Thế chứng tỏ cô chẳng phải vì muốn lấy cho xong chuyện, cũng chẳng phải vì lợi ích, cô muốn được thoải mái hơn. Nếu là trước kia, cô có thể đường hoàng nói thẳng ra, nhưng giờ cô lại đâm nghi, chẳng biết đây có phải cảm giác yêu đương không.</p>
+<p>"Thôi được rồi, tôi mệt rồi, cuộc họp hôm nay kết thúc ở đây, cậu mau về nhà đi." Minami Yuuki đưa tất cho cô gái, giục cô về.</p>
+<p>Thật ra lời cậu nói đầy rẫy sơ hở, đợi cô gái sực tỉnh, cứ nhằm mấy chỗ sơ hở ấy mà gặng hỏi, cậu sẽ đau đầu lắm đây.</p>
+<p>Đang thắng phải dứt khoát rời sân, có thế mới cầm chắc phần thắng trong tay, chuyện gì một khi đã dây dưa, thắng thua khó liệu lắm.</p>
+<p>Asagiri Mizuki đứng dậy, lòng cô rối bời.</p>
+<p>Tin hay không tin, bằng chứng của tình yêu, hai chuyện ấy quấn lấy nhau trong đầu khiến cô bực dọc, cô nóng lòng muốn đi, chỉ khoác vội chiếc áo khoác dài.</p>
+<p>"Tặng tiền bối đôi tất đấy." Cô xỏ đôi bốt cao cổ, rảo bước ra khỏi căn hộ.</p>
+<p>Cánh cửa ngoài tiền sảnh khép lại, một luồng gió lạnh lùa vào lúc cửa mở thổi qua người Minami Yuuki, cậu nhìn đôi tất trong tay, khó xử vô cùng.</p>
+<p>Cất thẳng vào ngăn kéo? Nhưng đây là đôi tất Mizuki vừa cởi ra, cất giữ tất dài còn nguyên mùi thế này biến thái quá.</p>
+<p>Giặt rồi cất đi? Nhưng đây là đôi tất Mizuki vừa cởi ra, đem giặt có phải hơi phí của trời không?</p>
+<p>Vứt vào sọt rác? Nhưng đây là đôi tất Mizuki vừa cởi ra, sọt rác có tài đức gì mà được nếm của ngon này!</p>
+<p>【Hai người vô tình nói đến chuyện tình yêu và tình bạn có tồn tại hay không, mấy lời bạn nói chơi lại khiến lòng Asagiri Mizuki rối loạn. Chẳng hỏi ra được Asagiri Mizuki có rời Nhật Bản hay không, trái lại còn nhận được đôi tất dài của Asagiri Mizuki, bạn khổ tâm lắm.】</p>
+<p>【Cân nhắc hồi lâu, bạn dọn trống một chiếc hộp đựng đồ, gấp đôi tất lại, đặt vào trong.】</p>
+<p>【Bạn thấy Asagiri Mizuki khá thú vị, nếu không có Nao, Yuuko và Reina, biết đâu bạn sẽ nghiêm túc yêu đương một phen với cô.】</p>
+<p>【Bạn lại nghĩ, nếu không có Nao, Yuuko và Reina, e rằng bạn và Asagiri Mizuki chẳng thể tiến triển đến bước này.】</p>
+<p>Tạm dừng những dòng chữ mô phỏng, Minami Yuuki đưa tay định xoa gương mặt hơi cứng đờ vì nói quá nhiều trong cảnh tượng ký ức.</p>
+<p>Đầu ngón tay vừa chạm má, cậu vội hất tay ra.</p>
+<p>Lòng bàn tay cậu dường như vẫn còn vương cảm giác chạm vào đôi tất dài, lấy bàn tay vừa sờ tất sờ lên mặt, cửa ải tâm lý này cậu không qua nổi.</p>
+<p>Cậu rời giường, ra tiền sảnh, đưa hai tay xuống dưới vòi nước ở bồn rửa, xả liền mười giây.</p>
+<p>Dòng nước máy trong veo mát lạnh róc rách cuốn trôi cảm giác còn vương trên tay cậu, hơi lạnh truyền tới khiến tinh thần cậu tỉnh táo hẳn.</p>
+<p>Cậu nhớ lại cảnh tượng ký ức. Cậu nghĩ, Asagiri Mizuki chẳng phải không có tình cảm, có lẽ tình cảm cũng chẳng hề nhạt nhẽo, cô gái này hoài nghi quá nhiều. Bảo cô không tin vào tình yêu và tình bạn, chi bằng nói cô cố chấp tin rằng tình yêu và tình bạn chẳng hề tồn tại.</p>
+<p>Chẳng biết vì sao cô lại có suy nghĩ như thế, lại vì sao cố tình giấu giếm.</p>
+<p>Cậu lại nghĩ, trong xã hội hiện đại, người không tin vào tình yêu, tình bạn đâu có ít, chẳng qua những người không tin thường chẳng giả vờ là mình tin thôi. Cũng thế, vì đủ thứ lý do, người đeo mặt nạ cho mình lúc giao tiếp với người khác cũng nhiều lắm. Nghĩ thế, Asagiri Mizuki lại thành một người bình thường như bao người khác rồi.</p>
+<p>Nếu đem kết luận này nói cho Asagiri Mizuki nghe, cô gái sẽ trả lời thế nào nhỉ?</p>
+<p>Chắc là "sao cũng được" rồi.</p>
+<p>Khóa vòi nước, cậu về phòng ngủ, nằm lên giường.</p>
+<p>Cậu nghĩ đến quãng đời mô phỏng sắp tới, rốt cuộc Asagiri Mizuki sẽ chọn ra đi hay ở lại đây?</p>
+<p>Đến Bắc Mỹ như lần mô phỏng đầu tiên, hay ở lại Nhật Bản như mấy lần sau?</p>
+<p>[Lược lời tác giả]</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-204.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-206.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

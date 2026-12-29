@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 237: Bữa cơm bảy người · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 237</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 237: Bữa cơm bảy người</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Mayu nghe bạn gọi một cái tên. Cái tên ấy khiến cô ngạc nhiên, mừng rỡ, lại có chút ngậm ngùi.】</p>
+<p>【Cô ra khỏi phòng bạn.】</p>
+<p>【Ngoài cửa sổ, mặt trời đã lặn. Đêm nay trăng tròn, treo trên nóc tòa nhà cao tầng đen sẫm phía trước, tỏa ánh sáng dịu nhẹ.】</p>
+<p>"...?"</p>
+<p>Minami Yuuki giơ tay chọc thật mạnh mấy cái vào giao diện mô phỏng.</p>
+<p>Tên đâu! Rốt cuộc mình nói gì, viết rõ ra xem nào!</p>
+<p>Minami Yuuki thấy trong ngực như có kiến bò.</p>
+<p>Cậu nghĩ, mấy đoạn mô phỏng gần đây có gì đấy là lạ, e rằng chuyện chẳng đơn giản như cậu nghĩ ban đầu. Cả cậu trong đời mô phỏng lẫn Mayu đều đang giấu giếm điều gì đó.</p>
+<p>Điều bản thân giấu giếm, những ý nghĩ mình ấp ủ trong đời mô phỏng này, trong tương lai này, cậu đã biết rồi. Chỉ chưa chắc rốt cuộc người ấy là ai, hay là ai với ai, hay lại là ai với ai với ai...</p>
+<p>Lần này, cậu trong đời mô phỏng đã gọi ra một cái tên giữa lúc ngủ mơ. Tên ai? Sao chỉ có một cái tên? Sao Mayu lại vừa mừng vừa buồn?</p>
+<p>Tên của ai có thể khiến Mayu bộc lộ cảm xúc như thế?</p>
+<p>Cái tên ấy là người cậu ưng ý nhất trong tương lai này ư? Không, hẳn là một trong những người cậu ưng ý nhất.</p>
+<p>Nếu chỉ ưng ý nhất một người, cậu cần gì phải đắn đo, cần gì phải sống đời độc thân hoàng kim. Chính vì thích từ hai người trở lên, mà chẳng thể có hết, cậu mới chọn giữ khoảng cách.</p>
+<p>Còn nguyên do cậu chẳng thể có hết... Minami Yuuki nhớ đến mấy đời mô phỏng của Mizuki, chậc lưỡi một tiếng.</p>
+<p>Xem tiếp mô phỏng vậy.</p>
+<p>【Bạn mơ thấy mấy người. Cụ thể mấy người, từng người trông ra sao, vừa tỉnh giấc bạn đã quên sạch. Bạn chỉ thấy mình vừa có một giấc mơ tuyệt đẹp.】</p>
+<p>【Đánh thức bạn, hay nói đúng hơn, điều đầu tiên bạn nghe thấy lúc tỉnh giấc, là tiếng hai người khe khẽ trò chuyện.】</p>
+<p>【Bạn chẳng vội mở mắt, nằm nghe lén hai người nói chuyện.】</p>
+<p>【Hai giọng nói, một hơi uể oải, một lanh lảnh vui tươi. Bạn nhanh chóng nhận ra giọng vui tươi là Mayu, còn giọng uể oải... là Asagiri Mizuki.】</p>
+<p>【Sao Mizuki lại ở nhà bạn?】</p>
+<p>【Chỉ Mayu có chìa khóa nhà bạn, nói cách khác, chính Mayu đã đưa cô đến.】</p>
+<p>Minami Yuuki ngoài đời cũng thắc mắc y hệt Minami Yuuki trong đời mô phỏng.</p>
+<p>Cậu kéo giao diện mô phỏng lên một chút. Trong mô phỏng, trước khi cậu tỉnh, chỉ có mình Mayu ở nhà cậu. Mayu nghe cậu nói mớ, nghe được một cái tên rồi ra khỏi phòng.</p>
+<p>Sau đó cậu tỉnh dậy, trong phòng có thêm Mizuki.</p>
+<p>"..."</p>
+<p>Là Mizuki ư? Lại là Mizuki sao?</p>
+<p>Minami Yuuki khó lòng tưởng tượng nổi. Tuy đời mô phỏng của Mizuki đã vượt mốc 90 điểm, tuy quá trình quanh co trắc trở đến nỗi cậu phải nhờ một phen đánh bậy đánh bạ mới gỡ được khúc mắc trong lòng thiếu nữ, tuy tình cảm Mizuki dành cho cậu có lẽ chẳng thua gì Nao, Yuuko và Reina, song về phía cậu, Mizuki lại là người cậu ít thân thiết nhất hiện giờ, cũng là người ít có khả năng nhất.</p>
+<p>Biết đâu tương lai xảy ra chuyện gì đấy? Dù sao hiện giờ cậu mới quen Mizuki được mấy hôm, lấy quan hệ hiện tại suy đoán tương lai cũng chẳng ổn lắm.</p>
+<p>Cậu đọc tiếp.</p>
+<p>【Hai người phụ nữ cùng mang họ Asagiri ấy đang nói chuyện thời trẻ của bạn. Mizuki kể, Mayu nghe.】</p>
+<p>【Bao nhiêu chuyện Mizuki kể, bạn chẳng còn chút ấn tượng nào. Áy náy vì mình đã quên, bạn lặng lẽ lắng nghe.】</p>
+<p>【Dần dà, bạn nhận ra có gì không ổn. Mizuki càng kể càng xa sự thật. Hóa ra nào phải bạn chẳng nhớ, là cô đang bịa chuyện lung tung.】</p>
+<p>【Bạn nghĩ, cô vẫn thích nói dối như xưa.】</p>
+<p>【Bạn khẽ cựa đầu, dọn đường cho màn tỉnh giấc của mình. Hai cô nhận ra bạn cử động, tiếng trò chuyện ngừng bặt.】</p>
+<p>【Trần nhà quen thuộc, phẳng phiu. Bạn giả bộ ngơ ngác ngắm trần nhà một lát rồi ngồi dậy.】</p>
+<p>【Mayu mừng rỡ chào bạn. Mizuki có phần lạnh nhạt, cô đi ra cửa, gọi lớn xuống lầu báo bạn đã tỉnh.】</p>
+<p>【Chẳng mấy chốc, một bóng dáng quen thuộc bước vào phòng. Trên chiếc khay cô bưng là một bát cháo trắng thơm ngọt.】</p>
+<p>【Là Asano Nao.】</p>
+<p>"...?"</p>
+<p>Sao Nao cũng xuất hiện rồi? Minami Yuuki cau mày. Cậu nhìn chằm chằm giao diện mô phỏng, nghĩ mãi chẳng ra.</p>
+<p>Nao cũng do Mayu đưa đến? Nói cách khác, cái tên cậu trong đời mô phỏng gọi ra cũng có thể là Nao?</p>
+<p>Nếu là Nao thì chẳng có gì bất ngờ cả.</p>
+<p>【Khay gỗ sẫm màu đặt xuống mặt tủ đầu giường bằng gỗ sáng màu. Nao bưng bát cháo trên khay lên đưa bạn.】</p>
+<p>【Bạn đón lấy bát, trong phòng ngủ tĩnh lặng vang lên tiếng húp cháo.】</p>
+<p>【Bạn còn chưa động thìa. Tiếng húp cháo phát ra từ bóng người thấp bé vừa bước vào.】</p>
+<p>【Ibuki Yuuko bưng một chiếc bát nhỏ đi vào, vừa nhấp từng ngụm cháo vừa vẫy tay chào bạn.】</p>
+<p>Đọc đến đây, Minami Yuuki day day trán, lại càng thắc mắc.</p>
+<p>Sao Yuuko cũng ló ra rồi?</p>
+<p>Rõ ràng cậu trong đời mô phỏng chỉ gọi một cái tên, sao Mizuki, Nao, Yuuko đều có mặt cả?</p>
+<p>Rốt cuộc cậu gọi ai? Rốt cuộc Mayu định làm gì?</p>
+<p>Đã có ba người rồi, thế hai người còn lại đâu?</p>
+<p>Minami Yuuki đọc tiếp. Quả nhiên, hai người còn lại cũng có mặt.</p>
+<p>【Nhìn bốn người trong phòng, bạn kinh ngạc vô cùng. Bạn nhìn cách bài trí phòng ngủ, xác nhận mình đang ở nhà mình, chẳng phải nhà Asano.】</p>
+<p>【Chợt nghĩ đến hai người còn lại, bạn húp nhanh hết bát cháo nóng rồi xuống lầu.】</p>
+<p>【Senju Kazumi ở phòng ăn, đang bưng từng đĩa thức ăn lớn nhỏ từ bếp ra bày lên bàn. Thấy bạn, cô nở nụ cười. Nụ cười ấy vẫn hệt như hơn hai mươi năm trước.】</p>
+<p>【Cô chỉ xuống sàn, bảo bạn Reina ở dưới đó.】</p>
+<p>【Bạn bước nhanh xuống tầng hầm, vào căn phòng cất tranh sơn dầu, gặp người cuối cùng.】</p>
+<p>【Nakajima Reina đứng trước tường, đăm đăm nhìn tranh bạn treo trên ấy.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Tầng hầm biệt thự có cách âm, bao nhiêu ồn ào bên trên cũng chẳng quấy rầy được sự tĩnh lặng dưới này. Hồi xây tầng hầm, Minami Yuuki vốn định dùng nơi đây làm xưởng vẽ.</p>
+<p>Bởi thế Nakajima Reina chẳng nghe thấy tiếng Mizuki gọi. Cô ngẩn ngơ ngắm bức tranh trước mặt.</p>
+<p>Nhìn đôi mắt cô, ký ức Minami Yuuki chợt quay về thuở hai người mới quen.</p>
+<p>Khi ấy Reina còn là thiếu nữ, thường ngồi trên giường bệnh, cứ thế ngắm núi Azuki đằng xa và vườn hoa nhỏ phía dưới.</p>
+<p>Bây giờ cũng vậy.</p>
+<p>Minami Yuuki nhìn bức tranh Reina đang mải ngắm. Là núi Azuki, núi Azuki giữa đêm, núi Azuki ẩn trong bóng tối chỉ còn đường nét mờ mờ, vắng lạnh vô ngần.</p>
+<p>"Chị thích bức này à?" Minami Yuuki đến bên cô.</p>
+<p>"Chị thích bức này, bức này, cả bức này nữa." Reina đưa ngón tay trắng ngần chỉ vào ba bức tranh khác.</p>
+<p>Cô quay sang nhìn Minami Yuuki, nở nụ cười hệt như Kazumi.</p>
+<p>Minami Yuuki nhìn mấy bức cô chỉ. Một bức vẽ vườn hoa nho nhỏ, một bức vẽ góc công viên, còn một bức là hồ Sora no Ike.</p>
+<p>"Chị không thích bức núi Azuki này à?" Cậu hỏi.</p>
+<p>Reina nhìn bức tranh một lát, lắc đầu. "Tối quá, thấy hơi cô đơn."</p>
+<p>Minami Yuuki ngạc nhiên vì cô nói trúng phóc cảm giác của cậu lúc vẽ bức tranh này.</p>
+<p>"Toàn là tranh Yuuki quý lắm nên mới cất riêng ở đây nhỉ? Chị gọi Nao với mọi người xuống xem được không?" Reina hỏi ý Minami Yuuki.</p>
+<p>Căn phòng chẳng lớn, bốn mặt tường treo kín tranh. Lạ một điều, những bức Reina bảo thích đều nằm sát nhau. Lạ hơn nữa, bốn bức tường treo tranh cách đều tăm tắp ấy lại chừa trống một khoảng ở giữa.</p>
+<p>"Chị xuống xem xong rồi mới nhớ ra phải hỏi ý em à?" Minami Yuuki nói.</p>
+<p>Reina chột dạ tránh ánh mắt cậu, lí nhí thanh minh, "Mayu tìm ra đấy, con bé bảo chị dưới này có tranh em chưa từng trưng bày bao giờ. Chị tò mò quá nên xuống xem thử."</p>
+<p>Cô cảm thấy đổ tội dụ dỗ cho Mayu cũng chẳng xóa được cái tội mình đã chịu để người ta dụ dỗ, bèn rảo bước trốn ra khỏi phòng, lên lầu báo cho mọi người.</p>
+<p>Chẳng bao lâu, Yuuko xuống.</p>
+<p>Cô đi một vòng ngắm hết tranh trong phòng rồi dừng lại ở một chỗ.</p>
+<p>Minami Yuuki day thái dương, lòng thầm thở dài. Sở dĩ cậu chưa từng đem những bức tranh này ra trưng bày chính là vì chẳng muốn để Reina và mấy cô kia trông thấy.</p>
+<p>Từ lúc vẽ xong, những bức tranh này vẫn lặng lẽ nằm trong căn phòng này, chưa từng đi đâu, ngoài cậu ra chưa ai từng xem. Phòng này chẳng cần người giúp việc theo giờ quét dọn, cậu tự mình làm lấy.</p>
+<p>Nào ngờ Mayu lại tìm ra chỗ này, còn mách cho Reina. Reina tự xuống xem rồi, lại muốn cho cả Yuuko và mọi người xem nữa.</p>
+<p>Giá lúc Mayu mách Reina cậu đã phát hiện ra, cậu còn có thể ngăn các cô vào đây. Nhưng giờ Reina đã xem tranh rồi.</p>
+<p>Reina đã xem thì giấu những người khác còn nghĩa lý gì nữa.</p>
+<p>Trừ phần của Kazumi và khoảng tường trống kia, những bức tranh còn lại đều chẳng nên xuất hiện ngoài đời thực. Chúng đáng lẽ chỉ tồn tại trong ký ức, chỉ tồn tại trong mộng.</p>
+<p>Ngoài những hồi ức, những bức tranh này còn là bằng chứng. Bằng chứng cậu đã lừa dối Nao, Yuuko, Reina và Mizuki.</p>
+<p>Minami Yuuki nhìn sang Yuuko. Bức tranh Yuuko đang đăm đăm ngắm vẽ một ngã tư giữa mùa hè.</p>
+<p>Bức này Minami Yuuki khá đắc ý. Cậu đã lột tả đến cùng cực bầu không khí vặn vẹo vì cái nóng thiêu đốt giữa hè, dáng vẻ dữ tợn đáng sợ của chiếc xe tải màu xanh lá. Trong tranh, ngoài trời, đường sá và nhà cửa, chỉ có độc một chiếc xe tải. Minami Yuuki thấy ý cảnh ấy cũng thật hợp.</p>
+<p>Ngắm xong tranh của mình, Yuuko lại xem lượt nữa tranh của những người khác rồi mới đến bên Minami Yuuki.</p>
+<p>Năm tháng chẳng để lại trên người cô bao nhiêu dấu vết. Giờ trông cô vẫn như một cô bé, một cô bé đang giận dỗi một mình.</p>
+<p>Môi cô mấp máy, rốt cuộc chẳng nói gì. Cô giơ tay sờ thật mạnh vào mông Minami Yuuki một cái rồi ra khỏi phòng.</p>
+<p>Người xuống tiếp theo là Nao.</p>
+<p>Vừa bước vào phòng, vừa trông thấy những bức tranh ấy, Nao khựng bước. Cô hốt hoảng cúi phắt đầu, toan lùi trở ra ngoài.</p>
+<p>Cô chẳng muốn trông thấy những thứ ấy, bởi cô cảm thấy Minami Yuuki chẳng muốn để cô trông thấy.</p>
+<p>Lùi ra rồi, cô lại trở vào phòng.</p>
+<p>Cô chợt nhớ Yuuki đang ở ngay bên cạnh. Chuyện này Yuuki đã đồng ý rồi.</p>
+<p>Trên bức tường đối diện cửa ra vào treo tranh của cô.</p>
+<p>Cô trông thấy nhà mình, ngôi nhà có vườn hoa nhỏ, đã sửa sang lại, khác hẳn nhà mình ngoài đời thực.</p>
+<p>Cô trông thấy một ngôi làng tuyết rơi, ngôi làng nơi bà ngoại cô ở.</p>
+<p>Cô còn trông thấy một bức chân dung, vẽ cô con gái chẳng hề tồn tại của mình, Yorihime Miu.</p>
+<p>Cô nghiêng người, cúi đầu xuống, chẳng để Minami Yuuki nhìn thấy mặt mình.</p>
+<p>Đợi cảm xúc cuộn trào trong lòng lắng lại, cô mới ngẩng đầu, ngắm tiếp tranh trên tường.</p>
+<p>Minami Yuuki tựa lưng vào khoảng tường trống, nhìn cô.</p>
+<p>Nao ngắm tranh lâu hơn Yuuko nhiều. Đến khi quay người, trong mắt cô vẫn đầy lưu luyến. Nào phải cô đã xem đủ, những bức tranh này cô ngắm bao nhiêu cũng chẳng đủ. Chỉ là cô thấy đã đến lúc nhường phòng triển lãm này cho Mizuki và Kazumi rồi.</p>
+<p>Nhìn Minami Yuuki, cô chẳng biết nói gì, đành cúi đầu vội vã đi ngang qua cậu.</p>
+<p>So với Nao, Yuuko và Reina, Mizuki thoải mái hơn nhiều. Tranh của cô ít nhất. Cô nhìn ngôi nhà trong mơ của mình nửa phút rồi quay người lại.</p>
+<p>"Thảo nào, em cứ thắc mắc mãi!" Cô mỉm cười với Minami Yuuki. "Có điều, bọn em biết chuyện này từ lâu rồi."</p>
+<p>Cô đang an ủi Minami Yuuki.</p>
+<p>Cô đi rồi, Kazumi thấp thỏm bước xuống. Thấy ai xem tranh về cũng ủ rũ, cô cứ ngỡ bên dưới là đầm rồng hang hổ.</p>
+<p>"Xin phép làm phiền." Cô lễ phép chào Minami Yuuki rồi bước đi trong phòng, giữa những bức tranh sơn dầu.</p>
+<p>Ngắm phong cảnh, ngắm nhà cửa, ngắm chân dung, lòng cô đầy thắc mắc. Cô chẳng biết những bức tranh ấy có ý nghĩa gì.</p>
+<p>Cuối cùng, cô trông thấy một cảnh quen thuộc. Một góc trường cấp ba Yamanashi tuyệt đối chẳng thể gọi là đẹp. Nền xi măng xám xịt, ba bề là tường, một mặt trông ra sân vận động bình thường chẳng có gì đặc biệt.</p>
+<p>Chính tại đây, cô đã mạnh dạn tiến một bước.</p>
+<p>Cô chẳng ngờ lại được thấy một bức tranh như thế ở nơi này.</p>
+<p>Nước mắt nóng hổi dâng đầy mi, lòng cô tràn ngập niềm vui thuần túy, khác hẳn Nao, Yuuko, Reina và Mizuki.</p>
+<p>Cô lại nhìn những bức tranh khác, đoán đấy là hồi ức của những người khác. Cô chẳng hiểu sao bốn người kia lại có nhiều kỷ niệm với cậu đến thế. Càng chẳng hiểu gặp chuyện vui đến thế này, sao tâm trạng bốn người kia lại phức tạp nhường ấy.</p>
+<p>Phải chăng vì nơi đây treo tranh của tất cả mọi người?</p>
+<p>Nghĩ đến đây, tâm trạng cô cũng phức tạp theo.</p>
+<p>Cô nhìn bức tranh thuộc về mình, nhìn thật lâu. Tranh là một mảnh vỡ của hồi ức. Những ấn tượng đẹp đẽ thuở ấy từ trong tranh chiếu vào mắt cô, lại rơi xuống đáy lòng cô, khiến cô chẳng nỡ rời đi.</p>
+<p>Cô muốn hỏi Minami Yuuki có thể bán bức tranh cho cô không, rồi lại nghĩ, bức tranh của mình đẹp nhất vẫn là khi được ở bên Yuuki.</p>
+<p>Mayu xuống lầu, giục Yuuki và Kazumi lên ăn cơm. Bát cháo Nao bưng cho Yuuki ít lắm, chỉ để cậu ăn lót dạ trước.</p>
+<p>Cô còn có chút tâm tư riêng. Cũng như Kazumi, cô thắc mắc sao Nao, Yuuko, Reina và Mizuki xem tranh xong lại có những biểu hiện phức tạp đến thế.</p>
+<p>Nhìn niềm vui trên gương mặt Kazumi, nhìn đôi mắt sáng ngời như vừa được dòng suối trong gột rửa của cô, Mayu yên tâm đôi chút. Phải phản ứng thế này mới đúng chứ!</p>
+<p>Căn phòng cất tranh này là do cô tình cờ tìm ra lúc đi loanh quanh trong nhà. Dựa vào mấy chuyện Nao, Yuuko, Reina và Mizuki từng kể, cô nhận ra vài bức trong số ấy vẽ lại kỷ niệm của họ. Nhất là bức núi Azuki, rõ quá rồi, thành thử cô mới bảo Reina xuống xem thử.</p>
+<p>Cô chẳng ngờ những bức tranh ấy đâu chỉ đơn giản là hồi ức.</p>
+<p>"Đi thôi, ăn cơm nào." Mayu nắm tay Kazumi, lại nắm lấy tay Minami Yuuki.</p>
+<p>Minami Yuuki chẳng né tránh, để mặc bàn tay mềm ấm của Mayu nắm lấy mấy ngón tay hơi lạnh của mình.</p>
+<p>Trong phòng ăn, Nao, Yuuko, Reina và Mizuki đã ngồi sẵn. Minami Yuuki cùng Kazumi và Mayu nhập bàn.</p>
+<p>"Nào, cạn ly!" Mayu nâng cốc nước ngọt. "Mừng chúng ta lại được đoàn tụ!"</p>
+<p>Bảy chiếc cốc thủy tinh chạm vào nhau, cái trước cái sau, cái mạnh cái nhẹ, tiếng vang lên chẳng đều chút nào. Vậy mà âm thanh trong trẻo, rộn rã ấy lại khiến cả bảy người cùng mỉm cười.</p>
+<p>Mayu để ý nét mặt từng người trên bàn ăn, nhất là Minami Yuuki. Cô đã dám chắc, Yuuki thấy thế này cũng hay.</p>
+<p>Thế là cô cũng thấy hay.</p>
+<p>Cô nhớ đến cái tên nghe được từ miệng Yuuki lúc chập tối.</p>
+<p>Cái tên ấy là cô, mà cũng chẳng phải cô.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-236.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-238.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

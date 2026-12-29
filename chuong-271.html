@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 271: Mayu muốn lấy ai · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 271</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 271: Mayu muốn lấy ai</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Mô phỏng bắt đầu】</p>
+<p>【Số lượt mô phỏng còn lại: 1】</p>
+<p>【Đối tượng mô phỏng: Asano Nao】</p>
+<p>【Thời điểm tải: Giữa Giai đoạn ấm áp】</p>
+<p>【Do mốc đã chọn chưa đủ rõ, hệ thống sẽ chọn ngẫu nhiên một ngày trong khoảng thời gian này làm bối cảnh cho quý khách】</p>
+<p>【Tóm tắt chuyện trước đó…】</p>
+<p>Minami Yuuki lại chọn mô phỏng với Asano Nao, lấy đúng đoạn cũ làm mốc cho lượt mô phỏng tự do.</p>
+<p>Nửa đầu phần tóm tắt giống hệt lần trước, Minami Yuuki đọc lướt qua. Sang nửa sau, nội dung đã thay đổi.</p>
+<p>【Hôm nay là sinh nhật chín tuổi của Mayu. Tối hôm trước, bạn và cả nhà mở tiệc mừng sinh nhật cô bé, vui chơi náo nhiệt tới tận khuya, đúng khoảnh khắc đồng hồ điểm mười hai giờ, cùng gửi lời chúc mừng tới cô bé.】</p>
+<p>【Sắp bước vào mô phỏng tự do, xin quý khách nằm xuống ở nơi an toàn. Lượt mô phỏng tự do này sẽ tiêu tốn 30 phút ngoài đời thực (thời gian mô phỏng 24 giờ)】</p>
+<p>【Mô phỏng tự do bắt đầu】</p>
+<p>Minami Yuuki nhắm mắt. Mở mắt ra, trước mặt là màn mưa miên man.</p>
+<p>Mayu chín tuổi áp người lên cửa kính sát sàn, ngắm khu vườn tắm mưa bên ngoài. Cô bé mặc bộ đồ ngủ gấu con, chiếc mũ trùm hình đầu gấu buông sau lưng, hai con mắt vẽ thật to nhìn Minami Yuuki.</p>
+<p>Đáng yêu ra phết.</p>
+<p>Minami Yuuki bước tới bắt gọn quý cô gấu con vào lòng, ngồi xuống sô pha.</p>
+<p>Cậu đang ở phòng khách nhỏ trên tầng hai tòa nhà kiểu Tây. Nao, Yuuko và bọn Miu ở tầng một, đang bàn kế hoạch đi chơi. Hôm nay sinh nhật Mayu, Nao và các cô tặng cô bé một tấm phiếu đặc biệt, "Phiếu độc hưởng Yuuki". Dùng phiếu này được độc chiếm Minami Yuuki trọn một ngày.</p>
+<p>Vốn phiếu ấy chỉ phát cho thế hệ các bà mẹ như Nao. Đám con cháu bên dưới chỉ có mỗi Mayu được hưởng.</p>
+<p>"Đang xem gì thế?" Minami Yuuki vươn cổ, từ trên nhìn xuống đôi mắt Mayu.</p>
+<p>"Hai con chim trong ao đang đánh nhau!" Mayu ngẩng đầu, đôi mắt trong veo nhìn Minami Yuuki, ánh lên vẻ háo hức phấn khích.</p>
+<p>Chim đánh nhau chẳng hiếm, hiếm là đánh nhau mà lọt được vào mắt Mayu.</p>
+<p>Minami Yuuki nhìn ra ao, xác nhận hai con chim kia quả thật chỉ đánh nhau bình thường, yên tâm hẳn.</p>
+<p>"Đi, mình ra xem." Cậu đột ngột bật dậy khỏi sô pha, làm cô bé hoảng hốt ôm chặt cổ cậu.</p>
+<p>Nao, Yuuko và mọi người đã đi rồi, trong nhà chỉ còn cậu và Mayu. Hai người che chung một chiếc ô, theo lối lát đá gần nhất ra bờ ao.</p>
+<p>Trận chiến đã kết thúc. Hai con chim mỗi con một bên ao, đang rỉa lông. Mưa giăng như tơ, bay xuống đôi cánh trắng muốt của chúng, đọng thành giọt lăn xuống mặt ao.</p>
+<p>Mayu nhìn một lát đã hết hứng, vùi mặt vào vai Minami Yuuki.</p>
+<p>"Hôm nay em muốn đi đâu chơi?" Minami Yuuki hỏi, để ý quan sát nét mặt cô bé. Mayu lúc này hẳn vẫn là Mayu bình thường.</p>
+<p>Mayu lắc đầu, trán cọ khẽ lên vai Minami Yuuki, đôi tay ôm cậu siết chặt hơn chút nữa.</p>
+<p>"Chẳng muốn đi đâu hết, em muốn ở nhà chơi game với anh."</p>
+<p>"Chơi gì? Đôi Rối Đồng Hành? Hội Bạn Rừng Thú Nhân?"</p>
+<p>"Hội Bạn Rừng Thú Nhân!" Cô bé vui vẻ ngẩng đầu, "Anh sang đảo của em đi!"</p>
+<p>"Lôi anh sang làm nô lệ xây đảo cho em à?" Minami Yuuki bế cô bé quay người đi về tòa nhà kiểu Tây.</p>
+<p>"Lúc lôi em đi làm việc cho anh, anh có nói thế đâu!" Cô bé tức tối đấm người đàn ông đang bế mình một cái.</p>
+<p>"Rồi rồi rồi, tiểu chủ Mayu ngồi vững nhé."</p>
+<p>Trong tiếng kêu thảng thốt của cô bé, Minami Yuuki nhấc bổng cô lên, đặt ngồi trên vai mình.</p>
+<p>Chiếc ô theo đó nghiêng sang một bên, mấy hạt mưa tạt vào, hắt lên người cả hai một làn mát lạnh.</p>
+<p>Mayu nhanh chóng nếm được cái thú cưỡi ngựa. Cô bé kẹp chặt cổ Minami Yuuki, hai tay vịn đầu cậu, ngắm phong cảnh khác hẳn ngày thường, cười lên giòn tan.</p>
+<p>Về tới nhà, hai người thay đồ khô, vào phòng game tầng hai cầm tay cầm của mình lên.</p>
+<p>Mayu đã tính từ trước, lấy ra bản kế hoạch của mình, cùng Minami Yuuki mở công trường xây dựng rầm rộ trên hòn đảo trong game.</p>
+<p>Làm cả ngày chưa đủ, sáng hôm sau hai người lại cắm cúi làm thêm nửa buổi, cuối cùng cũng hoàn thành bản thiết kế của cô bé.</p>
+<p>"Xong rồi!" Mayu buông tay cầm, nhào vào lòng Minami Yuuki.</p>
+<p>Cái đầu nhỏ tì lên bụng Minami Yuuki, ra sức cọ qua cọ lại, cô bé dùng cách tiếp xúc có phần mạnh bạo ấy để bày tỏ niềm vui. Minami Yuuki ngồi xếp bằng, tóc cô bé xõa ra, quệt qua phần da hở dưới ống quần cậu, nhồn nhột.</p>
+<p>Cậu nhìn màn hình điện thoại, còn nửa tiếng nữa chuông báo thức mới reo, lại nhìn hòn đảo trên màn hình game. Đảo xây dựng công phu lấy hai màu trắng đỏ làm chủ đạo, kết hợp những nét đặc trưng của lễ cưới cả phương Đông lẫn phương Tây.</p>
+<p>Cậu xoa đầu cô bé, "Mayu muốn lấy ai trên hòn đảo này thế?"</p>
+<p>"Chẳng nói cho anh biết đâu!" Mayu ngáp một cái, rúc sâu thêm vào lòng Minami Yuuki, lẩm bẩm, "Em buồn ngủ quá, em ngủ một lát đây."</p>
+<p>Minami Yuuki đặt tay lên lưng cô bé, cảm nhận hơi thở cô bé dần đều đặn. Miu vâng lệnh đến thăm dò tình hình bên trong, khẽ đẩy cửa ra. Minami Yuuki chỉ Mayu đang nằm sấp trên đùi mình, dựng một ngón tay trước môi. Miu gật đầu, lại khép cửa.</p>
+<p>Minami Yuuki đặt màn hình điện thoại ở chế độ luôn sáng, nhìn thời gian trên ấy chầm chậm trôi. Hộp thoại báo thức vừa bật ra, cậu lập tức chạm vào tắt chuông.</p>
+<p>Đến giờ rồi.</p>
+<p>Cậu nhìn Mayu trên đùi. Lần này liệu có thay đổi gì nữa không?</p>
+<p>Nếu được, cậu mong chuyện bất thường đừng chỉ giới hạn ở mặt tinh thần, bên vật chất cũng biến đổi chút đỉnh đi, chẳng hạn biến Mayu thành cáo con lông vàng, tiểu mị ma tóc hồng, búp bê nhỏ tóc trắng.</p>
+<p>Một phút trôi qua, lẽ ra đã đến lúc kết thúc mô phỏng tự do, vậy mà cậu vẫn ở trong tòa nhà kiểu Tây, Mayu vẫn ngủ trên đùi cậu.</p>
+<p>Cậu nhìn đăm đăm tóc Mayu. Những sợi tóc đen như mực chẳng ngả vàng, chẳng hóa hồng, cũng chẳng chuyển trắng.</p>
+<p>Cậu lại nhìn màn hình điện thoại. Mười phút nữa trôi qua, cậu thấy đùi nhẹ bẫng. Mayu đã bò dậy.</p>
+<p>Cô bé mở đôi mắt mờ mịt, nhìn Minami Yuuki đăm đăm ba giây, nhào vào ngực cậu.</p>
+<p>Minami Yuuki vòng tay đỡ eo cô bé, biết giờ có thể hỏi rồi.</p>
+<p>"Yuuki chỉ cần cố gắng thêm với ba cô gái xinh đẹp nữa là được." Mayu đoán ra nỗi thắc mắc của Minami Yuuki. Cô bé chẳng đáp vì sao, chỉ bảo cậu phải làm thế nào.</p>
+<p>Cô bé lại nói, "Em đợi Yuuki ở tương lai."</p>
+<p>"Vì sao…"</p>
+<p>"Đợi Yuuki đem hạnh phúc đến cho cả Shizuka, Ruri và Kobato," cô bé ngẩng đầu, "lúc ấy anh sẽ được gặp em."</p>
+<p>Minami Yuuki thấy giọng Mayu như vọng từ xa. Cậu biết đây là dấu hiệu mô phỏng tự do sắp kết thúc.</p>
+<p>"Đừng dừng lại nhé, phải dịu dàng với các chị ấy đấy."</p>
+<p>Lời cuối của Mayu còn văng vẳng bên tai, cậu đã chẳng nhìn rõ mặt cô bé nữa.</p>
+<p>【Mô phỏng tự do kết thúc】</p>
+<p>Minami Yuuki mở mắt, bóng tối tràn ngập tầm nhìn. Bàn tay cậu bất giác siết lại, chạm phải một vùng mềm mại, bên tai vang lên tiếng Nao khẽ kêu.</p>
+<p>Rút tay khỏi đùi Nao, thân hình căng cứng của Minami Yuuki thả lỏng dần. Cậu tựa cả sức nặng lên người cô chị nghiện ở nhà, khẽ hít hà hương thơm trên da cô, nhớ lại những lời Mayu nói.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-270.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-272.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

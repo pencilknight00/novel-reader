@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 218: Là chú, không phải anh · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 218</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 218: Là chú, không phải anh</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Mayu chẳng hứng thú với game, quà vặt và truyện tranh, cũng chẳng đặc biệt thích vẽ vời gì, cô bé thấy ở nhà một mình cũng tốt.】</p>
+<p>【Nhưng cô bé nhận ra, ông bà nội hay ông bà ngoại đều rất vui khi biết cô bé có thể đến chỗ bạn. Đến tối, lúc gọi video cho bố mẹ, bố mẹ nghe chuyện cũng mừng ra mặt.】</p>
+<p>【Cô bé thắc mắc, rốt cuộc bạn là người thế nào mà cả nhà cô bé ai cũng quý trọng đến thế.】</p>
+<p>【Tám giờ sáng hôm sau, bạn lái xe đến nhà Asagiri, người lớn đã ra cửa tiệm làm việc cả rồi. Mayu ở nhà một mình, đang nhoài người bên cửa sổ ngóng ra, thấy bạn xuống xe, cô bé mở cửa đi ra.】</p>
+<p>【Bạn định dẫn cô bé đi ăn sáng, nào ngờ cô bé ăn rồi, tự nấu mì ăn.】</p>
+<p>【Bạn vào cửa hàng tiện lợi mua hai cái bánh bao nhân thịt, một nắm cơm. Bạn chia cho cô bé một cái bánh bao, cô bé lễ phép từ chối. So với Saki gặp ai cũng thân, Mayu hướng nội hơn, bạn nghĩ, điểm này hẳn thừa hưởng từ Kouichi.】</p>
+<p>【Lần đầu làm thân của bạn kết thúc trong thất bại. Mấy năm nay bạn mải đi đây đi đó tìm cảm hứng, bỏ bẵng cô bé, Mayu hơi lạ bạn.】</p>
+<p>【Đến xưởng vẽ, bạn bắt đầu thử lần thứ hai.】</p>
+<p>【Xưởng vẽ là cơ ngơi bạn tậu mấy năm trước, cả thảy ba tầng, chia làm khu sinh hoạt và khu làm việc. Bạn ít ở Misaki, thành thử cũng hiếm khi đến đây. Lúc bạn vắng nhà, người dọn dẹp đến quét tước đúng giờ, thi thoảng Kokoa cũng ghé ở vài hôm.】</p>
+<p>【Bạn dẫn Mayu vào phòng giải trí, khoe bộ sưu tập đĩa game và truyện tranh khổng lồ của mình, mong được thấy vẻ ngạc nhiên và vui sướng trên mặt cô bé, rồi cùng chơi game cho thân nhau hơn. Kế sách thất bại, cô bé chẳng hào hứng là bao.】</p>
+<p>【Bạn lại dẫn Mayu sang khu sinh hoạt, cho cô bé xem căn phòng nhỏ của mình. Trong căn phòng màu hồng bày la liệt búp bê Nhật và thú nhồi bông, toàn là hàng tồn kho Kokoa để ở xưởng vẽ. Bạn phải chịu ký mấy điều ước bất bình đẳng mới lấy được chỗ búp bê và thú bông này từ tay Kokoa.】</p>
+<p>【Lần này Mayu đã có phản ứng, cô bé bước lên, rón rén sờ quần áo búp bê, chạm thử mình thú bông. Bạn tưởng cô bé thích, nào ngờ câu đầu tiên cô bé hỏi bạn là mấy thứ này đắt lắm phải không, cô bé chẳng cần đâu.】</p>
+<p>【Bạn bảo là em gái tặng, Mayu lại khăng khăng đòi bạn trả cho em gái.】</p>
+<p>【Bạn nhận lời cô bé, kế làm thân lại thất bại.】</p>
+<p>【Đến đây bạn đã hiểu, mấy chiêu dỗ bé gái bình thường chẳng ăn thua với Mayu. Quả nhiên, bạn dẫn Mayu đến phòng quà vặt, phòng đàn rồi phòng vẽ, chẳng nơi nào khơi được hứng thú của cô bé.】</p>
+<p>【Trong phòng trà, bạn chán nản nằm dài trên chiếu tatami.】</p>
+<p>Một cảnh tượng ký ức hiện ra.</p>
+<p>Mayu chăm chú ngắm bình hoa trên bàn trà một lát. Những đóa hoa trong bình trắng rực rỡ khoe sắc, riêng một cành còn chúm chím nụ, e ấp khép những cánh non che kín nhụy hoa.</p>
+<p>Trong cả bình hoa muôn màu ấy, duy có cành này chưa nở. Lạ ở chỗ, nụ hoa khép kín chẳng hề lạc lõng, trái lại, bao nhiêu đóa hoa nở rộ kia như chỉ để tôn nụ hoa ấy lên.</p>
+<p>Trong cái đầu nho nhỏ của cô bé chợt nảy ra tên một môn nghệ thuật cô bé mới chỉ nghe nói đến — cắm hoa.</p>
+<p>Hoa trong bình mỗi cành một vẻ, khác màu, khác cả độ nở, thế mà lại hài hòa đến vậy, cô bé nghĩ, hẳn phải là thầy cắm hoa chuyên nghiệp mới làm được.</p>
+<p>Bình hoa ấy như thu nhỏ ấn tượng của cô bé suốt một vòng tham quan vừa rồi. Đĩa game và truyện tranh kín cả tường, búp bê và thú bông đắt tiền bày đầy phòng ngủ, bánh kẹo hiệu nổi tiếng xếp chật các kệ, rồi cơ man nào là nhạc cụ và họa cụ trong phòng đàn, phòng vẽ, tất thảy đều khiến cô bé nhận thức rõ một chuyện.</p>
+<p>Anh trai trước mặt là một người giàu, giàu nứt đố đổ vách.</p>
+<p>Từ lúc nhận ra chuyện ấy, suốt dọc đường cô bé cứ nơm nớp, chỉ sợ mình làm hỏng thứ gì, khiến nhà mình vốn đã túng thiếu lại càng thêm khốn đốn.</p>
+<p>Đồng thời, lòng cô bé đầy thắc mắc. Sao nhà mình nghèo rớt mồng tơi lại quen được một người giàu sụ thế này?</p>
+<p>Sao người giàu sụ này lại đón cô bé đến nhà?</p>
+<p>Cô bé cảm nhận được người ta cố ý dỗ mình vui, nhưng cô bé thật sự chẳng đặc biệt thích mấy thứ kia.</p>
+<p>Ngồi trong phòng trà im ắng, cô bé bắt đầu thấp thỏm. Nhớ đến mấy câu chuyện nhân viên với tổng giám đốc từng xem cùng mẹ, cô bé đâm hoảng, có phải mình vừa phụ lòng tốt của người ta không? Liệu người ta có phật ý, rồi như trên ti vi, chèn ép chuyện làm ăn nhà mình, khiến ông bà nội, ông bà ngoại phá sản, cả nhà phải chen chúc trong căn phòng chỉ rộng bằng ba tấm chiếu tatami không?</p>
+<p>Giờ người ta nằm bò trên chiếu tatami hơn một phút rồi, thế là giận rồi à?</p>
+<p>"Anh ơi?" Cô bé đứng lên, đi đến tủ trà bên cạnh, "Để em pha trà nhé."</p>
+<p>Minami Yuuki ngẩng đầu, mỉm cười, "Mayu còn biết trà đạo nữa à?"</p>
+<p>"Ông ngoại em thích, ông dạy em rồi." Mayu thở phào, người ta còn cười, xem chừng cửa tiệm nhà mình tạm thời chưa phá sản.</p>
+<p>Cô bé lấy bộ đồ trà ra, thao tác ra dáng lắm, chẳng mấy chốc, trước mặt Minami Yuuki đã có một bát trà Nhật.</p>
+<p>Minami Yuuki bưng bát trà lên nhấp một ngụm, khác biệt tinh tế giữa các loại trà thì cậu chẳng nếm ra, nhưng ngon dở đại khái vẫn phân biệt được, tay nghề cô bé khá lắm.</p>
+<p>Có bát trà điều hòa, bầu không khí giữa hai người ấm lên đôi chút, từ đông giá rét chuyển sang thu se lạnh.</p>
+<p>Minami Yuuki nhân cơ hội hỏi, "Mayu thích gì?"</p>
+<p>"Dạ?" Cô bé hơi lúng túng, cô bé chưa nghĩ xem mình thích gì bao giờ.</p>
+<p>"Có muốn thứ gì không? Vốn định cho cháu game, truyện tranh, quà vặt với đồ chơi, nhưng hình như cháu chẳng thích cái nào cả."</p>
+<p>"Vừa rồi anh nghĩ chuyện này đấy ạ?"</p>
+<p>"Chú, không phải anh. Chú cứ tưởng trong ngần ấy thứ thế nào cũng có thứ Mayu thích, ai ngờ trượt hết. Chú bị đả kích nặng lắm, chỉ muốn chui xuống dưới chiếu tatami thôi."</p>
+<p>Câu trả lời của Minami Yuuki khiến cô bé ngạc nhiên. Hóa ra anh ấy nằm bò ra sàn chẳng phải vì giận, mà đang rầu xem có phải cô bé chẳng thích món nào không. Trùng hợp thật, cô bé cũng đang rầu xem có phải anh ấy giận rồi không.</p>
+<p>Vừa hiểu lầm vừa trùng hợp thế này, cô bé thấy buồn cười, bèn nói, "Đâu phải em không thích."</p>
+<p>"Nhưng cũng chẳng thích lắm nhỉ?" Nhìn gương mặt non nớt tươi cười của cô bé, lòng Minami Yuuki bình lặng lại.</p>
+<p>"Búp bê thì em thích lắm."</p>
+<p>"Thế mang về đi."</p>
+<p>"Không được, đắt lắm!" Mayu lắc đầu quầy quậy, "Em không nhận đồ đắt thế của anh được."</p>
+<p>"Ừm, thế cứ để ở phòng ấy vậy, Mayu muốn đến ngắm lúc nào cũng được. Dù sao để phòng khác cũng chỉ để đấy thôi."</p>
+<p>Minami Yuuki nói thế, Mayu hết lý do từ chối. Cô bé nghĩ, búp bê vẫn ở nhà anh ấy, chẳng tính là cho mình. Cô bé nào biết, thứ Minami Yuuki định cho cô bé là cả xưởng vẽ.</p>
+<p>Bưng bát trà lên uống cạn chỗ trà còn lại, Minami Yuuki nhẹ nhàng đặt bát xuống, quay về một chuyện lúc nãy.</p>
+<p>"Mayu phải gọi chú là chú, chú lớn hơn Kouichi năm tuổi cơ mà." Cậu nhìn cô bé.</p>
+<p>"Mẹ bảo em phải gọi anh là anh." Mayu tỏ vẻ khó xử.</p>
+<p>"Saki ấy à? Kệ cô ấy!"</p>
+<p>Minami Yuuki muốn sửa cách xưng hô của cô bé, nhưng nhìn đôi mắt kiên quyết kia, cậu biết mình sửa cũng bằng thừa.</p>
+<p>"Gọi chú!"</p>
+<p>"Anh."</p>
+<p>"Là chú!"</p>
+<p>"Anh."</p>
+<p>"Gọi ông cũng được."</p>
+<p>"Anh."</p>
+<p>"Chậc, con nhóc này bướng thật đấy." Minami Yuuki thôi chẳng sửa nữa, cậu lấy thất bại trong trận giao phong này làm vốn, đổ vào chiến trường tiếp theo.</p>
+<p>Cậu nói, "Anh thì anh vậy. Nhưng Mayu phải nói cho anh biết em muốn gì mới được."</p>
+<p>Mayu do dự một lát, chuyện xưng hô cô bé đã làm trái ý Minami Yuuki, trong lòng áy náy, đến chuyện này chẳng tiện cứng đầu nữa.</p>
+<p>Cô bé nghĩ đến một việc ở nhà không làm được, ngẩng đầu nhìn Minami Yuuki, "Em trồng ít thứ được không ạ?"</p>
+<p>"Được chứ. Sân sau còn nhiều đất trống lắm, em muốn trồng gì?" Minami Yuuki hào hứng hỏi, "Hoa nhài? Thủy tiên? Bìm bìm? Hay cây anh đào gì đấy?"</p>
+<p>Cậu nghĩ, quả nhiên đến Mayu cũng có sở thích như những cô bé bình thường. Chẳng biết cô bé thích hoa gì.</p>
+<p>"Giá đỗ."</p>
+<p>"...Hửm?"</p>
+<p>Minami Yuuki chẳng ngờ lại nghe được hai chữ này từ miệng cô bé, cậu ngập ngừng, "Có loài hoa tên là giá đỗ à?"</p>
+<p>"Không phải hoa, giá đỗ ấy, giá đỗ để ăn ấy ạ."</p>
+<p>Đã nói ra nguyện vọng rồi, Mayu chẳng giấu giếm nữa. Hai tay chống lên mặt bàn, cô bé đang ngồi quỳ bỗng vươn thẳng người, đôi mắt nhìn chăm chăm vào mặt Minami Yuuki sáng rực vẻ háo hức.</p>
+<p>Vẻ phấn khích Minami Yuuki tìm đủ cách dùng game, quà vặt và đồ chơi để khơi lên, giờ lại nhờ giá đỗ mà hiện rõ trên mặt cô bé.</p>
+<p>Mayu trình bày kế hoạch của mình, "Chẳng cần trồng ngoài sân đâu, chỉ cần cho ít đất vào thùng xốp, trồng trong góc phòng trống là được rồi!"</p>
+<p>"Sao lại muốn trồng giá đỗ?" Minami Yuuki khó hiểu.</p>
+<p>"Vì vừa rẻ, vừa ngon, lại dễ trồng. Trồng giá đỗ rồi là khỏi cần mua rau, tiết kiệm được bao nhiêu tiền! Hồi trước em trồng ở nhà một tháng, tiền mua rau bớt được nhiều lắm, thế mà ông nội chẳng cho trồng nữa, nhân lúc em đi học vứt hết cả đi!"</p>
+<p>Nói đến đây, đôi má nhỏ nhắn trắng trẻo của cô bé phồng lên, mắt đượm vẻ oán hờn. Cô bé chẳng hiểu, vì sao ông nội lại cản trở đại nghiệp tiết kiệm tiền của mình, làm ra chuyện tàn nhẫn đến thế với đám giá đỗ của mình.</p>
+<p>Rõ ràng nhà mình nghèo thế, còn mắc nợ nữa, sao lại tiêu pha hoang phí thế nhỉ? Lấy giá đỗ thay rau vừa rẻ vừa tốt biết mấy!</p>
+<p>Hồi trồng giá đỗ, cô bé còn tính xem có nên ăn thử rong nước không, ai ngờ đến giá đỗ cũng chẳng sống sót nổi!</p>
+<p>"Ha ha ha, ra là thế."</p>
+<p>Minami Yuuki thầm nghĩ, anh mà là ông nội em, đời nào anh để em trồng được đến một tháng, ăn giá đỗ tiết kiệm thì tiết kiệm thật, nhưng ăn độc giá đỗ ai mà chịu nổi!</p>
+<p>Cậu đưa tay véo véo má cô bé, cảm giác quen thuộc nơi đầu ngón tay đưa tâm trí cậu vượt qua thời không, trở về một dòng thế giới khác.</p>
+<p>Cậu cảm thán, "Đúng là Mako có khác."</p>
+<p>"Mako?" Mayu nghiêng đầu, ngơ ngác nhìn Minami Yuuki.</p>
+<p>Minami Yuuki vừa định kiếm bừa một cái cớ cho qua, cô bé đã tự tìm được lời giải thích.</p>
+<p>"Em biết rồi, tên thân mật đúng không!" Cô bé xoa cằm, "Mayu với Mako à, ừm, nghe cũng hay đấy, đặc cách cho anh gọi em như thế."</p>
+<p>"Nhưng mà," cô bé để lộ chút láu lỉnh đáng yêu của tuổi mình, "em được trồng giá đỗ đấy chứ ạ?"</p>
+<p>"Trồng đi," Minami Yuuki vung tay, "Chỉ cần em trồng xuể, trồng bao nhiêu cũng được!"</p>
+<p>"Hoan hô!" Mayu siết chặt hai nắm tay bé xíu, nhảy bật lên khỏi chiếu tatami, hăng hái vô cùng, "Nhất định em sẽ chăm giá đỗ thật tốt!"</p>
+<p>Cảm nhận được bầu nhiệt huyết của cô bé, Minami Yuuki chợt giật mình, có phải mình vừa đồng ý một chuyện chẳng nên đồng ý không nhỉ?</p>
+<p>Chắc không sao đâu? Trồng xong cho cô bé mang về nhà, đi gieo họa cho ông bà nội, ông bà ngoại của cô bé, đằng nào cũng chẳng gieo họa đến cậu được.</p>
+<p>Cậu yên tâm rồi.</p>
+<p>【Thấy bạn ủ rũ, Mayu bận lòng, chủ động bắt chuyện với bạn. Bạn nhân cơ hội thăm dò địch tình, chờ thời cơ tiến công. Bạn chẳng ngờ, thứ giúp bạn phá vỡ thế bế tắc lại là giá đỗ.】</p>
+<p>【Được bạn cho phép, cô bé lập tức bắt tay vào việc. Bạn lục phòng chứa đồ, tìm được bao nhiêu là thùng xốp.】</p>
+<p>【Hai người cùng đi mua giá đỗ, đào đất, gieo trồng.】</p>
+<p>【Ngày nào đến xưởng vẽ của bạn, việc đầu tiên Mayu làm cũng là đi ngắm giá đỗ của mình. Cô bé nhiệt tình với giá đỗ đến mức bạn hơi ghen tị, trong lòng mưu tính kế sát hại giá đỗ, nhưng chưa ra tay.】</p>
+<p>【Giá đỗ lớn rất nhanh, thu hoạch lứa đầu xong, bạn đưa cô bé một thùng các tông, lái xe chở cô bé và giá đỗ của cô bé về nhà Asagiri.】</p>
+<p>【Bốn ông bà ra cửa đón, trông thấy giá đỗ, vẻ mặt phức tạp vô cùng, vừa kinh ngạc, vừa sợ hãi, vừa bất lực, vừa buồn nôn. Trước khi bốn ông bà kịp nhìn sang, bạn đã nổ máy chạy trốn khỏi nhà Asagiri.】</p>
+<p>【Sau đấy bạn nghe Mayu kể, bà nội mang giá đỗ đi đổi rau khác rồi. Cô bé đắc ý vì giá đỗ của mình hữu dụng, càng chăm chút mấy thùng xốp kỹ hơn, còn mở rộng quy mô.】</p>
+<p>【Bạn điều tra sơ qua, phát hiện bà nội đem giá đỗ cho người lang thang, chỗ rau kia là bà bỏ tiền mua, chẳng phải đổi về. Bạn giấu Mayu chuyện này.】</p>
+<p>【Để giúp nhà Asagiri ngăn họa giá đỗ lan rộng, bạn nhắn tin cho bạn bè, lấy đồ linh tinh của các cô ấy chất đầy những phòng trống trong xưởng vẽ, khiến đại nghiệp trồng giá đỗ của Mayu đành ngừng bành trướng vì thiếu mặt bằng.】</p>
+<p>【Có lần Oda Youta đến thăm bạn, thấy hai bên hành lang toàn giá đỗ, cười nhạo chỗ bạn là xưởng giá đỗ, bạn là tiên ông giá đỗ.】</p>
+<p>【Mayu phản bác, bảo cô bé mới là tiên ông giá đỗ, lúc Oda Youta về còn dúi cho cậu ấy một thùng giá đỗ.】</p>
+<p>【Nhìn Oda Youta khổ sở ôm thùng giá đỗ, bạn thấy thú vị lắm.】</p>
+<p>【Giá đỗ lớn lên từng ngày, tình cảm giữa bạn và Mayu cũng lớn lên từng ngày. Chuyện gì cô bé cũng rất biết chừng mực, duy có chuyện phát triển nghề trồng giá đỗ là hơi cuồng nhiệt. Bạn thấy thế cũng hay, Mayu cứ khách sáo mãi thì hai người chẳng bao giờ thân nhau được.】</p>
+<p>【Bạn hỏi Mayu có muốn trồng rau ở sân sau không. Cô bé mừng lắm, nhưng ngắm hoa tươi rực rỡ và những bụi cây xanh mướt ngoài sân, lòng chẳng nỡ, đành từ chối ý tốt của bạn.】</p>
+<p>【Bạn nhận ra cô bé đã động lòng, vì đại nghiệp trồng rau của cô bé, bạn lạnh lùng xuống tay với đám cư dân bản địa ngoài sân sau.】</p>
+<p>【Ba hôm sau, hoa và cây bụi ngoài sân sau đồng loạt chết vì say nắng, bạn vừa thở dài vừa cuốc xới lại đất vườn.】</p>
+<p>【Mayu mặc niệm đám hoa và cây bụi của bạn xong, cầm bộ nông cụ dành cho học sinh tiểu học bạn mua, hớn hở bắt tay vào làm ruộng.】</p>
+<p>【Cô bé càng thân với bạn hơn, ngày nào vừa tan học cũng ngồi xe ông nội đến chỗ bạn, tối bạn lại đưa cô bé về nhà.】</p>
+<p>【Bạn thích nằm ngoài hiên ngắm cô bé chăm chút thửa ruộng bé tẹo của mình. Đến vụ thu hoạch, hai người chia bảy ba, cô bé lấy ba phần.】</p>
+<p>【Bạn đem rau chia cho Nao và mọi người.】</p>
+<p>[Lược lời tác giả]</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-217.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-219.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 231: Sắp đến sinh nhật · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 231</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 231: Sắp đến sinh nhật</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>"Em muốn anh ở bên em mãi." Ánh mắt thiếu nữ nghiêm túc, kiên định.</p>
+<p>"Chuyện ấy không thể được." Minami Yuuki lắc đầu. "Mayu lớn rồi mà."</p>
+<p>"Thế em chẳng làm Mayu nữa, Yuuki cứ coi em là một nữ sinh cấp ba xa lạ đi!"</p>
+<p>"Nhưng em chính là Mayu mà."</p>
+<p>Miệng bảo chẳng muốn làm "Mayu", kỳ thực nghe Minami Yuuki nói câu ấy, nỗi bất an trong lòng thiếu nữ lại vơi đi nhiều.</p>
+<p>Chính cô cũng thấy mình lạ. Rõ ràng cô vẫn chẳng giữ được Yuuki ở lại, việc chẳng tiến thêm được bước nào, kết quả lại càng chẳng có, sao cô lại yên tâm rồi?</p>
+<p>Cô nghĩ, ấy là vì Yuuki đã thừa nhận sự tồn tại của "Mayu", thừa nhận mối quan hệ trước kia giữa hai người, thừa nhận cô vẫn là cô của mười năm trước.</p>
+<p>Chỉ có điều cô muốn nối dài những ngày thơ bé, còn Yuuki lại chẳng bằng lòng.</p>
+<p>Nghĩ vậy thì chỉ nửa sau là chưa tiến triển gì thôi, nửa đầu đã thành công rồi.</p>
+<p>Cô rúc vào lòng Minami Yuuki. Lồng ngực và hơi ấm quen thuộc đưa cô về với tuổi thơ, nỗi buồn và lòng nôn nóng tạm thời tan đi.</p>
+<p>Chí ít trong giây phút này, cô đã trở về ngày trước, đã tìm lại được ngày xưa.</p>
+<p>"Một tháng nữa, để em tiễn Yuuki ra sân bay nhé." Cô nói.</p>
+<p>Cô chấp nhận sự thật cậu sắp đi, bởi cô chẳng thể thay đổi tương lai ấy. Cô nhớ hồi còn bé, nhớ bố mẹ dắt tay mình rời Misaki. Giờ đây, kết cục ấy sắp lặp lại. Cô đã vùng vẫy, song vẫn chẳng thể đổi thay tương lai, chỉ còn cách một lần nữa nói lời từ biệt cho lễ phép, đàng hoàng như thuở nhỏ.</p>
+<p>"Mayu." Minami Yuuki vuốt tóc thiếu nữ.</p>
+<p>"Dạ?"</p>
+<p>"Không có gì."</p>
+<p>Nắng rải trên sàn gỗ một khoảng tĩnh lặng. Gió từ ngoài sân lùa vào, mang theo thoang thoảng mùi biển, lay động mái tóc thiếu nữ.</p>
+<p>Minami Yuuki vỗ nhẹ lên đầu cô. "Sao thế? Cứ ngọ nguậy mãi."</p>
+<p>Cậu nhìn đôi chân thiếu nữ đổi tư thế liên tục. Đôi chân tròn trịa trong chiếc quần bò ôm vừa vặn, lúc co lúc duỗi, khi thì chân trái gác lên trên, khi lại chân phải.</p>
+<p>Mayu ngẩng đầu lên, đôi má xinh xắn ửng hồng, đến hai đầm nước trong veo trong mắt cũng phủ một làn sương.</p>
+<p>"Em sắp nhịn hết nổi rồi." Cô cất giọng tội nghiệp.</p>
+<p>"Thế cứ tè ra quần đi." Minami Yuuki đề nghị.</p>
+<p>"Ai lại làm thế được!" Thiếu nữ phồng má. "Yuuki biến thái quá."</p>
+<p>"Biết không làm thế được thì còn chưa mau đi vệ sinh!" Minami Yuuki véo má cô một cái, gỡ đôi tay đang vòng quanh eo mình ra.</p>
+<p>"Yuuki bế em đi."</p>
+<p>"Anh thấy em mới là đồ biến thái đấy!"</p>
+<p>"Rõ ràng hồi bé..."</p>
+<p>"Tuy chẳng biết em định nói gì, nhưng hồi bé tuyệt đối không có chuyện ấy! Hồi đấy em là đứa trẻ gương mẫu đến hơi đáng sợ, chưa từng gây cho anh chút phiền phức nào." Minami Yuuki châm chọc. "Sao con nhà người ta càng lớn càng ngoan ngoãn hiểu chuyện, còn em tuổi tăng gấp đôi lại càng nghịch ngợm thế?"</p>
+<p>"Vì Mayu ngoan ngoãn chỉ có thể theo bố mẹ rời đi thôi." Thiếu nữ nói khẽ.</p>
+<p>Minami Yuuki loáng thoáng nghe được câu ấy. Cậu vờ như chẳng nghe rõ, dùng sức đẩy thiếu nữ ra, tự mình đứng dậy trước rồi kéo cô dậy theo.</p>
+<p>"Quay lại còn được ôm tiếp không?" Mayu nhìn mặt Minami Yuuki. Cũng vì thế mà nãy giờ cô cứ cố nhịn.</p>
+<p>"Nếu em tè ra quần thì chắc chắn chẳng được ôm tiếp đâu." Minami Yuuki chẳng trả lời thẳng.</p>
+<p>"Yuuki cứ ở yên đây, đừng đi đâu đấy." Mayu chạy ra hiên, thoạt đầu sải hai bước dài, sau chuyển sang bước nhỏ líu ríu.</p>
+<p>Minami Yuuki ngồi lại xuống đệm, nhìn bóng thiếu nữ ngoài hiên khuất sau bức tường.</p>
+<p>Một phút sau, thiếu nữ nhẹ cả người, quay trở lại, ngồi xuống bên Minami Yuuki.</p>
+<p>Cậu nhìn đôi tay ướt nước của cô. Mấy giọt nước đọng trên đầu ngón tay, sắc da trắng tuyết phản chiếu trong từng giọt tròn tí xíu, nhuộm nước trong veo thành màu trắng muốt như sữa.</p>
+<p>"A, cô Imagawa bỏ quên túi ở đây rồi!" Mayu nhấc chiếc túi xách đặt lên bàn thấp, vội nhắn tin cho Rinka.</p>
+<p>Minami Yuuki nhìn chiếc túi một lát, chỉ món đồ trang trí treo trên khóa kéo. "Mayu nhận ra cái này không?"</p>
+<p>"Hơi quen mắt." Thiếu nữ đặt điện thoại xuống. Rinka bảo mai sẽ sang lấy túi.</p>
+<p>Cô cầm thanh kiếm nhỏ lên ngắm kỹ một lát. "Hình như là thanh kiếm phải tăng thật nhiều máu mới rút ra được ấy. Trò hồi bé em chơi với Yuuki nhỉ!"</p>
+<p>Cùng nhớ ra một kỷ niệm đẹp năm xưa, Mayu và Yuuki nhìn nhau cười.</p>
+<p>【Bạn đã phát hiện chiếc máy quay Mayu để lại. So với tài giấu máy quay của Nao, thiếu nữ còn non lắm. Lúc Imagawa Mana hỏi chuyện bạn và Mayu, bạn cố ý vạch trần hết những lời nói dối, xóa sạch mọi vẻ ngoài ám muội gắn hai người với nhau. Những lời ấy, bạn nói cho thiếu nữ nghe.】</p>
+<p>【Mayu xông vào, ngắt lời bạn.】</p>
+<p>【Cô phối hợp với Rinka, nói qua quýt mấy câu rồi đưa Imagawa Mana đi chỗ khác.】</p>
+<p>【Bạn trò chuyện với Mayu, bảo bạn vẫn coi cô là cô bé mười năm trước. Câu nói ấy khiến cô yên lòng. Sóng lớn trong lòng cô lắng xuống thành những gợn lăn tăn, cô chấp nhận sự thật bạn sắp đi.】</p>
+<p>【Bạn băn khoăn, rốt cuộc tình cảm thiếu nữ dành cho mình là gì? Bạn muốn hỏi cô, lại sợ câu trả lời sẽ khiến lòng mình dao động.】</p>
+<p>【Sau hôm ấy, hai người lại trở về như trước. Thiếu nữ gọi bạn dậy, lo cho bạn từ miếng ăn, manh áo đến chuyện ở, chuyện đi lại.】</p>
+<p>【Sinh nhật cô mỗi lúc một gần.】</p>
+<p>Đọc đến đây, Minami Yuuki day day trán.</p>
+<p>Chỉ đọc chữ thôi, hẳn sẽ thấy tình tiết chuyển hướng hơi đột ngột, thấy cậu trong đời mô phỏng bỗng dưng khăng khăng đòi đi.</p>
+<p>Ấy là vì những dòng mô phỏng chẳng hề tả lại cảm xúc trong lòng cậu.</p>
+<p>Những cảm xúc ấy đã hiện lên trong cảnh tượng ký ức, Minami Yuuki cảm nhận được rất rõ ràng.</p>
+<p>Ấy là ý muốn thôi lang thang tìm cảm hứng, thôi trở về Misaki, cứ ở lại Sakuragaoka, định cư trên đảo Utajima, sống cùng thiếu nữ.</p>
+<p>Cảm giác này khác với cảm giác thuở ở bên Nao, Yuuko và Reina. Nó bình dị hơn, ấm áp hơn.</p>
+<p>Cậu nghĩ, thật ra mình là người ghét cô đơn. Rong ruổi bốn phương tìm cảm hứng nào phải điều cậu hằng mong ước. Điều cậu muốn vẫn là một tương lai có người bầu bạn.</p>
+<p>Nhắm mắt, đặt đầu lên chiếc gối mềm, Minami Yuuki nhớ lại một cảnh tượng ký ức trước đấy.</p>
+<p>Là lần leo núi ấy.</p>
+<p>Mayu đi nhanh quá, cậu theo chẳng kịp, tụt lại sau cô một quãng. Thiếu nữ chớp thời cơ, nhân lúc cậu cúi nhìn đường mà trèo lên cây, nấp giữa tán lá.</p>
+<p>Chẳng còn thấy bóng thiếu nữ, đứng trơ trọi giữa rừng cây, điều cậu cảm nhận được là một khoảng lặng yên. Sự lặng yên ấy vẫn luôn theo cậu trong những chuyến đi tìm cảm hứng. Âm thanh lớn nhất dường như lại khó nghe thấy nhất, bấy lâu cậu chẳng hề nhận ra, hay nói đúng hơn, cậu đã bỏ qua cảm giác ấy.</p>
+<p>Trong sự lặng yên ấy có chút cô quạnh. Thường ngày cậu vẫn cố giấu đi, cố bóp chết cảm giác ấy. Nhưng lần này bất ngờ quá, trước sự biến mất của Mayu, cậu chẳng có chút chuẩn bị nào. Cổng thành mở toang, nỗi cô quạnh ùa vào, khiến cậu cảm nhận rõ mồn một.</p>
+<p>Tìm thấy Mayu rồi, cậu thở phào một hơi dài. Nỗi cô đơn tan biến, niềm vui có người bầu bạn dâng lên, dệt thành cảm giác hạnh phúc.</p>
+<p>Có lẽ khi ấy cậu trong đời mô phỏng còn chưa hay, nhưng Minami Yuuki ngoài đời, ngay trong cảnh tượng ký ức ấy, đã nhận ra có gì không ổn.</p>
+<p>Cậu nghĩ, Nao, Yuuko và Reina trong đời mô phỏng chẳng thể cho cậu sự bầu bạn ấy. Họ chỉ là bạn bè bình thường. Ba cô thừa sức ở bên cậu, song một khi đã bầu bạn cùng nhau, tình cảm giữa đôi bên sẽ đổi khác.</p>
+<p>Với Mayu, có lẽ cũng vậy.</p>
+<p>Một khi cậu ở lại bên thiếu nữ, quan hệ giữa cậu và cô rốt cuộc sẽ biến chuyển thế nào, chính cậu cũng chẳng nắm chắc.</p>
+<p>Theo lẽ thường, đây hẳn là tình thân. Thế nhưng cậu và Mayu lại chẳng có quan hệ máu mủ.</p>
+<p>Chậc, phiền thật.</p>
+<p>Minami Yuuki lại nghĩ, mình đã có cảm giác này, liệu Nao, Yuuko và Reina có cùng nỗi niềm ấy chăng?</p>
+<p>Phải rồi, còn cả Mizuki và Kazumi nữa.</p>
+<p>Có lẽ mình chẳng nên cố chấp đến thế? Chỉ vì chẳng có được tương lai tốt đẹp nhất, hoàn mỹ nhất, mà dứt khoát vứt bỏ luôn tương lai ấy...</p>
+<p>Để xem đã.</p>
+<p>Trước kia cậu nảy ý chẳng yêu ai hết, thành thử đời mô phỏng lần này mới thành chàng độc thân hoàng kim. Lần sau chỉ cần ôm ý nghĩ khác là cậu có thể có một tương lai khác.</p>
+<p>Từ những tương lai ấy, cậu có thể nhìn ra được mất, tìm cách giải quyết.</p>
+<p>Đưa mắt trở lại giao diện mô phỏng, Minami Yuuki lại đau đầu vì chuyện Mayu.</p>
+<p>Cậu nghĩ, mình trong đời mô phỏng đã quyết chí ra đi, hẳn sẽ chẳng có gì bất trắc nữa.</p>
+<p>Tương lai này của cậu và Mayu liệu có phải một tương lai tốt đẹp?</p>
+<p>Cậu chẳng biết, cũng chẳng đoán nổi.</p>
+<p>【Từ bỏ ý định níu bạn ở lại, Mayu chẳng nói những lời ám muội nữa. Tình cảm cô dành cho bạn trong sáng hệt mười năm trước. Đây mới là con người thật của cô. Cô của những ngày trước chỉ đang cố lấy lòng bạn.】</p>
+<p>【Giờ cô càng thích làm nũng hơn. Cô cứ thẳng thắn đòi gần gũi thế, bạn chẳng sao từ chối được.】</p>
+<p>【Cô thích nhất là gối đầu lên đùi bạn, để bạn vuốt trán cho mình.】</p>
+<p>【Bỏ đi những điệu bộ cố làm ra, tình cảm giữa hai người càng thuần khiết, ý muốn ở lại của bạn cũng càng mãnh liệt. Bạn thấy nguy rồi.】</p>
+<p>【Còn một tuần nữa đến sinh nhật Mayu. Hôm ấy là cuối tuần, Mayu chẳng phải đi học, cứ quấn quýt bên bạn.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>"Yuuki tỉnh rồi à? Giờ đã là năm 2077, Yuuki hôn mê hơn năm mươi năm rồi đấy."</p>
+<p>Nằm trên giường, Minami Yuuki mở mắt ra, trông thấy gương mặt nghiêm nghị của thiếu nữ. Đôi môi nhỏ xinh khẽ mấp máy, đầu lưỡi hồng anh đào thoắt ẩn thoắt hiện.</p>
+<p>"Ra thế, cảm ơn bà Mayu đã nhắc." Minami Yuuki đẩy mặt thiếu nữ ra, ngồi dậy.</p>
+<p>"Em có phải bà già đâu!" Mayu tức tối nói.</p>
+<p>"Đến năm 2077, em chẳng thành bà già rồi còn gì?"</p>
+<p>"Thế em là bà lão, Yuuki là ông lão, ủa? Thoắt cái chẳng còn cách nhau một thế hệ nữa."</p>
+<p>"E là lúc ấy anh đã nằm dưới đất rồi, chẳng còn cách nhau một thế hệ mà là âm dương cách biệt."</p>
+<p>"Không chôn dưới đất đâu."</p>
+<p>"Sao lại không, lúc ấy anh đã..."</p>
+<p>"Em sẽ để ở nhà."</p>
+<p>Minami Yuuki cạn lời. Cậu cứ tưởng thiếu nữ định bảo cậu sẽ chẳng chết, ai ngờ cô tính giữ tro cốt cậu trong nhà mình.</p>
+<p>"Coi chừng tối anh hiện về dọa em đấy." Cậu ấn nhẹ đầu thiếu nữ.</p>
+<p>Mayu chẳng nói tiếp, đưa quần áo cho Minami Yuuki, nhìn cậu mặc vào.</p>
+<p>Minami Yuuki tưởng cô nói đùa, kỳ thực cô từng nghĩ như thế thật. Trong mục yêu thích trên máy tính, cô còn lưu mấy đoạn phim có cảnh làm tà lễ hồi sinh người chết bằng tro cốt. Cô nghĩ, đợi Yuuki hóa tro rồi, mình có thể thử xem. Minami Yuuki chết đi sống lại, chẳng còn bất cứ ràng buộc nào với xã hội, sẽ hoàn toàn thuộc về cô.</p>
+<p>Ăn sáng xong, hai người cùng ngồi trong phòng khách. Ngoài xa, tiếng sóng rì rào không ngớt. Ngoài cửa sổ, sắc thu đậm đà, trời chẳng gợn mây, nắng trong trẻo rải khắp muôn nơi.</p>
+<p>Mayu ngả người xuống, gối đầu lên đùi Minami Yuuki.</p>
+<p>"Hôm nay trời đẹp thế, không ra ngoài chơi à?" Minami Yuuki hỏi.</p>
+<p>"Có gì vui đâu mà chơi."</p>
+<p>"Rinka thì sao?"</p>
+<p>"Em kết bạn với bạn ấy chính vì bạn ấy chẳng đòi em suốt ngày đi đây đi đó cùng mình đấy."</p>
+<p>"Thế lúc rảnh em làm gì? Trước khi anh đến ấy."</p>
+<p>"Dọn nhà, trồng rau, vẽ tranh, nấu ăn, chơi điện tử chút đỉnh, xem ít phim, còn..."</p>
+<p>"Còn gì nữa?"</p>
+<p>"Viết nhật ký."</p>
+<p>"Viết nhật ký cũng tính à?"</p>
+<p>"Viết một bài nhật ký lâu lắm đấy."</p>
+<p>"Kiểu sổ tay trang trí ấy à?"</p>
+<p>"Cũng chẳng cầu kỳ đến thế."</p>
+<p>Minami Yuuki cúi nhìn thiếu nữ. Cậu chẳng biết lời cô nói thật hay giả. Trước khi cậu đến, cô cũng thật sự ở nhà suốt ngày ư?</p>
+<p>Chẳng phải vì cậu đến, cô mới suốt ngày ru rú trong nhà, ngoài cậu ra chẳng tiếp xúc với ai sao?</p>
+<p>Thái độ này của Mayu cũng là lý do Minami Yuuki nóng lòng muốn đi. Cậu từng ngỡ thời gian trôi qua, thiếu nữ sẽ dần thôi ngưỡng mộ mình, dần rời xa mình.</p>
+<p>Giờ xem ra, dự tính ấy sai bét.</p>
+<p>Cậu chẳng muốn thiếu nữ cứ thui chột bên mình.</p>
+<p>Rồi cậu lại nghĩ, thui chột chỉ là cách gọi của cậu. Biết đâu với thiếu nữ, đây lại là đâm chồi nảy lộc.</p>
+<p>Cậu lại quay sang xét chính ý nghĩ ấy. Có ý nghĩ ấy đã là một tín hiệu nguy hiểm.</p>
+<p>Cậu chẳng nắm chắc tâm tư thiếu nữ. Dù có nắm chắc, cậu cũng chẳng thể phán đoán cô đúng hay sai. Cảm nhận của mỗi người chưa chắc đã đúng. Già rồi hối hận vì cái "đúng" thuở xưa cũng là chuyện thường tình.</p>
+<p>Cứ đi trước rồi tính. Thiếu nữ mới mười bảy tuổi, đã biết được gì đâu?</p>
+<p>Chính cậu mới là người nên ngẫm lại mình cho kỹ.</p>
+<p>Tháng Mười Một, trời đã trở lạnh. Mayu mặc váy dày, dưới váy là đôi tất dài màu trắng giữ ấm.</p>
+<p>Nhìn đôi tất dài ấy một lát, lòng Minami Yuuki chẳng hề dấy lên nỗi thôi thúc như khi nhìn đôi chân Reina và Yuuko. Thế là cậu yên tâm.</p>
+<p>【Càng ở bên thiếu nữ, bạn càng thấy mình nên sớm dứt ra.】</p>
+<p>【Bạn nhớ cảm giác hồi còn trẻ. Khi ấy bạn thấy chỉ cần đôi bên đều cho là chẳng có vấn đề gì thì dù hai người có ra sao cũng chẳng thành vấn đề.】</p>
+<p>【Bạn thấy mình thuở ấy non nớt quá. Tình cảm nào phải thứ đơn giản đến vậy. Thích cũng là ghét, gần gũi đem đến xa cách, chân thành lại ươm mầm dối trá. Rồi bạn nghĩ, nếu là mình thời trẻ, nhất định sẽ chê mình bây giờ nghĩ ngợi quá nhiều, đánh mất cả nhiệt tình lẫn dũng khí.】</p>
+<p>【Ba ngày nữa đến sinh nhật Mayu. Cô xin nghỉ học, ở nhà với bạn. Bạn chẳng trách cô.】</p>
+<p>【Cuối cùng cũng đến sinh nhật thiếu nữ.】</p>
+<p>Một cảnh tượng ký ức nữa hiện ra.</p>
+<p>Ngoài nhà, trời đã tối hẳn. Vòm sao rực rỡ úp xuống mặt biển xanh màu mực. Ánh sao in bóng trên biển, tiếng sóng nghe như muôn vì sao đang khẽ ngâm nga.</p>
+<p>Minami Yuuki và Mayu ngồi bên bàn thấp. Trên bàn có bánh sinh nhật và vài món ăn đơn giản.</p>
+<p>Bữa cơm chẳng phải do thiếu nữ nấu, mà là đồ nướng Minami Yuuki nhóm lửa ngoài sân làm. Cậu chỉ biết mỗi món nướng lửa, học được trong những ngày sống ngoài hoang dã.</p>
+<p>"Rinka không đến à?" Minami Yuuki hỏi.</p>
+<p>Thật ra cậu đã biết câu trả lời rồi.</p>
+<p>"Em đang định bảo bạn ấy đừng đến thì bạn ấy đã bảo không đến trước rồi." Mayu thật thà đáp.</p>
+<p>"Thế còn Saki và Kouichi?" Minami Yuuki lại hỏi.</p>
+<p>Từ ngày đến Utajima, trừ hôm đầu trò chuyện với Kouichi được mấy câu, sau đó cậu chẳng nói chuyện với vợ chồng Asagiri lần nào nữa.</p>
+<p>Cả cậu lẫn vợ chồng Asagiri đều chẳng phải người hay chuyện.</p>
+<p>Dĩ nhiên, cũng có thể vì cậu hơi chột dạ, chẳng dám liên lạc với bố mẹ Mayu.</p>
+<p>Nghĩ đến đây, cậu chợt nhận ra mình vẫn chưa báo cho Saki và Kouichi chuyện mình sắp đi.</p>
+<p>"Giờ chắc đang là đợt bố mẹ bận nhất rồi. Không sao đâu, ngày trước chẳng phải em cũng toàn đón sinh nhật cùng anh đấy ư?" Mayu cười nói.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-230.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-232.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

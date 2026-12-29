@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 240: Reina đang hành thích · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 240</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 240: Reina đang hành thích</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Tạm dừng mô phỏng, Minami Yuuki chìm vào trầm tư.</p>
+<p>Cậu chẳng ngờ Mayu lại có tính toán như thế, càng chẳng ngờ mối quan hệ giữa cậu với Nao, Yuuko, Reina và Mizuki, sau khi được cậu bọc kín bằng màng bọc thực phẩm, nhét vào ngăn đông tủ lạnh, lại còn có ngày được lấy ra rã đông.</p>
+<p>Lựa chọn của Mayu khiến cậu cảm khái bao nhiêu, diễn biến câu chuyện lại khiến cậu âu lo bấy nhiêu.</p>
+<p>Đông lạnh hay rã đông, thật ra đều tùy ở thái độ của cậu. Mấy năm gần đây trong đời mô phỏng, tâm tư cậu đã đổi khác, quan hệ giữa cậu và bốn cô cũng theo đó mà thay đổi, chuyện này rất bình thường.</p>
+<p>Vấn đề là, mối quan hệ đã rã đông, đã tan sạch băng giá ấy, liệu có nấu nên được một món ngon không?</p>
+<p>Đầu đời mô phỏng lần này, cậu thấy mình chẳng làm nổi, bèn chọn gác đấy. Giờ cậu làm nổi rồi ư?</p>
+<p>Minami Yuuki nghĩ thật kỹ, hình như cậu làm nổi thật.</p>
+<p>Nếu hiện tại chỉ là bản sao của ngày trước, ngày trước cậu chẳng làm nổi, giờ vẫn sẽ chẳng làm nổi. Nhưng nay đâu phải xưa, xưa đâu phải nay, điều kiện đã thay đổi rồi.</p>
+<p>Ngày trước, Nao, Yuuko, Reina và Mizuki là những nguyên liệu kỵ nhau, nấu chung một món sẽ xung khắc lẫn nhau. Còn bây giờ... các cô đã sống chung dưới một mái nhà bao nhiêu năm, thân như chị em, hợp nhau vô cùng.</p>
+<p>Bây giờ xuống bếp, biết đâu lại làm được một món tuy lắm nguyên liệu nhưng hương vị chẳng tệ, như cơm chiên Dương Châu, như cháo bát bảo.</p>
+<p>Cậu chậc lưỡi.</p>
+<p>Cách này dĩ nhiên cậu từng nghĩ đến rồi, chỉ vì thấy gian xảo quá nên chưa thử.</p>
+<p>Trong đời mô phỏng lần này, người vạch kế hoạch là Mayu, chẳng liên quan gì đến cậu. Người gian xảo là Mayu.</p>
+<p>Làm con gái, thỉnh thoảng cũng phải gánh tội thay ông bố già chứ.</p>
+<p>Ngoài ra còn một vấn đề nữa.</p>
+<p>Rốt cuộc cậu trong đời mô phỏng thích những ai?</p>
+<p>Nếu chẳng thích Nao, Yuuko, Reina và Mizuki, cậu cần gì phải nghĩ cách xào chung các cô thành một đĩa. Cứ mua năm căn nhà đặt ở năm góc Misaki, tách năm cô gái ra, chỉ lo mình sung sướng là xong.</p>
+<p>Nếu chỉ thích một người, cứ cưới người ấy là được.</p>
+<p>Chính vì số người cậu thích hơi nhiều, cậu mới muốn dành cho các cô một tương lai ngon lành hơn đôi chút, mới có cục diện đời mô phỏng lần này.</p>
+<p>Giờ đây, điều khiến cả Mayu lẫn cậu băn khoăn là rốt cuộc cậu thích mấy người, mà cụ thể là những ai.</p>
+<p>Minami Yuuki đọc tiếp những dòng mô phỏng.</p>
+<p>【Mayu muốn chọn một trong hai người Yuuko và Reina, nhưng điều kiện Mizuki đưa ra béo bở quá, lại còn đem tình họ hàng ra lay động cô.】</p>
+<p>【Tuổi còn trẻ, cô đã nếm được cái thú của người có quyền trong tay.】</p>
+<p>【Giữa lúc cô do dự, Mizuki rút lại lời đề nghị, rời cuộc tranh đua.】</p>
+<p>【Mizuki có tính toán gì? Tâm trạng cô ấy ra sao?】</p>
+<p>【Mayu hơi thắc mắc.】</p>
+<p>【Cô chọn Reina.】</p>
+<p>【Cuộc gặp được bố trí vào nửa tháng sau. Suốt hai tuần ấy, cô giúp bạn và Nao vun đắp tình cảm, mấy lần kéo hai người cùng đi ăn, dạo phố. Dĩ nhiên, dạo trên những con phố vắng lặng về đêm.】</p>
+<p>【Bạn đã ôm Nao.】</p>
+<p>【Tháng Chín, bạn nhận được tin nhắn của Mayu. Cô gọi bạn đến căn hộ của mình, bảo muốn nhờ bạn chỉ dạy cách vẽ chân dung.】</p>
+<p>【Bạn đầy mong đợi nhấn chuông. Cô ra mở cửa cho bạn.】</p>
+<p>【Bạn ngạc nhiên vì cô lại có nhà, tò mò chẳng biết lần này cô sắp đặt thế nào.】</p>
+<p>【Cái hay trong cách sắp đặt của cô nằm ở người mẫu.】</p>
+<p>【Bước vào phòng khách, bạn thấy Reina má hơi ửng hồng, mặc kimono màu xanh ngồi trên sô pha.】</p>
+<p>【Kimono vốn là trang phục kín đáo, thường bọc kín người, chỉ để lộ hai bàn tay và cần cổ. Song bộ kimono Mayu chuẩn bị cho Reina lại là kiểu cách tân hiện đại táo bạo, vạt áo ngắn chẳng che nổi đầu gối.】</p>
+<p>【Reina vốn kín đáo, khổ sở vì bộ đồ này lắm.】</p>
+<p>【Bạn nghĩ, được một cô gái xinh đẹp làm mẫu cho mình, đúng là khá hợp mộng tưởng của đám thiếu niên học vẽ. Có điều so với Nao bị mất sạch quần áo vẫn kém một bậc.】</p>
+<p>【Đợi bạn ngồi xuống, Mayu lấy cọ chỉ Reina, bảo cô tạo dáng mèo con kêu meo meo.】</p>
+<p>【Bạn lập tức phấn chấn, nhận ra chỗ tinh diệu rồi. Bạn đã đánh giá thấp Mayu. Người mẫu lần này còn có thể tạo dáng theo yêu cầu nữa kia!】</p>
+<p>【Mayu biết bạn da mặt mỏng, ngại mở miệng yêu cầu, bèn gọi hộ bạn bao nhiêu kiểu.】</p>
+<p>【Một tiếng sau, cô hài lòng kiếm đại một cái cớ ra khỏi căn hộ, nhường chỗ cho bạn và Reina. Cô đã biết điều bạn muốn là Nao+, mà trong dấu cộng ấy có Reina.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Rèm cửa phòng khách khép kín. Reina ngồi trên sô pha, Minami Yuuki ngồi trên chiếc ghế đẩu nhỏ trước sô pha. Trên giá vẽ cạnh ghế đặt một tấm toan, mặt toan trắng tinh. Cả hai đều chẳng đến đây vì bức tranh.</p>
+<p>Trước lúc Mayu đi, phòng khách náo nhiệt lắm. Với giọng nói líu lo và những yêu cầu hóc búa, cứ mỗi lần cô mở miệng, Yuuki và Reina lại được một phen hồi hộp.</p>
+<p>Mayu đi rồi, phòng khách nhanh chóng lặng ngắt.</p>
+<p>Reina khác Nao, cũng chẳng lâm vào tình cảnh như Nao. Cô nhìn thẳng vào Minami Yuuki.</p>
+<p>Cũng như Nao, cô chọn chờ đợi. Song chờ đợi cũng có kiểu chủ động, kiểu bị động, cô ở lưng chừng giữa hai kiểu ấy.</p>
+<p>"Còn cần..." Cô chợt đổi lời. "Tiếp theo tạo dáng thế nào nhỉ?"</p>
+<p>Vốn cô định nói "Còn cần tạo dáng gì nữa không?", nhưng câu này là câu hỏi có hay không. Cô chẳng muốn Yuuki chọn không, bèn đổi thành câu điền vào chỗ trống.</p>
+<p>Ấy thế mà Minami Yuuki chẳng chịu điền. Cậu bảo, "Thôi, khỏi rồi."</p>
+<p>Đứng dậy khỏi ghế đẩu, cậu bước đến ngồi xuống sô pha bên Reina. Giờ cậu chỉ muốn lặng lẽ ngắm vị phi điện hạ này một lát.</p>
+<p>"Lâu lắm rồi mình chẳng gặp nhau thế này, cùng ôn chuyện cũ đi chị." Minami Yuuki nói.</p>
+<p>"Ừ, để chị thay bộ quần áo đã." Reina lấy chiếc váy của mình trong giỏ quần áo bên cạnh ra.</p>
+<p>Minami Yuuki nhìn cửa phòng ngủ rồi lại nhìn Reina, phát hiện người phụ nữ ban nãy còn dám nhìn thẳng vào cậu giờ đã thẹn thùng cúi đầu.</p>
+<p>Cô chẳng vào phòng ngủ.</p>
+<p>Bộ kimono ngắn màu xanh bị quẳng vào giỏ quần áo, chiếc váy dài trắng muốt trùm lên thân hình xinh đẹp của Reina.</p>
+<p>"Thầy Nakajima dạo này thế nào rồi chị?" Minami Yuuki hỏi.</p>
+<p>Câu hỏi giống hệt hôm tụ họp ăn cơm. Có điều hôm ấy là gượng gạo kiếm chuyện để nói, còn giờ là nhàn nhã chuyện trò.</p>
+<p>"Ngoài hai chuyện khiến bố hơi lo, còn lại đều tốt. Tháng trước bố còn đi Nara chơi với mẹ Honoka đấy." Reina châm nhẹ Minami Yuuki một cái.</p>
+<p>Minami Yuuki hơi ngượng. Cuộc sống vợ chồng của Nakajima Youhei và Honoka hạnh phúc mỹ mãn, chuyện khiến ông lo còn gì khác được nữa. Một là chuyện chồng con của cô con gái Reina, hai là chuyện chồng con của cô con gái Yuuko.</p>
+<p>"Chị Reina cũng học thói xấu rồi." Minami Yuuki nói.</p>
+<p>Hai má Reina ửng hồng. Cô chẳng biết Yuuki đang nói cái gai trong lời cô, hay chút mưu mẹo lúc cô thay quần áo.</p>
+<p>Sở dĩ hôm nay cô khác thường như vậy là vì lòng đầy oán hờn. Năm xưa, Yuuko, Nao, Mizuki và Kazumi đều đã từng cố gắng, từng ít nhiều dồn ép cậu, chỉ có mình cô chẳng làm gì, chỉ có mình cô cứ mãi đợi chờ.</p>
+<p>Ngoan ngoãn đợi bao nhiêu năm vẫn chẳng đợi được điều mình muốn, cô thấy mình nên hư đi một chút, biết đâu sẽ có một tương lai khác.</p>
+<p>Cô nói, "Sẹo mổ mờ đi nhiều rồi."</p>
+<p>"Thế ạ? Nhưng vốn vết sẹo cũng chẳng rõ lắm mà nhỉ, em có chọn chỗ rạch mà. Vốn liếng của chị Reina tuy chẳng bằng chị Nao, nhưng hơn xa chị Yuuko, chắc chắn che được." Minami Yuuki phản đòn nhè nhẹ, định làm Reina xấu hổ.</p>
+<p>Ngờ đâu, đấy lại đúng là điều Reina đang mong.</p>
+<p>"Ừ, em muốn xem không?" Reina níu cổ váy, ghé sát lại gần Minami Yuuki.</p>
+<p>Cô đột ngột ghé sát, lời nói lại đầy ám muội, khiến Minami Yuuki rối hết cả lòng. Màn thay quần áo là đạn lạc, còn lời đề nghị này là viên đạn bắn thẳng vào cậu. Cậu muốn xào một món nhiều nguyên liệu thật đấy, nhưng giờ nguyên liệu còn chưa sắm đủ, sao có thể vội vàng trút vào chảo được?</p>
+<p>"...Để lần sau nhé." Phải vận hết ý chí sắt đá cậu mới dời mắt đi được.</p>
+<p>Reina hơi thất vọng, lại hơi vui.</p>
+<p>Đây là một lời hẹn đấy chứ, đâu phải lời từ chối. Chỉ cần đợi đến lần sau, cô sẽ có được điều mình muốn.</p>
+<p>Có điều, vì sao phải đợi đến lần sau nhỉ?</p>
+<p>Cô nghĩ đến Nao, Yuuko, Kazumi và Mizuki.</p>
+<p>Nao đã đi trước cô, Yuuko chắc chắn cũng sẽ có phần, nhưng Kazumi và Mizuki... liệu có góp mặt trong "lần sau" ấy không?</p>
+<p>Cô khá thân với cả Mizuki lẫn Kazumi. Nếu đi đến kết cục ấy, cô chẳng muốn bỏ sót ai cả. Như thế, những lúc Yuuki bận bịu với người khác, cô còn có thể tìm mấy cô bạn kia giải khuây.</p>
+<p>【Reina có chút động thái, bạn hứa với cô, lần sau nhất định.】</p>
+<p>【Trời sẩm tối, bạn và cô dùng bữa ở nhà hàng rồi lên núi Azuki, nơi lưu giữ bao kỷ niệm của hai người. Ngoài đình nghỉ chân và lan can đã thay mới, núi Azuki chẳng đổi khác gì.】</p>
+<p>【Đứng bên vách núi, hai người tựa lan can trông ra xa. Trời đêm lấp lánh sao, thành phố sáng trưng đèn. Hai người ngắm thành phố trên trời, trời sao dưới đất.】</p>
+<p>【Reina nép vào lòng bạn. Bạn chẳng kìm được, hôn lên môi cô.】</p>
+<p>【Quá nửa đêm, bạn đưa Reina về nhà Asano, đón Mayu đang ở đấy đi.】</p>
+<p>【Mayu lại đòi ăn khuya, lại viện cớ buồn ngủ quá, nhà xa quá, vào nhà bạn ngủ lại.】</p>
+<p>【Hôm sau, cô lại bị bạn xách về căn hộ, lại nổi giận.】</p>
+<p>【Máy quay sau tivi lại biến mất rồi.】</p>
+<p>【Tìm được bản sao đoạn phim trong thiết bị lưu trữ ở nhà, Mayu thấy một mảnh vải từ phía sau trùm lên ống kính, hình ảnh lập tức ngắt. Cảnh này trông quen mắt lắm.】</p>
+<p>【Reina hẳn chẳng có bản lĩnh chống quay lén. Mayu quả quyết, nhất định Nao đã lén mách cho Reina.】</p>
+<p>【Cô phồng má, thầm lên án hai tên trộm ấy.】</p>
+<p>【May mà lần này chiếc gối tựa cô vừa mua chẳng bị lột da tàn nhẫn.】</p>
+<p>【Tiếc là máy quay trong phòng ngủ vẫn chẳng có dịp trổ tài.】</p>
+<p>【Hai hôm sau, tổn thất mất máy quay được bù đắp. Ghé nhà Asano một chuyến, về đến nhà cô phát hiện trong túi xách có thêm một phong bì, bên trong đựng số tiền mặt gấp mười lần giá chiếc máy quay.】</p>
+<p>【Cô lấy số tiền ấy mua luôn mười chiếc máy quay mới, để ở nhà dùng dần.】</p>
+<p>【Lần này phải mất một tháng cô mới chọn xong mục tiêu tiếp theo.】</p>
+<p>【Một tháng ấy, nửa tháng dùng để hẹn bạn với Reina đi chơi, nửa tháng còn lại dùng để hẹn bạn với Reina và Nao đi chơi.】</p>
+<p>【Hôm sau ngày cô thu xếp xong xuôi, báo tin cho Yuuko, Yuuko kéo cô vào một nhóm trò chuyện nhỏ. Trong nhóm còn có Mizuki.】</p>
+<p>【Yuuko và Mizuki bảo Mayu, hai cô muốn cùng lên một lượt.】</p>
+<p>【Mayu sửng sốt.】</p>
+<p>【Mizuki chuyển cho cô một khoản tiền lớn, bảo cô mua một chiếc máy quay cao cấp, lắp thêm một ống kính cao cấp.】</p>
+<p>【Mayu thấy mình bị xúc phạm.】</p>
+<p>[Lược lời tác giả]</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-239.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-241.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

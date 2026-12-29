@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 297: Bố mới · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 297</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 297: Bố mới</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Cô bé ngoan ngoãn lúc Moriya Yuuko còn ở đây, xa mẹ một cái liền chẳng mấy thân thiện nữa.】</p>
+<p>【Cô bé thương nhớ người bố ruột đã khuất. Trong mắt cô bé, bạn đến là để chen ngang, để thế chỗ, để làm mọi thứ đổi thay.】</p>
+<p>【Mizuki Shizuka ghét thay đổi. Chính vì công việc thay đổi, mẹ cô bé mới nghiện cờ bạc, cô bé mới phải đến ở nhà ông bà ngoại. Cô bé tin muốn được hạnh phúc thì phải trở về như xưa.】</p>
+<p>【Nhưng mọi thứ đều đang qua đi. Thay đổi là quy luật vận hành của thế giới, chẳng ai tắm hai lần trên cùng một dòng sông.】</p>
+<p>【Sự chống đối của cô bé khiến bạn thấy thú vị. Bạn đem tên Moriya Yuuko ra dọa, nhìn dáng vẻ miễn cưỡng nghe lời bạn của cô bé mà vui cả lòng.】</p>
+<p>【Ăn xong, bạn đưa cô bé về nhà Moriya.】</p>
+<p>【Thấy chỉ mình bạn đưa Mizuki Shizuka về, ông bà cụ Moriya lấy làm lạ trong lòng nhưng chẳng hỏi gì thêm.】</p>
+<p>【Suốt một tháng sau đó, bạn thường cùng Moriya Yuuko đến nhà Moriya đón Mizuki Shizuka đi ăn.】</p>
+<p>【Bạn dẫn cô bé đến nhiều nhà hàng nổi tiếng, thú vị. Chẳng lần nào cô bé tỏ ra đặc biệt hào hứng, chỉ lặng lẽ ở bên Moriya Yuuko.】</p>
+<p>【Thời gian bạn và Mizuki Shizuka ở bên nhau tăng lên nhanh chóng, nhưng quan hệ giữa bạn và cô bé vẫn chẳng thay đổi là bao.】</p>
+<p>【Trong tháng này, trừ lần gặp đầu tiên, Moriya Yuuko chẳng bỏ về sớm lần nào nữa. Bà cố nán đến khi đưa con gái về nhà xong mới đi đánh mạt chược.】</p>
+<p>【Là bạn ép bà làm thế. Chẳng muốn đâm ngang sinh chuyện, bạn bắt Moriya Yuuko đóng vai người mẹ tốt trước mặt hai cụ nhà Moriya, có vậy bạn mới sớm đón được Mizuki Shizuka đi.】</p>
+<p>【Bạn vốn định chờ Mizuki Shizuka học xong học kỳ này mới bàn chuyện cô bé với hai cụ nhà Moriya. Chẳng ngờ hai cụ lại chủ động giao cô bé cho bạn.】</p>
+<p>【Qua một tháng tiếp xúc, hai cụ đã tin vào nhân phẩm của bạn. Moriya Yuuko diễn cũng khá tròn vai.】</p>
+<p>【Một hôm bạn lại đến nhà Moriya đón Mizuki Shizuka đi ăn tối, hai cụ đã thu xếp xong hành lý cho cháu ngoại rồi!】</p>
+<p>【Ông bà cụ Moriya mừng vì con gái tìm được một người chồng đáng tin cậy như bạn.】</p>
+<p>【Moriya Yuuko thở phào. Cuối cùng bà cũng thực hiện xong điều khoản quan trọng nhất trong thỏa thuận tiền hôn nhân với bạn.】</p>
+<p>【Bạn mừng rỡ. Cuối cùng Mizuki Shizuka cũng rơi vào tay bạn.】</p>
+<p>【Mizuki Shizuka xúc động lắm. Cuối cùng cô bé cũng được về bên mẹ.】</p>
+<p>【Suốt tháng qua, Moriya Yuuko hết sức dịu dàng. Bao tủi thân vì bị hiểu lầm do chiếc túi vải rỗng hôm ấy, trước nụ cười của mẹ, trước việc mẹ chẳng còn sai cô bé đi lừa tiền, trộm tiền nữa, đều hóa thành niềm vui bất ngờ.】</p>
+<p>【Cô bé cứ ngỡ mẹ đã thay đổi, đã trở về làm người mẹ tốt của hai năm trước, người mẹ trong ký ức cô bé.】</p>
+<p>【Mãi đến khi dọn vào biệt thự của bạn, cô bé mới hiểu người khiến Moriya Yuuko thay đổi là bạn. Lớp áo dịu dàng khoác trên người Moriya Yuuko là do bạn ép bà mặc vào.】</p>
+<p>【Ở nhà, bạn chẳng thể kè kè bên cô bé như khi đưa cô bé đi ăn ngoài. Những lúc vắng bạn, Moriya Yuuko liền hiện nguyên hình.】</p>
+<p>【Hôm ấy, cả nhà ba người cùng ăn cơm ở nhà.】</p>
+<p>Một đoạn cảnh tượng ký ức ngắn hiện ra.</p>
+<p>"Shizuka, xuống ăn cơm con!"</p>
+<p>Nghe tiếng mẹ gọi dưới lầu, Mizuki Shizuka lập tức gấp cuốn sách trong tay, nhảy xuống khỏi ghế bên bàn học. Cô bé đi chân trần hai bước, xỏ chân vào đôi dép lê bên cạnh rồi rảo bước xuống lầu.</p>
+<p>Cô bé chẳng muốn để mẹ đợi lâu.</p>
+<p>Xuống cầu thang, qua hành lang, mở cửa phòng ăn, cô bé trông thấy một bàn đầy thức ăn ngon, trông thấy mẹ cười tươi rói, trông thấy cả bố mới của mình cũng vừa bước vào.</p>
+<p>Mẹ kéo ghế cho bố dượng, bày sẵn bát đũa, ân cần mời bố ngồi xuống.</p>
+<p>Trong ký ức Mizuki Shizuka, mẹ lúc nào cũng là người được chăm chút. Sự đổi vai ấy khiến cô bé hơi buồn bực. Chính cô bé cũng chẳng rõ vì sao mình buồn bực.</p>
+<p>"Chạy chậm thôi con, coi chừng ngã." Moriya Yuuko ngoảnh lại dặn con gái, cũng kéo ghế cho con.</p>
+<p>Chút nặng nề trong lòng Mizuki Shizuka tan biến theo lời quan tâm của mẹ. Cô bé vui vẻ dạ một tiếng, ngồi xuống bên bàn ăn.</p>
+<p>Cô bé ngồi một bên, mẹ và bố dượng ngồi một bên.</p>
+<p>Thế này cô bé hơi mất vui. Cô bé thấy đáng lẽ mình phải ngồi cạnh mẹ. Bố dượng là người đến sau, địa vị phải thấp hơn cô bé một chút mới phải.</p>
+<p>Có điều, là học sinh lớp sáu, cô bé cũng có cái chín chắn rất đỗi trẻ con. Cô bé nghĩ, chỉ cần mẹ thích, cô bé sẵn lòng nhường bố dượng.</p>
+<p>Như những bữa ăn suốt tháng qua, cô bé khơi chuyện ở trường, kể chuyện thầy cô, chuyện bạn học. Cô bé chẳng thấy mấy chuyện ấy thú vị, nhưng mẹ vẫn luôn thích nghe, mà cô bé thì thích mẹ.</p>
+<p>Lúc đầu câu chuyện vẫn hòa hợp, vui vẻ như mọi hôm.</p>
+<p>Cho đến khi bố dượng nghe một cuộc điện thoại.</p>
+<p>Công ty có việc, bố dượng đặt bát đũa xuống, đi giải quyết.</p>
+<p>Bố dượng đi rồi, Mizuki Shizuka mừng khôn xiết. Suốt tháng qua, lần nào cô bé gặp mẹ cũng có ông ở bên cạnh. Cô bé vẫn mong được ở riêng với mẹ, hôm nay cuối cùng cũng có dịp.</p>
+<p>"Mẹ biết không, chồng cô giáo dạy Quốc văn lớp con là người nước ngoài đấy! Hôm nay Megumi kể con mới biết!"</p>
+<p>Mizuki Shizuka nói dối. Megumi đã kể cô bé nghe từ tuần trước. Cô bé cứ để dành chuyện này mãi, muốn đợi đến lúc chỉ có mình với mẹ, lúc chẳng có người ngoài quấy rầy như bây giờ, mới đem ra bàn tán cùng mẹ.</p>
+<p>Lòng đầy hân hoan, cô bé nhìn mẹ, mắt sáng lên chờ đợi. Chờ mẹ ngạc nhiên, chờ mẹ trả lời, chờ mẹ từ chuyện này kể lan sang chuyện khác.</p>
+<p>Trước nụ cười của cô bé, Moriya Yuuko chẳng nói gì, chẳng lộ vẻ gì, chẳng nhúc nhích, chẳng đáp lại.</p>
+<p>Bà ăn trưa thật nhanh, như thể chẳng nghe thấy lời cô bé.</p>
+<p>"Mẹ biết không, chồng cô giáo dạy Quốc văn lớp con là người Trung Quốc đấy." Mizuki Shizuka lặp lại lời vừa rồi. Cô bé hơi bất an, nụ cười cũng hơi gượng gạo.</p>
+<p>Moriya Yuuko bưng bát cơm lên. Ánh mắt lơ đãng dừng ở một góc bàn ăn. Bà đang thả hồn đi đâu đâu.</p>
+<p>Bà thà ngồi thừ ra đấy còn hơn đoái hoài đến cô bé.</p>
+<p>Nỗi bất an trong lòng Mizuki Shizuka lên đến tột cùng. Một năm trước, hồi ông bà ngoại còn chưa đón cô bé đi, mẹ cũng lờ cô bé đi như thế.</p>
+<p>Cô bé tự an ủi, mẹ đã sửa đổi rồi. Suốt tháng qua mẹ còn dịu dàng hơn cả hai năm trước. Giờ chẳng qua mẹ mải nghĩ quá, chẳng nghe thấy lời mình thôi.</p>
+<p>Cô bé lại nghĩ, có lẽ chuyện này chẳng hay, mình nên kể chuyện khác.</p>
+<p>Cô bé nhanh chóng tìm được chuyện khác trong kho chuyện để dành của mình, bèn mở miệng, "Mẹ ơi..."</p>
+<p>Cuối cùng Moriya Yuuko cũng đáp lại, nhưng đó chẳng phải câu trả lời Mizuki Shizuka mong đợi. Cô bé thà mẹ đừng đáp còn hơn.</p>
+<p>"Mày có thấy mày phiền không?" Moriya Yuuko nhướng mày, trừng mắt nhìn cô bé trước mặt.</p>
+<p>Mizuki Shizuka sững người.</p>
+<p>"Sau này lúc chỉ có hai mẹ con thì khỏi kể lể chuyện của mày với mẹ. Mẹ chẳng rảnh, cũng chẳng muốn nói." Moriya Yuuko vừa mải nghĩ đến ván bài tối qua, bị cô bé cắt ngang dòng suy nghĩ, đâm bực bội.</p>
+<p>Nụ cười trên môi Mizuki Shizuka nhạt dần, ánh sáng trong mắt cô bé tắt dần, những tình cảm trong lòng cô bé cũng lùi dần. Cuối cùng cô bé đã hiểu, mọi chuyện chẳng như mình tưởng.</p>
+<p>Cô bé cúi đầu, khẽ dạ một tiếng.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-296.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-298.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

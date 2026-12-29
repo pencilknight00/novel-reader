@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 261: Lượt mô phỏng mới đã sẵn sàng · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 261</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 261: Lượt mô phỏng mới đã sẵn sàng</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Theo anh hai ra cửa, đi dưới nắng rực rỡ, Kokoa chẳng mấy chốc đã quẳng hết chuyện bực mình ban nãy ra sau đầu.</p>
+<p>Minami Yuuki dẫn cô tới phố mua sắm cách đấy chẳng xa. Đã quá trưa mà cô bé vẫn chưa ăn gì.</p>
+<p>"Muốn ăn gì?" Minami Yuuki hỏi.</p>
+<p>"Big Bang Burger!" Kokoa hào hứng đáp.</p>
+<p>Câu trả lời của em gái một lần nữa nhắc Minami Yuuki nhớ, cô vẫn còn là một cô bé.</p>
+<p>Big Bang Burger là chuỗi cửa hàng gần đây khá nổi trên mạng. Minami Yuuki chẳng để tâm lắm, mang máng nhớ họ tổ chức cuộc thi vua ăn hay đại loại thế.</p>
+<p>Ngay trên phố mua sắm này có một tiệm Big Bang Burger, có điều nằm tận cuối phố. Minami Yuuki vừa đi vừa ngắm nghía xung quanh.</p>
+<p>Mấy hôm nay cậu toàn ăn ở nhà Asano, chưa tới đây lần nào, song trong ký ức vẫn còn hình ảnh con phố này.</p>
+<p>Phố mua sắm hơi cũ kỹ, ngày thường chẳng đông người qua lại, song hôm nay cuối tuần, lại có Big Bang Burger và một tiệm trò chơi điện tử đóng đô ở đây, trên phố cũng khá nhộn nhịp.</p>
+<p>Vào phố đi bộ, dòng người đột nhiên đông hẳn khiến Kokoa căng thẳng, cô từ từ xích lại gần anh hai.</p>
+<p>Minami Yuuki nắm tay cô.</p>
+<p>Động tác của cậu hơi đột ngột. Ấn tượng của Kokoa về anh hai vẫn chưa thay đổi kịp, cô chẳng ngờ anh lại chu đáo thế, thành thử giật thót. Ngoảnh lại thấy người nắm tay mình là anh hai, cô mới yên lòng.</p>
+<p>Trong bụng thì vui, ngoài mặt cô cứ phải chu môi vờ hờn dỗi, giữ chút thể diện của cô em gái.</p>
+<p>Đến quán, ném thực đơn cho Kokoa, Minami Yuuki nhắn tin cho Mizuki.</p>
+<p>Cậu chẳng giỏi ứng phó với mấy cô nhóc, định đẩy em gái cho Mizuki trông, còn mình về nhà Asano nằm dài. Trong tin nhắn, cậu kể sơ qua tình hình, cả chuyện tấm ảnh.</p>
+<p>Vừa khéo, trong tấm ảnh Mayu mà Kokoa trông thấy, Mayu rất giống Mizuki, có thể giúp cậu lấp liếm lời nói dối.</p>
+<p>Kokoa gọi suất tủ của quán, một chiếc hamburger, một cốc cola, một phần khoai tây chiên.</p>
+<p>Lát sau, nhân viên mặc đồng phục đỏ bưng khay tới.</p>
+<p>Big Bang Burger chỉ có cửa hàng tại vài thành phố lớn như Misaki, Kyoto, Osaka, chưa vươn đến mấy nơi nhỏ bé. Với tâm thế khách du lịch ghé điểm nổi tiếng, Kokoa chụp ảnh gửi bố mẹ, lại gửi cô bạn thân, trò chuyện với mọi người một lúc mới đặt điện thoại xuống, đưa tay về phía khay của mình.</p>
+<p>Cô thấy khoai tây chiên hình như vơi đi ít nhiều. Đang thắc mắc thì thấy Minami Yuuki thò tay tới, ngón trỏ và ngón cái như mỏ chim ưng sà xuống quắp mất một cọng khoai.</p>
+<p>Cô giận dữ nhìn ông anh ăn vụng.</p>
+<p>"Của em mà!" Cô kéo khoai tây chiên về sát trước mặt mình, cách xa Minami Yuuki.</p>
+<p>"Anh mua đấy."</p>
+<p>Bàn ăn chẳng rộng, Minami Yuuki duỗi tay là lấy được khoai.</p>
+<p>"Em tự mua được!" Kokoa giơ tay che phía trên đám khoai chiên, bảo vệ chúng khỏi móng vuốt của loài chim săn mồi đang lượn trên không.</p>
+<p>Minami Haruna và Minami Ryouta là dân thành thị, coi nhẹ tiền bạc, con cái tiêu pha thế nào hầu như chẳng quản, tiền mừng tuổi họ hàng cho cũng để mặc hai anh em dùng. Ở tỉnh Ino, Kokoa chẳng tiêu bao nhiêu, dành dụm được một khoản kha khá, lần này mang hết tới Misaki. Tiền ăn một bữa hamburger chẳng thấm vào đâu so với quỹ đen của cô.</p>
+<p>Minami Yuuki mặc kệ cô, tiếp tục lấy khoai của cô ăn. Hoa nhà chẳng thơm bằng hoa dại, khoai tây chiên cũng là phần của người khác ăn ngon nhất.</p>
+<p>Tiếc rằng Kokoa canh giữ nghiêm ngặt, Minami Yuuki ăn được một nửa rồi thì khó lòng ra tay với nửa còn lại.</p>
+<p>Cậu gọi nhân viên, gọi riêng một phần khoai chiên cỡ lớn để nhâm nhi giết thời gian.</p>
+<p>Kokoa ăn xong hamburger, uống nửa cốc cola, chưa vội đụng đến khoai của mình. Cô vươn tay sang phần khoai của Yuuki, quyết báo thù.</p>
+<p>Minami Yuuki chẳng cản. Bữa trưa nhà Asano thịnh soạn, vốn dĩ cậu cũng chẳng ăn nổi cả phần khoai lớn.</p>
+<p>Cứ yên lặng ăn như thế ba phút, Kokoa nhẩm chừng đã gỡ đủ vốn, bèn rút tay về nhón khoai của mình bỏ vào miệng.</p>
+<p>Cô cau mày. Khoai của mình ăn cứ sai sai, chẳng nói rõ được khác ở đâu, chỉ biết ăn chẳng thú vị và ngon lành bằng khoai của anh hai.</p>
+<p>Cô liếc trộm sắc mặt anh hai, lại chìa bàn tay nhỏ tội lỗi ra.</p>
+<p>Tuổi còn nhỏ mà cô đã thấm thía cái lẽ đồ của người khác bao giờ cũng ngon hơn.</p>
+<p>Ăn đến cuối, phần khoai trước mặt Minami Yuuki hết sạch, trước mặt Kokoa vẫn còn. Minami Yuuki xử lý nốt chỗ ấy.</p>
+<p>"Đi thôi." Minami Yuuki nhìn ra cửa quán, Mizuki đến rồi.</p>
+<p>Kokoa theo sau anh hai, còn đang nhấm nháp dư vị khoai chiên của anh, chợt một bóng người bước tới trước mặt, che khuất tầm nhìn của cô.</p>
+<p>"Chào em." Mizuki chào cô.</p>
+<p>"Em chào chị." Kokoa ôm cánh tay Minami Yuuki, nấp sau lưng anh hai, ló nửa đầu ra nhìn thiếu nữ trước mặt.</p>
+<p>Mái tóc dài vàng óng của thiếu nữ lấp lánh dưới nắng. Trên bàn tay xòe ra vẫy chào cô, mấy chiếc móng sơn hồng như những viên đá quý màu hồng đính vào đầu ngón tay.</p>
+<p>Hai màu sắc hiếm thấy ở tỉnh Ino ấy khiến cô choáng ngợp. Cô lại nhìn cổ, tai và vòng eo thiếu nữ.</p>
+<p>Dây chuyền, khuyên tai lủng lẳng, áo khoác buộc ngang eo, thêm tóc vàng với móng tay hồng. Chẳng sai vào đâu được, đây chính là loại con gái hư hỏng ở Misaki trên ti vi!</p>
+<p>"Chị là Asagiri Mizuki, em là Kokoa nhỉ?" Mizuki cũng đang ngắm nghía em gái bạn trai. Cô em chồng chín chắn tháo vát trong ký ức tương lai, giờ chỉ là một cô bé đáng yêu.</p>
+<p>"Vâng." Kokoa đáp.</p>
+<p>Cô nhìn kỹ mặt, ngực, eo, tay và chân Mizuki. Qua phim truyền hình và hoạt hình, cô đã thuộc nằm lòng những yếu tố chính làm nên sức hấp dẫn của phái nữ, giờ bắt đầu chấm điểm Mizuki.</p>
+<p>Kết quả là… một trăm điểm.</p>
+<p>Cô bạn thân Jun thua tan tác trên mọi mặt trận, con gái đồng nghiệp của bố cũng chẳng đỡ nổi một đòn.</p>
+<p>"Gọi chị là Mizuki hay cứ gọi chị thôi đều được." Mizuki né người, để lộ cô bạn phía sau, "Đây là Ai."</p>
+<p>"Chào em." Komori Ai nhìn cô bé đáng yêu trước mặt, thích mê.</p>
+<p>"Em đi chơi với các chị đi." Minami Yuuki nắm vai Kokoa, đẩy cô ra trước, đẩy đến bên Mizuki và Komori Ai.</p>
+<p>Lúc bị đẩy, Kokoa ra sức chống cự. Minami Yuuki vừa buông tay, cô gái nhỏ đã vòng về sau lưng cậu.</p>
+<p>"Xem ra Kokoa chẳng muốn rời anh hai đâu." Mizuki nhìn Yuuki, nở nụ cười.</p>
+<p>Cuối tuần này, vốn cô đã thôi ý định tranh giành Yuuki, định ngồi xem Nao, Yuuko và Reina hỗn chiến. Ai ngờ cơ hội lại tự chạy đến chỗ cô.</p>
+<p>Đến nước này còn chẳng chớp lấy thì trời đất khó dung.</p>
+<p>Minami Yuuki ngó Kokoa, đành bất đắc dĩ đồng ý.</p>
+<p>"Gọi cả chị Yuuko nhé?" Mizuki tự nhiên bước đến bên Minami Yuuki, khoác tay cậu.</p>
+<p>Nao chẳng chịu ra ngoài, sức khỏe Reina cũng chẳng hợp đi chơi, chỉ có Yuuko là có thể nhập bọn.</p>
+<p>Minami Yuuki thầm nghĩ, thêm một người cũng chẳng nhiều, đằng nào cũng chỉ đi dạo phố.</p>
+<p>Cậu gật đầu, "Hỏi chị Yuuko thử xem. Dẫn Kokoa đi chơi tới chiều tối, rồi đưa nó về nhà chị Nao, gọi cả chị Reina đến, cùng ăn bữa tối. À phải, để tớ hỏi cả Kazumi."</p>
+<p>Mizuki nhắn vào nhóm, Yuuko nhanh chóng nhận lời. Minami Yuuki nhắn cho Kazumi, chiều Kazumi bận, tối có thể ra ngoài ăn cơm.</p>
+<p>Có thêm một chị em đi cùng, Mizuki chẳng lấy làm tiếc. Tính cô không hay bám người. Cô giống mèo, chẳng cần gần gũi quá nhiều, giống xương rồng, chẳng cần bao nhiêu nước.</p>
+<p>Lịch trình do Mizuki và Komori Ai lên. Hai cô nàng sành điệu thuộc nằm lòng các trung tâm mua sắm và tụ điểm vui chơi dành cho mọi lứa tuổi ở Misaki.</p>
+<p>Kokoa gạt bỏ công viên giải trí đông nghịt người, gạt bỏ cả màn mua sắm thả ga ở trung tâm thương mại, chọn thiên đường gắp thú.</p>
+<p>Gặp Yuuko rồi, cả nhóm lên tàu điện ngầm tới khu thương mại sầm uất.</p>
+<p>Đó là tiệm gắp thú lớn nhất Misaki, có khi lớn nhất cả Nhật Bản. Thú bông lớn nhỏ đủ loại, từ mẫu tự thiết kế đến mẫu phỏng theo các nhân vật nổi tiếng, phong phú vô cùng. Ngoài thú bông còn có bao nhiêu máy gắp mô hình Nendoroid và máy quay trứng trúng thưởng.</p>
+<p>Mizuki và Komori Ai là khách quen. Có hai cô chỉ dẫn, Kokoa chẳng mấy chốc đã dồn hết tâm trí vào trò chơi.</p>
+<p>Yuuko thừa cơ dụ Minami Yuuki đi mất, kéo cậu vào một góc cách xa chỗ Mizuki và mọi người. Có điều, ở nơi công cộng thế này, mẹ Yuuko chẳng thi triển được mấy phần bản lĩnh, chỉ có thể cọ cọ eo Minami Yuuki, chẳng tiến thêm được bước nào.</p>
+<p>Bị hớt tay trên, Mizuki cũng chẳng giận. Yuuko chỉ có thể lén la lén lút, còn Mizuki cứ việc đường đường chính chính. Trước mặt Kokoa, cô mới là bạn gái chính hiệu.</p>
+<p>Chập tối, cả nhóm lên tàu điện ngầm trở về nhà Asano. Komori Ai tách đoàn giữa đường, chỉ còn Mizuki, Yuuko, Yuuki và Kokoa.</p>
+<p>Mizuki ngồi bên trái Minami Yuuki, ôm cánh tay trái cậu. Kokoa ngồi bên phải Minami Yuuki, buồn ngủ rồi, vai kề cánh tay anh, đầu gối lên vai anh. Minami Yuuki vòng tay ôm eo cô, đề phòng cô lăn xuống sàn.</p>
+<p>Yuuko ngồi cạnh Kokoa, nhìn Yuuki hai bên đều có người chiếm mất, thấy mình như người ngoài cuộc.</p>
+<p>Cô gái búp bê càng nghĩ càng tức, chẳng chịu nổi nỗi ấm ức này. Cô đi tới trước mặt Mizuki, ngồi vào lòng cô nàng tóc vàng, cũng ôm lấy cánh tay Minami Yuuki.</p>
+<p>Hành khách trên tàu điện ngầm ngơ ngác nhìn tổ hợp bốn người, chẳng hiểu rốt cuộc quan hệ giữa họ là thế nào.</p>
+<p>Về đến nhà Asano, trời tối hẳn. Nao, Reina và Kazumi đang ngồi trong phòng khách, Minami Yuuki chia thú bông gắp được cho các cô.</p>
+<p>Kokoa chưa hết ngái ngủ, dụi mắt ngẩn ngơ nhìn căn nhà xa lạ, ba con người xa lạ.</p>
+<p>Sao lại thêm ba cô gái xinh đẹp nữa!</p>
+<p>Cô ngoảnh sang nhìn Mizuki, lại nhìn Nao, Reina và Kazumi. Ban đầu cô cứ ngỡ Mizuki là bạn gái anh hai. Nhìn kỹ nét mặt Mizuki, quả thật rất giống cô bé trong ảnh. Giờ thì cô chẳng dám chắc nữa.</p>
+<p>Cô nhìn anh hai, mong kiếm được chút manh mối từ lời giới thiệu của anh, song Minami Yuuki chỉ giới thiệu tên tuổi và cách xưng hô.</p>
+<p>Ngẫm kỹ lại, anh hai chưa từng bảo Mizuki chính là chị dâu cô.</p>
+<p>Cô gái mơ mơ màng màng ăn cơm, rồi theo sự thu xếp của Nao, lại mơ mơ màng màng ngủ lại nhà Asano.</p>
+<p>Cô chỉ nhớ mỗi chuyện chẳng được để anh hai về, kéo anh hai ở lại phòng bên cạnh.</p>
+<p>Trước khi ngủ, cô mấy lần trở dậy, sang phòng bên ngó xem anh hai còn đấy không.</p>
+<p>Bố nhắn tin hỏi tình hình, cô báo bình an rồi chìm vào giấc ngủ.</p>
+<p>Phòng bên cạnh, Minami Yuuki thấy đã lâu cửa chẳng mở, cái đầu nhỏ của Kokoa cũng đã lâu chẳng thò vào, biết cô bé ngủ rồi.</p>
+<p>Cậu day trán. Màn tập kích của em gái khiến cậu hơi mệt, song lạ nhà lạ phòng, cậu lại khó ngủ.</p>
+<p>Phòng cậu ngay đối diện phòng ngủ của Nao. Qua khe cửa còn trông thấy ánh sáng lọt ra từ phòng Nao.</p>
+<p>Em gái ngủ rồi, giờ sang tập kích Nao giữa đêm chắc kích thích lắm nhỉ?</p>
+<p>Có điều, cậu chẳng có sở thích đặc biệt ấy.</p>
+<p>Chán chường thả hồn đi đâu một lát, cậu mở Trình Mô Phỏng Tình Yêu.</p>
+<p>【Trình Mô Phỏng Tình Yêu】</p>
+<p>【Người chơi liên kết: Minami Yuuki】</p>
+<p>【Số lượt mô phỏng còn lại: 10 (Lượt mô phỏng hồi phục theo thời gian, cũng có thể chủ động kiếm thêm)】</p>
+<p>【Đối tượng có thể mô phỏng: Minami Ruri, Minami Kokoa, Minami Kobato, Asano Nao, Ibuki Yuuko, Nakajima Reina, Asagiri Mizuki, Asagiri Mayu】</p>
+<p>Lượt mô phỏng tự hồi phục được hai lượt, hạc giấy và sao giấy của Nao, Yuuko, Reina thêm ba lượt, lần đầu của Mizuki được ba lượt, cộng hai lượt có sẵn thành tròn mười lượt, lập kỷ lục từ trước tới nay.</p>
+<p>Hay mô phỏng thử xem? Xem người phụ nữ đâm chết mình rốt cuộc là ai, phạm tội gì, trốn ở đâu, xem lúc nào và báo cảnh sát bằng cách nào thì an toàn hơn cả.</p>
+<p>Mô phỏng cần có đối tượng. Dễ thôi, chọn một người trong số các đối tượng có sẵn là được.</p>
+<p>Tay Minami Yuuki đã lơ lửng trên giao diện Trình Mô Phỏng, sắp ấn xuống, đúng lúc ấy lòng cậu chợt dấy lên nỗi sợ.</p>
+<p>Cậu nghĩ tới Mizuki, nghĩ tới Mayu. Lần mô phỏng này chẳng lẽ lại dẫn ra một cô vợ chưa biết mặt nào nữa?</p>
+<p>Cậu tự an ủi, mấy lần trước chọn đối tượng mô phỏng mới, mở ra câu chuyện mới. Lần này cậu chọn người cũ, chọn một trong bốn người Nao, Yuuko, Reina và Mizuki, kể lại một câu chuyện cũ, còn xảy ra chuyện bất ngờ gì được?</p>
+<p>Song vấn đề lại đến, chọn ai đây?</p>
+<p>Nao, Yuuko, Reina hay Mizuki?</p>
+<p>Ánh mắt cậu cứ như chẳng chịu nghe lời, lướt dần về đầu danh sách đối tượng có thể mô phỏng, dừng trên ba cái tên Minami Kokoa, Minami Kobato và Minami Ruri.</p>
+<p>Chọn ba người họ hàng này thì sẽ xảy ra chuyện gì?</p>
+<p>Nỗi tò mò trỗi dậy choán hết đầu óc cậu. Thắc mắc ấy đã nảy sinh ngay từ lần đầu nhìn thấy Trình Mô Phỏng, có điều bấy lâu cậu vẫn cố nén lòng.</p>
+<p>Trước đây cậu nghĩ, đây là Trình Mô Phỏng Tình Yêu, Kokoa, Kobato và Ruri là người thân của cậu, yêu đương loạn luân thì tuyệt đối không được.</p>
+<p>Giờ có tiền lệ Mayu, cậu đã biết Trình Mô Phỏng này chẳng nhất thiết bắt người ta yêu đối tượng mô phỏng. Điều cấm cậu tự đặt ra cho mình cũng mất hiệu lực.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-260.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-262.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 254: Mô phỏng tự do kết thúc · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 254</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 254: Mô phỏng tự do kết thúc</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Qua giữa trưa, nắng dịu đi đôi chút, chiếu lên người chẳng còn bỏng rát nữa. Mấy cô con gái lại nằng nặc đòi ra bể bơi.</p>
+<p>Nao và các cô đã tốn quá nhiều sức, ai nấy mệt lử, chẳng buồn nhúc nhích, nằm dài trên sô pha phòng khách. Điều hòa chẳng để nhiệt độ thấp lắm, áo quần mỏng manh chẳng che nổi cảnh xuân lười biếng.</p>
+<p>Minami Yuuki bác lời thỉnh cầu của các con gái, lùa cả đám vào phòng đồ chơi, nhờ Mayu trông chừng, còn mình thì ngả lưng vào giữa vùng xuân sắc kia.</p>
+<p>Sô pha phòng khách vừa rộng vừa dài. Vì cậu thích nằm sô pha nên Nao và các cô cũng đâm thích nằm sô pha.</p>
+<p>Minami Yuuki nằm trên sô pha tựa mạch suối giữa sa mạc. Khoảng sô pha quanh cậu bèn hóa thành đất màu ven suối, chẳng mấy chốc đã có năm đóa hoa bén rễ gần bên.</p>
+<p>Hoa mang đến hương thơm, mang cả nỗi khát khao nguồn nước sự sống. Cơn khát ấy giấu sâu trong thể xác và tâm trí, thoạt đầu đến chính hoa cũng chẳng hay, những sợi rễ trắng nõn đã vô thức quấn quýt lấy cậu.</p>
+<p>Có lẽ trong đầu loài vật nào cũng được cài sẵn chương trình "tranh giành", cứ đủ điều kiện là tự động khởi chạy. Bé thì tranh ăn, lớn lên đua nhau làm hùng hục, cưới rồi còn phải tranh cả tình thương của con cái. Trong năm cô, trừ Yuuko ra, khi ở riêng ai cũng giữ ý, cũng biết chừng mực. Tụ lại một chỗ, lòng lại nảy ý tranh giành.</p>
+<p>Ba giờ chiều, Minami Yuuki chợt tỉnh ngộ. Bố mà từ chối lời thỉnh cầu của con gái thì chẳng phải bố tốt. Cậu kiên quyết nói không với lời mời mọc lần nữa của các bà vợ, dẫn năm cô con gái ra bể bơi nghỉ ngơi.</p>
+<p>Chẳng phải cậu thua sức các bà vợ, chỉ là tối nay còn có việc, phải dành lại chút sức.</p>
+<p>Mà khoan, chẳng lẽ chính vì tối nay Ichinose Shiori sẽ tới nên các cô mới chủ động thế?</p>
+<p>Minami Yuuki liếc về phía phòng khách, càng nghĩ càng thấy đúng là thế rồi.</p>
+<p>Các cô tuy đã nhường cho Ichinose Shiori một chỗ nho nhỏ, song hễ có dịp ngáng chân cô là tuyệt đối chẳng nương tay.</p>
+<p>Khổ thân cái lưng mình. Minami Yuuki đấm đấm bên hông, nhìn mấy cô con gái hớn hở nhảy tùm xuống nước.</p>
+<p>"Bố mau xuống đi!" Makana đeo chiếc phao con con, vẫy tay về phía bờ.</p>
+<p>"Các con tự chơi đi." Cậu vẫy tay, nằm xuống dưới chiếc ô trắng.</p>
+<p>Năm cô con gái tuy vẫn còn bé xíu, song nghịch nước đã sõi lắm rồi, chẳng phải lo. Chị cả Touka và chị ba Miu đã biết chuyện, sẽ để mắt tới các em, huống hồ còn có Mayu bên cạnh.</p>
+<p>Ô che được nắng, chẳng che được hơi nóng. May mà gió từ bể bơi thổi tới kịp mang theo chút mát lành.</p>
+<p>Minami Yuuki đeo kính râm, nhắm mắt lại, dần thiếp đi.</p>
+<p>Cậu ngủ nông, nên vừa nghe Rikka kêu lên đã lập tức ngẩng đầu.</p>
+<p>Con gái út Rikka chẳng làm sao cả. Cô bé reo lên vì chị cả đang nhảy cầu.</p>
+<p>Giữa làn nước xanh thẳm, sáu bóng người bé nhỏ bơi qua bơi lại, tựa sáu nàng tiên cá tí hon, lại giống sáu chú vịt con.</p>
+<p>Minami Yuuki yên tâm nằm xuống.</p>
+<p>Một lát sau, cậu chợt thấy sai sai.</p>
+<p>Sao dưới bể lại có sáu cô bé? Cậu chỉ có năm cô con gái thôi mà?</p>
+<p>Minami Yuuki tháo kính râm, nhìn sang ghế bên cạnh trước. Mayu đang ngồi đọc sách.</p>
+<p>Vai cô còn đọng nước, bộ đồ bơi ướt sũng dán sát người, tôn lên những đường cong duyên dáng. Chẳng biết cô vừa xuống bể dàn xếp vụ tranh chấp nào hay đơn thuần xuống ngâm mình cho mát. Chắc chắn cô bé thừa ra dưới bể chẳng phải cô. Cô cũng qua tuổi được gọi là cô bé rồi.</p>
+<p>Minami Yuuki nhìn ra bể bơi, đếm kỹ lại một lượt. Chẳng sai, trên mặt nước có sáu cái đầu nhỏ.</p>
+<p>Cái đầu nhỏ thừa ra kia trông thấy cậu, bèn chống tay lên bờ trèo lên. Cô ở đầu bể xa Minami Yuuki nhất, quay lưng về phía cậu, để cậu trông thấy cái mông nhỏ căng lên vì dùng sức.</p>
+<p>Cô đi tới chân ghế Minami Yuuki, nằm bò lên ngực chồng. Là Yuuko.</p>
+<p>"Anh còn tưởng mình có thêm cô con gái nữa cơ!" Minami Yuuki trêu cô.</p>
+<p>Yuuko ngẫm nghĩ một lát, vươn tay về phía quần đi biển của Minami Yuuki.</p>
+<p>"Khoan, em làm gì đấy?" Minami Yuuki tóm lấy bàn tay nhỏ của cô, ngăn lại.</p>
+<p>"Chẳng phải anh đang gợi ý đấy à?" Yuuko mở to mắt, vô tội nhìn chồng.</p>
+<p>"Em lém lỉnh lắm!" Minami Yuuki véo má cô.</p>
+<p>Bà vợ tuổi đã chín mà vóc vẫn bé hạt tiêu này thông minh nhường ấy, sao có thể hiểu lầm như cô chị ngốc Nao được? Rõ ràng cô cố tình xuyên tạc lời Minami Yuuki, kiếm cớ cho mình ra tay!</p>
+<p>"Bố nói gì thế, Yuuko bé bỏng chẳng hiểu." Yuuko nhíu đôi mày nhỏ, hé cái miệng nhỏ, thả ánh mắt đờ đẫn, giả làm cô ngốc.</p>
+<p>Màn nhập vai trái hẳn tính tình thường ngày ấy khiến tim Minami Yuuki đập nhanh hơn. Cậu ngồi dậy, bế Yuuko trên tay như bế trẻ con, đi về biệt thự.</p>
+<p>Năm người thì cậu kham chẳng nổi, cố quá chỉ tổ lưỡng bại câu thương, chứ đối phó với một Yuuko bé xíu thì có gì đáng kể.</p>
+<p>Makana và Rikka thấy bố bế mẹ, cũng muốn chạy tới đòi bế. Mayu vội cản hai cô bé lại, lấy bóng đi biển đánh lạc hướng.</p>
+<p>Mayu đã quen làm trợ thủ cho Yuuki. Cô vui với công việc ấy, cảm thấy nhờ vậy mình cũng góp được một phần, góp một phần vào tương lai hạnh phúc của Yuuki.</p>
+<p>Bốn giờ rưỡi chiều, năm bà mẹ dẫn sáu cô con gái thu xếp hành lý. Họ định đi lễ chùa Seiken. Ngôi chùa hoàng gia này thường ngày chẳng mở cửa cho dân chúng vào, chuyến đi do Ichinose Shiori thu xếp cho họ.</p>
+<p>Năm giờ, biệt thự vắng tanh.</p>
+<p>Đủ chỗ cho cả đại gia đình ở thoải mái, căn biệt thự rộng thênh thang, vậy mà chẳng có lấy một người giúp việc. Ngoài Yuuko và Mizuki, cả Nao, Reina lẫn Kazumi đều chẳng thích có người ngoài trong nhà. Nghĩ thêm một điều, hễ có người giúp việc là ở nhà chẳng còn được phóng túng như thế, Yuuko và Mizuki cũng bỏ phiếu chống.</p>
+<p>Minami Yuuki chẳng thay đồ, cứ mặc độc chiếc quần đùi rộng thùng thình nằm bên bể bơi.</p>
+<p>Hơn sáu giờ, trời tối hẳn. Đèn sân sau leo lét, mặt bể đen thẫm. Vầng trăng lưỡi liềm in xuống nước một đốm sáng nho nhỏ, dập dềnh theo sóng.</p>
+<p>Gió đêm se lạnh. Minami Yuuki đứng dậy, vừa định vào nhà thì một bóng người từ cửa sau bước ra.</p>
+<p>Phía biệt thự tối đen, Minami Yuuki chỉ trông thấy đường nét lờ mờ của người ấy. Cậu hơi thắc mắc, sao những đường cong kia lại hiện rõ đến thế?</p>
+<p>Đợi cô tới gần, mượn ánh trăng mờ, Minami Yuuki mới nhìn rõ dáng cô, thầm kinh ngạc.</p>
+<p>Thảo nào đường cong rõ mồn một. Hóa ra cô chẳng mặc thường phục, mà mặc đồ bơi.</p>
+<p>Là đồ bơi thi đấu, nói đẹp cũng chẳng đẹp, bảo xấu cũng chẳng xấu, hơi giống kiểu đồ bơi học sinh đời cũ, tức bộ sukumizu mà đám otaku ngày nhớ đêm mong.</p>
+<p>"Đẹp không?" Ichinose Shiori đến bên Minami Yuuki, ngồi xuống ghế tắm nắng, tự nhiên hỏi.</p>
+<p>Trong số những cô bạn gái đời này của Minami Yuuki, chỉ mình Ichinose Shiori để tóc ngắn. Mái tóc đen chấm cằm ngay ngắn, chẳng một sợi rối, mới nhìn tóc đã thấy vẻ tháo vát. Nhìn thêm vóc người chẳng một chút mỡ thừa, đường cong hoàn mỹ, cùng phong thái ung dung thản nhiên chẳng chút ngượng ngùng ấy, sức quyến rũ của người đàn bà từng trải cứ thế ập thẳng tới.</p>
+<p>Trong số những người phụ nữ bên Minami Yuuki, chỉ mình cô đến tuổi chín muồi là thật sự toát lên phong vị chín muồi.</p>
+<p>"Đẹp." Minami Yuuki ngắm đến thất thần.</p>
+<p>Bộ đồ bơi ôm kín người Ichinose Shiori, chỉ để lộ hai tay hai chân trắng ngần. Vậy là đủ, riêng đôi chân đã đủ rồi. Chấm điểm một mỹ nhân đàn chị, đôi chân là hạng mục nhiều điểm nhất. Dĩ nhiên, quyết định sau cùng vẫn là gương mặt.</p>
+<p>Về nhan sắc, Ichinose Shiori ngang hàng với Nao, Yuuko, Reina và Mizuki.</p>
+<p>"Cảm tưởng thế nào?" Ichinose Shiori rất hài lòng với ánh mắt người đàn ông.</p>
+<p>Cô vắt chân trái lên chân phải, phần thịt đầy đặn nơi chân bị ép lõm xuống, khiến Minami Yuuki liên tưởng đến quả bóng cao su bị bóp chặt, rồi từ đó nghĩ tới độ đàn hồi.</p>
+<p>"Làm thủ tướng rồi, lẽ ra phải lao tâm khổ tứ, chưa già đã yếu mới phải chứ? Có phải cậu lấy hết thời gian lo việc nước đi chăm sóc sắc đẹp rồi không đấy!"</p>
+<p>Minami Yuuki chẳng hề bị sắc đẹp của Ichinose Shiori mê hoặc. Với tư cách một người dân, một nghệ sĩ nổi tiếng, cậu chất vấn thái độ làm việc của Ichinose Shiori.</p>
+<p>"Mấy cô nhà cậu chẳng phải vẫn cứ như thiếu nữ đấy thôi?" Ichinose Shiori lấy ví dụ.</p>
+<p>Minami Yuuki nghĩ lại, hình như các bà vợ nhà mình đúng là chẳng chăm chút gì mấy. Chắc tại trời sinh đã đẹp.</p>
+<p>"Với lại," Ichinose Shiori đan hai tay đặt lên đầu gối, nói tiếp, "giữ gìn nhan sắc và vóc dáng cũng là một phần việc rất quan trọng của thủ tướng."</p>
+<p>"Là sao?" Minami Yuuki thắc mắc.</p>
+<p>"Bọn trẻ bây giờ, kể cả một bộ phận khá lớn thanh niên đã trưởng thành, toàn là lũ otaku vô tích sự. Gặp một nữ thủ tướng xinh đẹp ngàn năm có một như tôi, dĩ nhiên chúng sẽ ủng hộ hết mình, cày bảng xếp hạng cho tôi, đổ tiền mua sắm đẩy doanh số cho ngành hàng tôi làm đại diện."</p>
+<p>"…" Minami Yuuki sửng sốt nhìn cô, "Thế mà gọi là cày bảng xếp hạng à? Cậu đang cày phiếu bầu thì có! Với lại thần tượng nhà người ta làm đại diện cho nhãn hàng, cậu làm một lần đại diện cho cả ngành luôn à?"</p>
+<p>"Còn nữa, chính sách có vấn đề, chỉ cần tôi xin lỗi trông đủ đáng thương, lỗi sẽ chẳng phải tại tôi. Tôi vẫn tốt, có vấn đề là bọn bên dưới."</p>
+<p>"Hết cứu, Nhật Bản hết cứu rồi." Minami Yuuki lắc đầu quầy quậy.</p>
+<p>"Cậu mà chịu sang giúp tôi, tôi đảm bảo cho cậu làm phó thủ tướng. Tôi chỉ dụ được đám otaku thôi, còn cậu có tài dụ phụ nữ từ tám đến tám mươi tuổi. Đến lúc ấy cả đất nước này là của chúng mình!"</p>
+<p>"Thế e là chức thủ tướng chẳng đủ đâu, tôi phải làm tổng thống mới được."</p>
+<p>Hai người ngồi bên bể bơi nói đùa. Gió thổi qua, đêm buồn tẻ cũng hóa vui.</p>
+<p>Ngồi hóng gió hồi lâu, người khó tránh khỏi lạnh, cả hai bèn xuống bể. Nước vẫn còn giữ hơi ấm.</p>
+<p>Minami Yuuki chẳng thạo bơi, Ichinose Shiori lại bơi rất giỏi. Đây là môn thể thao cô tập thường xuyên nhất.</p>
+<p>Ngồi trên thành bể, Minami Yuuki ngắm nàng tiên cá áo đen bơi lượn trong nước. Mặt nước tối, bọt nước lại che khuất tầm nhìn, cậu chỉ thấy một bóng người mơ hồ.</p>
+<p>Mắt chẳng được thỏa thuê thì tai bù lại. Tiếng nước vỗ giòn tan vọng vào tai Minami Yuuki, giữa trời đêm nghe thênh thang và huyền bí lạ thường.</p>
+<p>Nhắm mắt, dồn hết tâm trí vào thính giác, trí tưởng tượng cũng theo đó ùa vào. Tiếng nước rõ ràng rất gần, nghe lại ngỡ xa xăm.</p>
+<p>Một lát sau, tiếng nước chợt lặng. Minami Yuuki mở mắt, Ichinose Shiori đã bơi đến trước mặt cậu. Ánh trăng rọi lên mái tóc ướt đẫm của cô, lóe lên mấy đốm sáng.</p>
+<p>Chân cậu thả trong nước, chạm vào vai cô. Xương quai xanh thanh mảnh lướt qua đầu ngón chân cậu, để lại chút cảm giác trơn mịn.</p>
+<p>Cậu chống tay xuống đất định đứng lên. Ichinose Shiori nắm chân cậu, chẳng cho cậu dậy.</p>
+<p>Cậu dừng lại, nhìn người phụ nữ dưới nước.</p>
+<p>Ichinose Shiori ngẩng mặt. Trăng khi tỏ khi mờ, dường như soi rõ quầng hồng trên má cô, lại dường như chẳng có gì.</p>
+<p>Cô đặt hai tay lên đầu gối Minami Yuuki, lòng bàn tay dùng sức đẩy hai đầu gối cậu sang hai bên.</p>
+<p>Mây mỏng che trăng tựa một lớp sa thưa, ánh trăng càng thêm mờ nhạt. Trong bể bơi chỉ còn tiếng nước.</p>
+<p>…</p>
+<p>Sáng sớm, giường khẽ rung làm Minami Yuuki tỉnh giấc. Cậu quay đầu, nhìn người phụ nữ đứng bên giường cài cúc áo.</p>
+<p>"Sớm thế đã phải đi rồi à?" Cậu vươn tay xoa bụng dưới Ichinose Shiori, chấm nhẹ vào rốn cô.</p>
+<p>"Vốn dĩ tối qua tôi chẳng nên ở lại qua đêm." Ichinose Shiori mặc kệ bàn tay Minami Yuuki, động tác mặc đồ gọn gàng thuần thục.</p>
+<p>"Có con rồi thì đặt tên gì?" Minami Yuuki hỏi.</p>
+<p>Ichinose Shiori khựng lại. Cô đặt tay lên bàn tay Minami Yuuki, ánh mắt rủ xuống thoáng vẻ trìu mến.</p>
+<p>"Tomoya." Cô nói.</p>
+<p>"…Con gái đặt tên ấy e không hợp lắm nhỉ?" Minami Yuuki hơi buồn cười. Cô thủ tướng mỹ thiếu nữ này hình như thật sự tin mình sinh được con trai.</p>
+<p>"Sao có chuyện ấy được!" Ichinose Shiori gạt phắt tay Minami Yuuki ra, bất mãn liếc cậu.</p>
+<p>Minami Yuuki chẳng nỡ để cô vỡ mộng, bèn giúp cô chuẩn bị tinh thần trước, "Cậu xem, tôi có cả thảy năm đứa con, toàn con gái."</p>
+<p>"…Năm đứa con gái, đứa tiếp theo cũng phải đến lượt con trai rồi." Ichinose Shiori chẳng chịu nghe cậu giải thích.</p>
+<p>"Xác suất đâu phải tính như thế."</p>
+<p>"Xác suất cũng đâu phải tìm quy luật."</p>
+<p>"Tôi chỉ giả sử thôi."</p>
+<p>"Thế thì sinh thêm đứa nữa!" Ichinose Shiori xoay lưng về phía Minami Yuuki, chẳng muốn nói chuyện với cậu nữa.</p>
+<p>Mặc đồ xong, cô chợt nghĩ tới một vấn đề, nghi hoặc nhìn Minami Yuuki, "Đừng bảo cậu đang tính thế thật đấy nhé?"</p>
+<p>Cái cô bảo cậu tính là để cô sinh con gái, rồi dỗ cô tiếp tục cố gắng.</p>
+<p>Phỏng đoán ấy nhanh chóng bén rễ, lớn mạnh trong đầu cô. Người thường dĩ nhiên chẳng điều khiển được giới tính con mình, song người đàn ông trước mặt là người xuyên không từ tương lai trở về đấy. Ai biết khoa học kỹ thuật tương lai có cách nào như thế không? Dù sao ở tương lai, đến cả chuyện sống lại còn làm được cơ mà!</p>
+<p>"…Hiểu lầm rồi." Minami Yuuki giơ hai tay đầu hàng, "Đương nhiên tôi chẳng có bản lĩnh ấy."</p>
+<p>"Tôi thấy cậu có đấy." Ichinose Shiori ngồi lại bên giường, nhìn chằm chằm Minami Yuuki, "Không thì sao cậu lại có năm cô con gái?"</p>
+<p>Minami Yuuki cứng họng. Sự thật cậu đem ra làm luận cứ thế mà lại biến thành bằng chứng buộc tội cậu.</p>
+<p>"Con trai thì có gì hay?" Cậu đánh trống lảng.</p>
+<p>Cậu biết với tính Ichinose Shiori, cô sẽ chẳng dây dưa chuyện này. Người phụ nữ thực dụng ấy chẳng bao giờ phí tâm suy tính những chuyện không chắc chắn.</p>
+<p>Cũng như trong đời mô phỏng thuở ban đầu, chẳng thấy hy vọng làm thủ tướng, Ichinose Shiori liền đến thẳng chùa Seiken làm monzeki.</p>
+<p>"Trong giới chính trị, con trai vẫn dễ tiến thân hơn." Ichinose Shiori thất vọng cúi đầu.</p>
+<p>Bố đứa bé đã nói thế, vậy thì đứa bé sắp xuất hiện trong bụng cô nhất định là con gái rồi.</p>
+<p>Cô gạt bỏ con đường chính trị đã vạch sẵn cho con trai, đổi sang con gái tính lại từ đầu, "Nếu là con gái, cùng lắm làm đến bộ trưởng, may mắn thì được làm phó thủ tướng."</p>
+<p>"Thế cũng khá rồi."</p>
+<p>"Khá cái gì, đời sau chẳng bằng đời trước!"</p>
+<p>Ánh mắt sắc bén uy nghiêm được tôi luyện qua bao năm ở ngôi cao quyền trọng của Ichinose Shiori khiến Minami Yuuki giật mình. Rồi cậu bỗng hơi phấn khích.</p>
+<p>Nhớ tới một kiểu tình huống từng thịnh hành ở kiếp trước, cậu ôm eo Ichinose Shiori.</p>
+<p>"Làm gì đấy?" Nhìn thần sắc người đàn ông, Ichinose Shiori linh cảm chẳng lành. Cô muốn vùng ra, song cánh tay cậu siết chặt quá.</p>
+<p>"Nhìn tôi bằng ánh mắt khinh bỉ đi."</p>
+<p>"…?"</p>
+<p>"Giẫm lên tôi đi."</p>
+<p>"…!"</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-253.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-255.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

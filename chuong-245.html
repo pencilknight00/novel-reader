@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 245: Trông cậy vào cậu đấy, Ichinose! · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 245</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 245: Trông cậy vào cậu đấy, Ichinose!</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Nghe ba người báo cái tin động trời ấy, Nakajima Youhei và Honoka chỉ ngạc nhiên, chẳng tỏ vẻ phản đối. Trái lại, nét vui mừng còn dần hiện trên mặt hai người.】</p>
+<p>【Họ vui lòng vì cuộc chạy đường dài mang tên tình yêu của các bạn cuối cùng cũng tới đích.】</p>
+<p>【Thời gian đã khiến hai người nghĩ thoáng hơn. Các bạn đã phí hoài hai mươi năm rồi, giờ có thế nào đi nữa cũng chẳng đáng tiếc bằng cứ thế phí hoài tiếp.】</p>
+<p>【Honoka lại càng nghĩ thoáng. Cô chỉ lo mỗi một chuyện.】</p>
+<p>【Để bạn và Nakajima Youhei ở nhà, Honoka kéo hai cô con gái đi mua thức ăn cho bữa tối. Suốt đường ba mẹ con toàn nói chuyện về bạn. Trên xe về nhà, Honoka nhắc đến vấn đề mình quan tâm nhất.】</p>
+<p>【Cô biết thừa đàn ông chỉ giỏi bứt tốc, lo hai cô con gái chẳng biết có được thỏa mãn hay không.】</p>
+<p>【Câu hỏi của mẹ khiến Reina đỏ mặt tía tai. Yuuko vẫn tỉnh bơ, thản nhiên trả lời, còn thỉnh giáo mẹ bao nhiêu kinh nghiệm và kỹ xảo. Reina lén nghe bên cạnh.】</p>
+<p>【Nakajima Youhei hơi ấm ức, lôi rượu trong nhà ra, đòi cùng bạn phân cao thấp. Mấy năm qua được cô vợ mê rượu rèn giũa, ông đã chẳng còn là người đàn ông một chai là gục thuở nào.】</p>
+<p>【Uống được nửa chai thứ hai, ông nằm trên sàn phòng khách ngủ ngon lành.】</p>
+<p>【Honoka về đến nhà, lắc đầu, thuần thục bế chồng lên giường. Cô dẫn hai con gái đi làm cơm tối rồi uống với bạn đến tận khuya.】</p>
+<p>【Mọi người bàn xem có nên tổ chức hôn lễ không, có đăng ký kết hôn không, cưới xong sống thế nào. Giữa chừng, Nakajima Youhei tỉnh dậy, nhập cuộc bàn bạc.】</p>
+<p>【Honoka thấy chỉ cần có tình yêu, còn lại thế nào cũng được. Nakajima Youhei thực tế hơn nhiều. Ông thấy nếu các bạn chẳng để tâm thì tốt nhất cứ giữ nguyên như cũ, xem như các cô là tình nhân bí mật của bạn, bạn là tình nhân bí mật của các cô.】</p>
+<p>【Bạn, Yuuko, Reina, cả Kazumi, Nao và Mizuki nữa, ai cũng giỏi nhẫn nại. Các bạn đã nhẫn nại đến cái tuổi bố mẹ đôi bên đều nghĩ thoáng cả rồi. Có điều riêng chuyện này, bạn thấy mình vẫn nên làm gì đấy.】</p>
+<p>【Bạn đã để tâm đến vấn đề quốc tịch từ lâu. Các bạn có thể mang thêm quốc tịch thứ hai. Bạn đã dò hỏi kỹ, ở một nước nhỏ bên châu Âu, mối quan hệ giữa các bạn có thể được pháp luật thừa nhận và ràng buộc bằng khế ước.】</p>
+<p>【Dẫu vậy, bạn vẫn tiếp thu lời khuyên của Nakajima Youhei, định tổ chức hôn lễ kín đáo hết mức có thể.】</p>
+<p>【Một tuần trước Tết, bạn cùng Nao về quê viếng mộ bố mẹ và bà nội cô. Hai người dâng hoa trước bia mộ, hương hoa sẽ mang tin của hai người xuống suối vàng.】</p>
+<p>【Ba hôm trước Tết, bạn về Misaki. Bạn còn một việc phải làm.】</p>
+<p>【Cũng như hoa nở rộ thu hút ong bướm, một trong những họa sĩ sơn dầu thành tựu hàng đầu thế giới như bạn cũng thu hút sự chú ý của vô số phóng viên.】</p>
+<p>【Phóng viên chính thống có thể nhờ quan hệ mà dàn xếp, còn đám săn ảnh chẳng biết quy củ kia thì bạn chẳng quản nổi. Dù sao bạn cũng chỉ là họa sĩ, sở trường của bạn là vẽ tranh.】</p>
+<p>【Cứ mặc đám ấy muốn làm gì thì làm, e rằng trong số những chủ đề nóng nhất trên mạng năm tới ắt có một mục "Nghệ sĩ trung niên háo sắc thành ma".】</p>
+<p>【Bạn chẳng sao cả, song chẳng muốn những người bên cạnh bị cuốn vào.】</p>
+<p>【Nghĩ đến đây, bạn hơi hối hận. Năm xưa chẳng nên nhận lời tham gia mấy đợt quảng bá của doanh nghiệp và chính phủ. Tiếng tăm bạn vốn chỉ gói gọn trong giới nghệ thuật, nhờ dung mạo xuất chúng mà lan ra tận công chúng.】</p>
+<p>【Trên mạng còn có một đám rỗi hơi, cứ đầu năm lại đăng ảnh mới nhất của bạn tại các sự kiện, hòng chứng minh bạn là một tinh linh trường sinh bất lão.】</p>
+<p>【Muốn quản được đám rỗi hơi ấy, quản được lũ linh cẩu sống nhờ xâu xé đời tư người khác ấy, chỉ có quyền lực.】</p>
+<p>【Người bạn sắp gặp chính là một người đứng trên đỉnh quyền lực.】</p>
+<p>【Ichinose Shiori.】</p>
+<p>【Hơn hai mươi năm trước, vì ca phẫu thuật của Reina, bạn đã tiết lộ cho Ichinose Shiori một ít tin tức tương lai. Mấy năm gần đây, vì tình bạn riêng khá thân thiết, bạn lại kể nốt cho cô những tin quan trọng còn lại.】</p>
+<p>【Trò chơi quyền lực là trò chơi của vốn liếng, mà thông tin là một phần quan trọng trong số vốn ấy. Vốn khác dễ kiếm, tin độc quyền khó tìm. Nắm con át chủ bài này trong tay, Ichinose Shiori đã đắc cử thủ tướng.】</p>
+<p>【Bạn có một cuộc gặp riêng với Ichinose Shiori. Cô nhận lời giúp bạn ém tin.】</p>
+<p>【Biết bạn định tổ chức hôn lễ ở nước nhỏ kia, cô hỏi thời gian, địa điểm. Bạn bảo còn chưa quyết, cô bèn nói sẽ giúp bạn thu xếp.】</p>
+<p>【Cô lại hỏi bạn định mời những khách nào. Bạn bảo chỉ có người thân và bạn bè thân thiết nhất của mình cùng Nao và các cô kia.】</p>
+<p>Một đoạn đối thoại vang lên.</p>
+<p>"Cậu biết tiếng bên ấy à? Có đường dây quen biết bên ấy không?" Trong phòng tiếp khách lờ mờ tối, Ichinose Shiori uể oải nằm dài trên sô pha.</p>
+<p>"Ngôn ngữ thì thuê phiên dịch, còn quan hệ chắc dùng tiền giải quyết được." Minami Yuuki đáp.</p>
+<p>Cậu nhìn người bạn trước mặt. Cô đã cắt tóc ngắn, dáng vẻ gọn gàng, tháo vát trái hẳn với thần thái lười nhác, tạo nên một sức hút lạ kỳ.</p>
+<p>Người phụ nữ thế này hợp mặc lễ phục đen, đi giày cao gót, tiếc là cô lúc nào cũng một bộ vest, một đôi giày da đế bằng.</p>
+<p>"Để tôi giải quyết giúp cậu đi." Ichinose Shiori nhìn sang Minami Yuuki.</p>
+<p>Ánh đèn cây tù mù cạnh sô pha hắt lên mặt cô một mảng sáng tối, thêm cho cô đôi phần bí ẩn.</p>
+<p>"Cảm ơn nhé." Minami Yuuki nhận lời hết sức tự nhiên.</p>
+<p>Cậu vốn ngại phiền. Ichinose Shiori đã sẵn lòng giúp cậu giải quyết rắc rối thì cứ để cô giải quyết thôi.</p>
+<p>Điều cậu chẳng ngờ là phạm vi những rắc rối Ichinose Shiori bảo sẽ giúp cậu giải quyết lại hơi bị rộng.</p>
+<p>"Từ quốc tịch đến hôn lễ, tôi thu xếp hết cho cậu. Cậu cứ chuẩn bị sẵn cô dâu chú rể là được."</p>
+<p>"Thế có ổn không đấy? Để cậu lo trọn gói, cứ thấy... sai sai." Minami Yuuki nhíu mày.</p>
+<p>Làm như Ichinose Shiori nói, chẳng phải đám cưới này ngoài làm chú rể, cậu chẳng được góp tay vào việc gì nữa sao?</p>
+<p>Ichinose Shiori cựa người tìm một tư thế tựa lưng thật êm trên sô pha, cười ranh mãnh. "Không sao, dù gì Yuuki cũng là con ngoan của mẹ. Chỉ cần Yuuki gọi một tiếng mẫu thân đại nhân, mẹ sẽ lo cho Yuuki đâu vào đấy."</p>
+<p>"...? Có phải cậu hơi bay bổng quá rồi không?" Minami Yuuki nhướng mày nhìn cô, làm bộ bất bình lắm.</p>
+<p>Kỳ thực trong lòng cậu chẳng bực chút nào. Mấy năm đầu, hồi tiết lộ tin tức tương lai cho Ichinose Shiori, cậu cũng trêu cô kiểu ấy đâu có ít.</p>
+<p>"Tôi lên đến thủ tướng rồi, bay bổng tí cũng chẳng được à?"</p>
+<p>Nghĩ đến địa vị hiện giờ của mình, nụ cười Ichinose Shiori đượm vẻ đắc ý. Phấn đấu hơn hai mươi năm, cuối cùng cô cũng ngồi lên được chiếc ghế quyền lực cao nhất này, có thể thỏa sức thi thố tài năng rồi.</p>
+<p>Bao nỗi bất an, nôn nóng ngày trước giờ tan biến chẳng còn tăm tích. Khi chưa lên nắm quyền, cô vẫn thường tự nhủ phải đi từng bước cho chắc, sợ lên rồi mình sẽ nóng lòng muốn có thành quả ngay. Hóa ra lo thừa. Giờ lòng cô tĩnh lặng lạ thường, thậm chí còn thấy mình nên nghỉ ngơi cho tử tế, giải quyết vài vấn đề khác trước đã.</p>
+<p>Chẳng hạn như vấn đề của người đàn ông trước mặt.</p>
+<p>Nào ngờ cô còn chưa kịp động tay, vấn đề của cậu đã xong xuôi.</p>
+<p>Asagiri Mayu ư? Dáng hình thiếu nữ ấy thoáng hiện trong đầu cô.</p>
+<p>Tâm trí cô trôi dạt đi nơi khác. Đến cả ánh mắt vốn còn đôi phần sắc sảo cũng như nằm bẹp xuống sô pha mềm, lười nhác hẳn đi.</p>
+<p>Minami Yuuki nhớ đến tương lai trước kia, nhắc cô, "Cậu đừng vừa lên đài đã bị người ta hất xuống đấy. Đến lúc ấy thủ tướng đẹp nhất lại thành thủ tướng chớp nhoáng nhất."</p>
+<p>"Chậc, tôi có cả cơ nghiệp nhà Ichinose chống lưng, xảy ra chuyện gì được. Hay cậu cũng đổi sang họ Ichinose đi?" Ichinose Shiori thấy giả thiết này thú vị lắm, nói tiếp, "Như chuyện lần này của cậu ấy, nếu cậu tên là Ichinose Yuuki, căn bản chẳng ai dám đăng chuyện cậu lên mạng, có đăng cũng chẳng qua nổi kiểm duyệt."</p>
+<p>"Thôi xin, tôi sợ đổi sang họ Ichinose rồi, mấy năm nữa cũng bị cậu thanh trừng luôn."</p>
+<p>"...Cậu còn biết tôi định ra tay với nhà Ichinose? Trong tương lai của cậu tôi cũng đắc cử thủ tướng à?" Ichinose Shiori tỉnh cả người.</p>
+<p>"Bớt tự mê mình đi. Trong tương lai ấy, cậu đến chùa Seiken làm monzeki rồi." Minami Yuuki lắc đầu.</p>
+<p>"Xì, tôi mà lại đi làm ni cô!"</p>
+<p>Ichinose Shiori thở dài, ủ rũ một lát rồi lại mở đôi mắt đã lấy lại sức sống nhìn Minami Yuuki.</p>
+<p>Cô nghĩ, may mà có cậu ấy.</p>
+<p>"Thế nhé, tôi còn vội về nhà với bạn gái, mọi chuyện giao cả cho cậu đấy, thủ tướng ni cô." Minami Yuuki đứng dậy.</p>
+<p>Thừa biết cậu nói đùa, Ichinose Shiori vẫn thấy hơi ghen tị.</p>
+<p>Cô nghĩ, chúng mình cùng phấn đấu hơn hai mươi năm, cậu thành họa sĩ tầm cỡ quốc bảo, tôi thành thủ tướng nắm thực quyền. Tình bạn truyền cảm hứng đến thế lại chẳng bằng mấy người phụ nữ hơn hai mươi năm chẳng làm gì kia sao?</p>
+<p>Quả nhiên, tình bạn chỉ là tấm giẻ lau chân cho tình yêu.</p>
+<p>Cô gọi Minami Yuuki lại. "Khoan, để danh sách khách cậu định mời lại đây, tôi rà giúp cậu một lượt. Chặn tin lọt ra ngoài ngay từ đầu vẫn là cách đỡ phiền nhất."</p>
+<p>Minami Yuuki ngẩn ra. Phản ứng đầu tiên của cậu là nghĩ những vị khách ấy làm gì có vấn đề, song bình tĩnh xét lại, cậu đành vứt bỏ ảo tưởng ngây thơ ấy.</p>
+<p>Khách khứa có thể chẳng chủ động tiết lộ tin tức, nhưng phần nhiều tin tức lọt ra ngoài lại là do bị động, vô tình.</p>
+<p>Ánh đèn bàn rọi lên cuốn sổ màu kem. Minami Yuuki viết từng cái tên lên trang giấy.</p>
+<p>Ichinose Shiori đón lấy cuốn sổ, xem một lát rồi chìa tay về phía Minami Yuuki.</p>
+<p>"Đưa bút đây." Cô bảo.</p>
+<p>Minami Yuuki chẳng hiểu gì. Lấy bút làm gì? Định gạch mấy cái tên đi à? Nhưng làm sao Ichinose Shiori quen được những người này?</p>
+<p>Cậu vòng ra sau lưng Ichinose Shiori, đưa bút cho cô.</p>
+<p>Ichinose Shiori chẳng gạch tên ai, cũng chẳng khoanh tên ai. Cô chỉ viết thêm một cái tên dưới danh sách khách mời.</p>
+<p>——「Ichinose Shiori」.</p>
+<p>Hiểu được ý nghĩa của hành động ấy, Minami Yuuki kinh ngạc. "Cậu cũng đi?"</p>
+<p>Ichinose Shiori đã chẳng còn là nữ sinh trường cấp ba Yamanashi năm nào. Cô là thủ tướng, người nắm quyền lực cao nhất đất nước này, mà đám cưới lại tổ chức ở nước ngoài cơ đấy.</p>
+<p>"Tôi đi làm người chứng hôn."</p>
+<p>"Tôi tưởng thật đấy nhé!"</p>
+<p>Ichinose Shiori chậc lưỡi, rút lại lời vừa nói. Làm người chứng hôn chẳng có gì, với tình bạn giữa cô và Yuuki, bảo cô đứng ra chủ trì hôn lễ cũng được. Nhưng cô chẳng muốn làm người chứng hôn cho năm người phụ nữ kia.</p>
+<p>Tình yêu thường là kẻ thù của tình bạn. Năm người phụ nữ ấy chẳng những cản trở những dịp cô tụ họp với Minami Yuuki, còn cản trở cả kế hoạch sau này của cô.</p>
+<p>Cô chẳng thể tại vị mãi, vốn định khuyên Minami Yuuki làm người kế nhiệm mình, hai người bắt tay nhau nắm giữ đất nước này. Giờ Minami Yuuki còn bận lo cho năm người phụ nữ, làm sao ra tranh cử thủ tướng được.</p>
+<p>"Tôi đi cướp cô dâu. Ừm... cướp chú rể cũng được." Cô đổi lời.</p>
+<p>Minami Yuuki cốc lên đầu cô một cái.</p>
+<p>"Tôi sẽ xếp cho cậu vào một hôm tôi đi công du nước ngoài. Bớt ra vài tiếng dự đám cưới cậu thì vẫn được." Ichinose Shiori nghiêm túc nói.</p>
+<p>"Vậy quyết thế nhé."</p>
+<p>Minami Yuuki hơi mừng. Kiếp này cậu có tổng cộng ba người bạn thân, hai người nguyên, hai người mỗi người một nửa. Hai nửa là Saki và Kouichi, hai người nguyên là Oda Youta và cô.</p>
+<p>Cậu với Ichinose Shiori còn thân hơn cả với Oda Youta đôi chút. Ichinose Shiori cả IQ lẫn EQ đều cao, còn Oda Youta... thôi trông chờ vào thế hệ sau vậy. Bởi thế có nhiều chuyện cậu tâm tình với Ichinose Shiori còn thân mật hơn với Oda Youta.</p>
+<p>"Chỉ chẳng biết có thay đổi gì đột xuất không. Tôi sẽ cố xếp mấy nước lớn ra sau, đi nước nhỏ trước, như thế chắc tránh được chuyện bất trắc." Ichinose Shiori giở sang trang sau, vừa viết vừa gạch, bắt đầu tính lịch trình.</p>
+<p>"Không sao, tôi bảo mọi người xin nghỉ thêm mấy hôm, cậu gặp bất trắc gì tôi lùi đám cưới mấy ngày là được." Minami Yuuki vui vẻ vỗ đầu Ichinose Shiori.</p>
+<p>Ichinose Shiori gạt tay cậu ra, hơi cáu. "Ngồi xuống cho tôi! Rốt cuộc cậu vỗ đầu ai lắm mà thành cái tật xấu này thế hả!"</p>
+<p>【Ichinose Shiori tự điền tên mình vào danh sách khách mời. Cô nói nghe nhẹ tênh, chứ thủ tướng một nước muốn kín đáo dự đám cưới bạn ở nước khác, nào phải chuyện nhẹ nhàng gì.】</p>
+<p>【Cô thà chuốc lấy bao nhiêu phiền phức cũng chẳng muốn bỏ lỡ chuyện lớn đời bạn. Cũng như Saki, Kouichi và Oda Youta, Ichinose Shiori thấy mình được bạn giúp đỡ rất nhiều, chính bạn đã thay đổi đời cô. Cô hơi tiếc, chuyện cô định làm lại bị Mayu giành mất.】</p>
+<p>【Hôm cuối năm, bạn cùng Nao, Yuuko, Mizuki, Reina và Kazumi lên tàu cao tốc về tỉnh Ino.】</p>
+<p>【Mừng bạn về nhà, bố mẹ cùng em gái quét dọn nhà cửa một lượt từ trong ra ngoài, sắm thêm bao nhiêu món ăn và đồ trang trí mà có lẽ bạn sẽ thích.】</p>
+<p>【Mấy năm nay, để tiện chăm sóc bố mẹ, em gái đã từ Misaki chuyển về tỉnh Ino. Cô còn chưa biết chuyện bạn với Nao và mọi người. Cô có nhắn LINE hỏi thăm, bạn cố tình giấu.】</p>
+<p>【Cô chẳng nhận ra điều gì bất thường. Đến cô cũng chẳng thể tưởng tượng nổi chỉ trong mấy tháng ngắn ngủi bạn lại làm được một chuyện lớn nhường ấy.】</p>
+<p>【Em gái đã nhắm cho bạn một cô gái gần nhà, con gái Jun, cô bạn thân của em. Em định qua Tết giới thiệu hai người làm quen. Bạn ưng mẹ hay ưng con đều được, Jun ly hôn rồi.】</p>
+<p>【Bạn về, làm cả nhà hết hồn.】</p>
+<p>【Bạn chẳng cho bố mẹ và em gái đến đón, còn cố tình báo giờ đến muộn hơn thực tế để họ chẳng có dịp ra ga đợi.】</p>
+<p>【Bạn sợ dẫn từng ấy con dâu về, bố mẹ kinh hãi quá độ giữa chốn đông người. Bạn nghĩ cứ về đến nhà rồi thong thả nói.】</p>
+<p>【Giữa trưa, bố mẹ và em gái ăn cơm xong đang bàn xem mấy giờ đi đón bạn. Lời bạn dặn khỏi đón, cả nhà chẳng thèm đếm xỉa.】</p>
+<p>【Chuông cửa reo, cả nhà cứ ngỡ hàng xóm hay người đến chào hàng. Cô em gái Kokoa sốt ruột ra mở cửa, thấy bóng người đứng ngoài quen mắt quá, ngẩn ra tại chỗ.】</p>
+<p>Cảnh tượng ký ức hiện ra.</p>
+<p>Ngày đông, tuyết còn chưa rơi, trời sáng trong như mùa hạ. Song cái lạnh của gió và nắng đã mất đi hơi nóng vẫn để lộ sắc nền của mùa đông.</p>
+<p>Kokoa giữ cửa mở, ngây người nhìn bóng dáng trước mặt.</p>
+<p>"Chào." Minami Yuuki giơ tay.</p>
+<p>Kokoa giật mình, vội quay đầu gọi lớn, "Chết rồi, anh hai chơi trò trễ hẹn ngược, về sớm rồi! Nhà mình bàn bạc công cốc rồi!"</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-244.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-246.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

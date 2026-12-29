@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 223: Lời từ biệt của Mayu · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 223</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 223: Lời từ biệt của Mayu</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>【Bạn nhận nhầm cô bé là Yuuko, khiến cô bé hơi giận. Rồi nghĩ đến chuyện cưới xin bà Haruna từng nói, cô bé lại thấy buồn.】</p>
+<p>【Cô bé chẳng để bụng chuyện ấy, chỉ coi như bạn trêu mình. Thế nhưng mấy chuyện xảy ra gần đây đã âm thầm gieo vào lòng cô bé một ý nghĩ. Như gió mây trước cơn mưa báo tin những hạt mưa sắp đến, bao nhiêu chuyện trong dịp Tết khiến cô bé lờ mờ nhận ra mình chẳng thể như một đứa em gái, mãi mãi ở bên bạn.】</p>
+<p>【Ý nghĩ ấy đến chính cô bé còn mơ mơ hồ hồ, bạn lại càng chẳng thể nào hay. Tết qua, vì công việc, bố mẹ đành tạm gác chuyện giục bạn cưới vợ, trở về tỉnh Ino.】</p>
+<p>【Bạn yên tâm tiếp tục cuộc sống độc thân ở nhà. Trừ những dịp xã giao chẳng đặng đừng, bạn hầu như chẳng bước chân ra khỏi xưởng vẽ.】</p>
+<p>【Mayu quan sát bạn, lại quan sát Yuuko. Thấy hai người vẫn gặp nhau chừng ấy lần, lúc gặp nhau thái độ cũng chẳng có gì thay đổi, cô bé yên lòng, nghĩ có lẽ lần trước mình đã tưởng tượng ra thôi.】</p>
+<p>【Cô bé hỏi bạn có định cưới Yuuko không. Bạn dứt khoát trả lời không, khiến cô bé mừng rỡ. Đề phòng bất trắc, cô bé lại lần lượt hỏi bạn có định cưới Nao hay cô nào trong số mấy cô bạn kia không. Câu trả lời vẫn đều là không.】</p>
+<p>【Cô bé thấy mình hư quá, thấy người ta trốn học mà lại mừng. Biết bạn sẽ chẳng lấy vợ, chẳng sinh một cô con gái thế chỗ mình, cô bé thở phào một hơi thật dài.】</p>
+<p>【Áy náy vì thấy mình vui, cô bé càng chăm chút cho bạn hơn. Cô bé thấy mọi chuyện trước kia cứ như một giấc mộng hão huyền, như thoáng ngủ gật khi đã thức quá lâu, như phút mơ màng hé mắt khi đã ngủ quá giấc. Giờ bà Haruna về rồi, chuyện Nao với Yuuko và mọi người say rượu cũng ngỡ đã xa lắm, mọi thứ lại trở về như xưa.】</p>
+<p>【Lại một hôm tiễn Yuuko ra về, cô bé trở vào phòng vẽ của bạn, khuân đến một chiếc ghế con, hai tay chống cằm ngồi xem bạn vẽ.】</p>
+<p>【Đợi bạn dừng cọ, đặt bảng pha màu lên bàn dụng cụ bên cạnh, cô bé đến bên giúp bạn tháo tạp dề.】</p>
+<p>【Bàn tay rộng của bạn đặt lên đỉnh đầu cô bé. Cô bé lim dim mắt, thấy mọi thứ hệt như bức tranh trên tấm toan kia, từ màu sắc đến từng nét cọ, sẽ chẳng có gì đổi thay.】</p>
+<p>【Cho đến sinh nhật chín tuổi của cô bé.】</p>
+<p>【Bạn tặng cô bé chiếc túi đan cô bé thích, cùng Nao và mọi người tổ chức sinh nhật cho cô bé ở xưởng vẽ.】</p>
+<p>【Trong tiệc sinh nhật, cô bé ngồi bên bạn, ôm cánh tay bạn, tựa vào vai bạn. Ánh mắt cô bé nhìn Nao và mấy cô bạn của bạn có đôi phần đắc ý.】</p>
+<p>【Tiệc sinh nhật bạn tổ chức cho cô bé là vào buổi trưa. Buổi tối về nhà, cô bé lại được ông bà nội ngoại chúc mừng và tặng quà.】</p>
+<p>【Cơm tối xong, ông nội trao cho Mayu một hộp quà, bảo là quà bố mẹ gửi, lại dặn cô bé về phòng gọi điện cho bố mẹ, bố mẹ có tin vui muốn báo cho cô bé.】</p>
+<p>【Mayu về phòng ngủ, mở hộp quà ra trước. Trong hộp là một chiếc váy kiểu Tây xinh đẹp, lộng lẫy như váy mấy nàng công chúa Tây Âu mặc trên tivi. Giơ chiếc váy trắng lên ngắm một lát, thoạt đầu cô bé xót tiền, rồi lại nghĩ, lúc mình mặc chiếc váy đẹp thế này đến trước mặt bạn, chẳng biết bạn sẽ khen thế nào nhỉ?】</p>
+<p>【Mãi lâu sau, cô bé mới cất váy đi, gọi video cho bố mẹ.】</p>
+<p>【Cô bé thắc mắc chẳng biết tin vui ông nội nói là tin gì, nghĩ mãi chẳng ra.】</p>
+<p>【Cô bé cũng chẳng trông mong gì cái tin vui ấy, chỉ mong mau gọi điện xong, ngủ một giấc đến mai để còn diện váy mới sang xưởng vẽ của bạn.】</p>
+<p>【Đầu bên kia bắt máy rất nhanh. Gương mặt Saki hiện lên trên màn hình, sau đó mặt Kouichi cũng chen vào.】</p>
+<p>Một đoạn đối thoại vang lên bên tai Minami Yuuki, hình ảnh ký ức cũng theo đó hiện ra.</p>
+<p>"Chúc mừng sinh nhật con!" Saki và Kouichi đồng thanh, mặt mày rạng rỡ.</p>
+<p>"Vâng, con cảm ơn bố mẹ đã tặng quà. Cơ mà lần sau bố mẹ tặng gì rẻ hơn chút cũng được ạ." Mayu cũng cười theo.</p>
+<p>"Không sao, giờ chẳng phải lo chuyện tiền nong nữa rồi!" Mặt Kouichi đo đỏ, giọng ông sang sảng khác thường.</p>
+<p>Gò má bố dãi nắng đã nhiều, gương mặt vốn khá điển trai giờ đen sạm cả đi, ban nãy Mayu chẳng nhận ra sắc đỏ vì say ấy. Cô bé nghĩ, xem ra là tin mừng lớn lắm, đến bố hiếm khi say rượu mà cũng vui đến uống say rồi.</p>
+<p>"Dạ?" Cô bé nghiêng đầu hỏi.</p>
+<p>"Tóm lại là Mayu chẳng cần lo chuyện tiền nong nữa." Saki xen vào, đẩy ông chồng đã lộ vẻ say ra khỏi khung hình.</p>
+<p>Mấy năm vất vả khiến Saki gầy hẳn đi, song trông cô đầy sức sống, niềm vui đong đầy trong mắt.</p>
+<p>Cô chuyển đề tài. "Sinh nhật hôm nay thế nào, vui không con?"</p>
+<p>"Vui lắm ạ! Anh tặng con cái túi đan, tự tay anh đan đấy mẹ!" Mayu lấy quà Minami Yuuki tặng ra, hào hứng khoe với mẹ.</p>
+<p>"Chẳng ngờ anh ấy còn khéo tay thế, lại có cả nhã hứng ngồi đan túi nữa. Chắc chỉ Mayu mới được nhận món quà như thế thôi nhỉ?"</p>
+<p>"Vâng!"</p>
+<p>Nhắc đến Minami Yuuki, Mayu vốn chẳng mấy lời bỗng như được mở máy, líu ríu kể chuyện với mẹ.</p>
+<p>Hai mẹ con trò chuyện suốt nửa tiếng, mãi đến khi bên phía mẹ vọng lại tiếng bố ngáy.</p>
+<p>"À phải, mẹ có chuyện muốn nói với con." Saki nhắc đến chuyện quan trọng nhất trong cuộc gọi hôm nay.</p>
+<p>"Chuyện gì ạ? Ông nội bảo là tin vui." Lòng Mayu vẫn còn lâng lâng vì vừa được kể chuyện anh, giọng hỏi đầy háo hức, mong chờ.</p>
+<p>"Đúng là tin vui." Saki chậm rãi nói. "Mayu cũng biết nhà mình còn nợ người ta một khoản tiền rồi nhỉ? Thật ra người cho nhà mình vay khoản tiền ấy chính là anh Yuuki."</p>
+<p>"Ông nội có nói nhà mình nợ tiền, nhưng ông không bảo là nợ anh." Mayu ngạc nhiên giây lát, trong lòng thoạt tiên thấy thấp thỏm, rồi lại mừng rỡ bất ngờ.</p>
+<p>Thấp thỏm vì nhà mình nợ anh, mừng rỡ cũng vì nhà mình nợ anh.</p>
+<p>"Giờ nhà mình gom đủ tiền rồi. Tuy mới đủ tiền gốc thôi, nhưng tiền lãi còn lại có thể từ từ trả, dù chắc chắn anh Yuuki chẳng chịu nhận đâu." Saki nói tiếp.</p>
+<p>"Vâng." Mayu thấy mơ hồ. Nhà sắp trả hết nợ, lẽ ra cô bé phải vui mới phải, thế mà cô bé cứ thấy có gì đấy không ổn.</p>
+<p>Cô bé nhớ đến con bọ ngựa hoa lan năm ngoái đi chơi nhà trưng bày côn trùng với anh đã trông thấy. Đứng cách mấy mét, cô bé cứ ngỡ trước mắt là một đóa hoa hồng phấn xinh đẹp. Đến gần mới phát hiện đấy là một con bọ dáng vẻ dữ tợn ngụy trang thành hoa lan.</p>
+<p>Giờ đây, theo từng lời mẹ nói, con bọ đáng sợ nấp sau cuộc điện thoại này đang từng bước áp sát cô bé.</p>
+<p>"Bố mẹ quyết định rồi, sẽ định cư hẳn ở Sakuragaoka. Bố mẹ sẽ chuyển sang làm công việc nhàn hơn trong công ty. Chừng một hai tháng nữa, bố mẹ sẽ đón con đến Sakuragaoka."</p>
+<p>Tai họa khoác lốt tin vui khiến cô bé sững sờ. Cô bé chẳng biết trả lời thế nào, chẳng biết nên vui hay buồn, nên bằng lòng hay phản đối.</p>
+<p>"Lẽ ra phải để con học hết năm nay, chí ít cũng phải hết học kỳ này. Nhưng ông bà con muốn về quê dưỡng già từ lâu rồi. Cũng tại bố mẹ mà ông bà phải ở lại Misaki, cứ bị trói chân ở cửa tiệm ngần ấy năm. Bố mẹ muốn để ông bà sớm được về quê."</p>
+<p>"Vâng, con biết rồi." Mayu cứng nhắc gật đầu. Cô bé chẳng phản đối, thậm chí chẳng hề có ý định phản đối.</p>
+<p>Cô bé là đứa trẻ hiểu chuyện. Cô bé nghĩ, mình chỉ cần đồng ý là được rồi.</p>
+<p>Ông bà nội ngoại đều đã có tuổi, chẳng biết bao lần uống rượu xong lại ngồi mơ đến cảnh về quê an hưởng tuổi già. Cô bé chẳng nên ngăn cản niềm vui, niềm hạnh phúc của bốn ông bà.</p>
+<p>Bố mẹ vất vả bên ngoài mấy năm trời, khó khăn lắm mới ổn định được cuộc sống, cô bé chẳng thể tùy hứng đòi bố mẹ về Misaki, làm lại từ đầu.</p>
+<p>"Mẹ xin lỗi, Mayu." Nhận ra ánh mắt con gái đờ đẫn, Saki áy náy nói.</p>
+<p>Cô nghĩ, hẳn con gái chẳng nỡ xa người anh rất hợp tính với mình, chẳng nỡ xa chốn phồn hoa Misaki.</p>
+<p>"Không sao đâu ạ." Mayu lắc đầu, nhoẻn miệng cười. "Được ở với bố mẹ con vui lắm. Hoa anh đào ở Sakuragaoka đẹp lắm phải không mẹ? Bố gửi ảnh cho con xem rồi, đến mùa xuân năm sau con sẽ được tận mắt trông thấy."</p>
+<p>"Ừ, có điều nhà mình không ở trong thành phố Sakuragaoka mà ở ngoài đảo cơ. Mayu chưa được thấy biển thật bao giờ nhỉ!"</p>
+<p>"Vâng! Con muốn đi câu cá!"</p>
+<p>"Ơ? Mayu nhà mình còn có sở thích ấy cơ à?"</p>
+<p>"Vì cá câu được có thể đem ăn mà mẹ."</p>
+<p>"Ra thế, đúng là Mayu nhà mình có khác."</p>
+<p>"Con mong đến ngày được sang ở với bố mẹ lắm."</p>
+<p>"Ừ, tháng này con nhớ chào tạm biệt bạn bè cho đàng hoàng nhé. Chừng một tháng nữa bố mẹ sẽ về."</p>
+<p>【Qua điện thoại, Mayu biết bố mẹ đã dành dụm đủ tiền trả nợ, cũng biết mình sắp theo bố mẹ đến sống trên một hòn đảo xa xôi.】</p>
+<p>【Niềm háo hức mong được ra đảo, nỗi lưu luyến Misaki mà Saki hình dung, trong lòng Mayu đều chẳng có. Có mong mỏi hòn đảo kia đến đâu cũng chẳng bằng mong gặp bạn, có lưu luyến Misaki đến đâu cũng chẳng bằng lưu luyến bạn.】</p>
+<p>【Cô bé buồn lắm, nhưng chẳng thể làm gì. Nhớ đến lời bà Haruna, cô bé nghĩ, đúng là mẹ bạn có khác, đã tiên đoán được từ sớm rồi.】</p>
+<p>【Cô bé chẳng kể cho bạn nghe chuyện này, bởi chẳng dám chắc lúc kể mình có thể giữ bình tĩnh. Chỉ mới nghĩ đến chuyện phải nói lời chia tay bạn thôi, nước mắt cô bé đã chực trào ra.】</p>
+<p>【Cô bé thậm chí chẳng dám đến xưởng vẽ của bạn. Chỉ cần nghĩ đến gương mặt bạn, cô bé đã chẳng sao bình tâm được.】</p>
+<p>【May mà cô bé có một người bạn cùng bàn tốt bụng. Tan học, cô bé sang nhà bạn cùng bàn chơi, trốn được mấy hôm.】</p>
+<p>【Nửa tuần trôi qua, chuẩn bị tinh thần đâu vào đấy, cô bé trở lại xưởng vẽ. Bạn thở phào nhẹ nhõm.】</p>
+<p>【Mayu vốn chẳng giỏi nói dối, cũng chẳng giỏi giấu giếm. Vậy mà khi có những nỗi niềm buộc phải giấu đi, tài diễn xuất của cô bé tiến bộ nhanh đến chính cô bé cũng giật mình.】</p>
+<p>【Dẫu cô bé diễn đã khéo, bạn vẫn nhận ra điều bất thường qua những thay đổi nhỏ nhặt. Hỏi thăm ông nội nhà Asagiri, bạn mới biết Saki và Kouichi gặp dịp may, đã dành dụm đủ tiền. Một tháng nữa hai người sẽ về cảm ơn bạn đã giúp đỡ, rồi đón Mayu đến Sakuragaoka định cư.】</p>
+<p>【Biết sớm muộn gì cũng có ngày này, bạn chẳng ngạc nhiên. Bạn giữ Mayu bên mình cốt để thay Saki và Kouichi chăm nom cô bé lúc hai người bận rộn. Giờ Saki và Kouichi đã rảnh rang, có thể tự chăm sóc con gái rồi.】</p>
+<p>【Bạn đã ở Misaki lâu lắm rồi. Bạn nghĩ, đợi cô bé đi, mình cũng nên lên đường, tiếp tục đi đây đi đó tìm cảm hứng và vẽ tranh.】</p>
+<p>【Bạn đã làm tròn phận sự của mình.】</p>
+<p>【Dẫu khó tránh khỏi buồn lòng, chẳng nỡ xa cô bé đáng yêu ngoan ngoãn, hiểu chuyện này, song ngay từ lúc nhận chăm nom Mayu, bạn đã đợi ngày hôm nay.】</p>
+<p>【Bạn nghĩ, biết đâu mình cũng sẽ đến Sakuragaoka tìm cảm hứng, khi ấy có thể tiện đường ghé thăm cô bé.】</p>
+<p>【Bạn chẳng nói toạc chuyện ấy ra. Hai tiếng chia tay một khi đã thốt nên lời, nỗi buồn ly biệt sẽ tràn ngập bầu không khí quanh hai người, đẩy niềm vui và sự bình yên đi mất.】</p>
+<p>【Bạn lấy một tấm toan mới, quyết định vẽ cho cô bé một bức chân dung lớn bằng người thật. Bạn định đợi hôm cô bé đi sẽ tặng cô bé bức tranh này.】</p>
+<p>【Bạn mời cô bé làm mẫu, cô bé nhận lời. Mặc chiếc váy bố mẹ tặng, cô bé nghe theo bạn sắp đặt, ngồi bên cửa sổ phòng vẽ. Nắng rải lên người cô bé, phủ một lớp mỏng lên gương mặt, bóng in trên sàn nhà đậm nét.】</p>
+<p>【Cô bé biết bạn đã hay chuyện mình sắp đi. Cô bé muốn bạn giữ mình lại. Nửa đêm nằm mơ, cô bé mơ thấy bạn tăng lãi khoản nợ, khiến bố mẹ cô bé đành phải quay về tiếp tục cật lực kiếm tiền, còn cô bé được ở lại Misaki, ở lại bên bạn.】</p>
+<p>【Tỉnh mộng, cô bé buồn bã vì mình hèn hạ đến thế, lại chẳng khỏi xao lòng trước viễn cảnh hèn hạ đến thế. Cô bé chẳng dám ngủ tiếp, sợ mình lại mơ thấy chuyện còn tội lỗi hơn. Năm chín tuổi, cô bé biết thế nào là mất ngủ.】</p>
+<p>【Một tháng thấm thoắt trôi qua.】</p>
+<p>【Mayu ngồi ở nhà. Hôm nay là ngày Saki và Kouichi về, bốn ông bà đóng cửa tiệm từ sớm, ở nhà chờ sẵn. Ông bà dọn trái cây ra ăn, mặt mày hớn hở, chuyện trò rôm rả. Rõ ràng có nói gì buồn cười đâu mà tiếng cười cứ vang lên mãi.】</p>
+<p>【Mayu ngồi giữa, nghe tiếng cười hết bên này lại đến bên kia, nhìn bốn gương mặt tươi cười, thấy mình lạc lõng biết bao.】</p>
+<p>【Chiều muộn, nắng tà đổ xuống từng vạt vàng cam, ráng chiều cuối trời rực rỡ lạ thường. Cảnh đẹp ấy càng khiến cô bé buồn hơn. Đến bầu trời cũng cứ làm trái lòng cô bé.】</p>
+<p>【Saki và Kouichi xách va li về đến nhà. Hai người ôm Mayu, tươi cười xoa đầu cô bé. Cô bé cũng gượng nở nụ cười, làm một cô bé ngoan ngoãn bình thường như bao cô bé khác, quấn quýt bên bố mẹ, hỏi chuyện Sakuragaoka, hỏi hòn đảo xinh đẹp, hỏi biển cả xanh thẳm, hỏi gió to, hỏi sóng lớn.】</p>
+<p>【Đêm ấy, Mayu nằm bên mẹ, chẳng muốn ngủ. Bởi ngày mai là ngày cả nhà sang nhà bạn, nói lời từ biệt bạn. Cô bé nghĩ, chỉ cần mình chẳng ngủ, ngày mai ấy sẽ chẳng bao giờ đến. Nhưng cả đầu óc lẫn thân thể đều chống lại cô bé. Cơn buồn ngủ lại khiến cô bé khép mi. Cô bé cứ ngỡ mình chỉ chớp mắt như thường, vậy mà khi mở mắt ra, trời đã sáng.】</p>
+<p>【Saki giúp cô bé mặc quần áo, đánh răng rửa mặt. Sự chăm chút dịu dàng của mẹ chẳng khiến cô bé vui lên được chút nào. Cô bé cố vận dụng tài diễn xuất không thầy tự học của mình. Chẳng lừa được bạn, nhưng cô bé đã lừa được bố mẹ.】</p>
+<p>【Sáng hôm ấy, cô bé theo bố mẹ đến nhà bạn.】</p>
+<p>【Ngồi bên bàn trà của bạn, cô bé thành thạo pha trà cho bạn và bố mẹ. Đến lúc này, lòng cô bé vẫn ôm một tia hy vọng. Biết đâu bạn sẽ giữ cô bé lại, cho cô bé ở luôn trong nhà bạn. Cô bé biết mình nghĩ thế trẻ con lắm, nhưng chẳng sao thôi nghĩ được.】</p>
+<p>【Cô bé nhìn bạn. Bạn thân tình trò chuyện với Saki và Kouichi, nhận khoản tiền hai người chuyển, trả lại giấy tờ nhà đất cùng bản giao kèo đã ký năm xưa.】</p>
+<p>【Bạn chẳng đả động gì đến chuyện cô bé.】</p>
+<p>【Cô bé lại nhìn về phía phòng vẽ của bạn, nhớ đến bức chân dung lớn bằng người thật của mình. Cô bé nghĩ, đấy hẳn là món quà bạn định tặng mình. Thế nhưng mãi đến lúc cả nhà ra về, bạn vẫn chẳng hề nhắc đến bức tranh.】</p>
+<p>【Nắm tay mẹ, cô bé bước ra khỏi ngôi nhà thân thuộc này. Cô bé nghĩ, bước qua ngưỡng cửa lần này, biết đâu sẽ là mãi mãi.】</p>
+<p>【Cô bé ngoảnh đầu lại. Nắng rực rỡ chiếu lên tường nhà, hơi chói mắt. Cửa nhà mở rộng, bạn đứng trong bóng râm sau cánh cửa, vẫy tay với cô bé. Mẹ kéo nhẹ tay cô bé một cái, nắng gắt chợt đâm vào mắt. Trước mắt chỉ còn một màu vàng chói lọi, chẳng còn thấy bóng dáng ngôi nhà, cũng chẳng còn thấy bạn đâu nữa.】</p>
+<p>[Lược lời tác giả]</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-222.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-224.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

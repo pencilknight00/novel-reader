@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 252: Đang mô phỏng tự do · Mô phỏng xong rồi hẵng yêu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + top bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;transition:transform .25s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar .in{max-width:var(--w);margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.crumb{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:38px;padding:0 12px}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;right:16px;top:60px;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+  .crumb .bk{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="in">
+    <div class="crumb"><span class="bk">Mô phỏng xong rồi hẵng yêu › </span><b>Chương 252</b></div>
+    <button class="iconbtn" id="btnSet" aria-label="Cài đặt hiển thị">Aa Cài đặt</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Mô phỏng xong rồi hẵng yêu · Tác giả: Xích Gian Huỳnh Hỏa (尺间萤火)</p>
+    <h1>Chương 252: Đang mô phỏng tự do</h1>
+    <div class="meta"><span>Đăng: 27/03/2024</span><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Gió từ vườn hoa bên cạnh thổi tới, mang theo hơi nước và hương hoa. Minami Yuuki nhìn chiếc điện thoại trên bàn, cứng họng.</p>
+<p>Cậu định đổi giọng, kiếm một lý do khác, nào là cảm giác khi tay em chạm vào anh, nào là nhịp bước chân em, hay anh trông thấy em từ trước rồi… Song vừa nhìn vẻ mặt Mayu, cậu đã tắt ngấm ý định kiếm cớ.</p>
+<p>Mayu cười tít mắt, ánh mắt tinh quái vô cùng.</p>
+<p>Cô biết thừa Minami Yuuki nhận ra mình nhờ mùi hương, cũng biết thừa cậu chẳng chịu nhận, cố tình đào hố cho cậu nhảy vào.</p>
+<p>Đọc ra từ ánh mắt người đàn ông rằng mưu kế của mình đã bại lộ, Mayu vội ôm lấy cánh tay cậu vừa vươn về phía chiếc bàn, chẳng cho cậu kiểm tra bản ghi âm. Câu vừa rồi làm gì có ghi âm nào.</p>
+<p>Cô ngồi xuống bên Minami Yuuki. Ghế tắm nắng rộng lắm, một người nằm còn dư dả. Ghế tắm nắng cũng hẹp lắm, hai người nằm chen chúc vô cùng.</p>
+<p>"Nóng quá, sao anh lại ngủ được ở đây thế?"</p>
+<p>Mayu ấn Yuuki nằm xuống, gối đầu lên cánh tay cậu được năm phút đã thấy hơi nóng bỏng rát cả người.</p>
+<p>Cô vừa tắm nước mát trong biệt thự, tấm thân mềm mại còn chưa kịp nhuốm nắng hè gay gắt. Minami Yuuki ôm cô như ôm một vốc tuyết, làn da man mát của cô xua tan hơi nóng trên người cậu.</p>
+<p>"Trẻ con dĩ nhiên chịu không nổi, người lớn thì ở đâu cũng thích nghi được." Minami Yuuki đáp.</p>
+<p>"Lại lừa em, rõ ràng tại ban nãy nắng chưa gắt thế này!" Mayu phồng má, giơ tay chọc đầu Minami Yuuki.</p>
+<p>"Biết rồi còn hỏi anh." Minami Yuuki cũng chọc cô một cái.</p>
+<p>Hơi mát trên người Mayu tan hết, hơi nóng trên người Minami Yuuki lại truyền sang cô. Ôm chẳng còn dễ chịu nữa, Minami Yuuki bèn vô tình đẩy cô ra, cầm ly nước trái cây trên bàn lên.</p>
+<p>Đá trong ly đã tan sạch. Uống một ngụm, chẳng mát được chút nào, người còn nóng thêm.</p>
+<p>Mayu xuống bể bơi. Dáng người thon thả đung đưa giữa làn nước xanh biếc màu gạch lát bể. Cô thu dọn đồ chơi bơm hơi nổi trên mặt nước.</p>
+<p>"Giờ anh vào phòng tắm chắc vẫn kịp thấy mẹ Nao đang nghịch nước với Mayuri đấy." Mayu nhắc Minami Yuuki.</p>
+<p>Minami Yuuki tỉnh cả người, theo bản năng liếc về phía phòng tắm.</p>
+<p>Năm tháng chẳng để lại mấy dấu vết trên người Nao. Trước khi cưới là cô chị suốt ngày ru rú trong nhà, động tí lại thẹn, cưới rồi vẫn còn đôi phần e dè. Muốn tóm được cô trong phòng tắm chẳng dễ đâu, nhất là khi trong ấy còn có cả con gái.</p>
+<p>Giở trò ngay trước mặt con gái, nghĩ thôi đã thấy kích thích.</p>
+<p>Song Minami Yuuki chẳng đi về phía biệt thự. Cậu xuống bể, cùng Mayu nhặt đồ chơi bơm hơi.</p>
+<p>Mayu nghiêng đầu nhìn cậu, vừa vui vừa lấy làm lạ.</p>
+<p>Cô lại nói, "Mẹ Reina đi ngủ với Makana rồi, chắc Rikka cũng đang ngủ cạnh hai mẹ con đấy."</p>
+<p>Cô ngầm nhắc Minami Yuuki, nhân lúc Reina ngủ, cậu tha hồ muốn làm gì thì làm.</p>
+<p>Minami Yuuki chẳng đáp, nhặt một chú vịt vàng con lên, cánh tay khua nước nghe lõm bõm giòn tan.</p>
+<p>"Mẹ Mizuki với mẹ Kazumi đang làm cơm trưa. Sắp đến giờ ăn rồi, hai mẹ chỉ kịp tráng qua người, dưới tạp dề vẫn mặc đồ bơi đấy nhé!"</p>
+<p>Mayu lại tung đòn dụ dỗ bằng tạp dề mặc ngoài đồ bơi.</p>
+<p>Minami Yuuki nhấc chiếc thuyền hơi đặt lên bờ.</p>
+<p>"Mẹ Yuuko đang chơi game với bọn Miu." Mayu khai nốt tung tích người cuối cùng, "Giờ anh đến còn chơi được mấy trò nho nhỏ kích thích lắm. Bọn Miu chẳng hiểu đâu, phản ứng chắc chắn thú vị lắm cho xem."</p>
+<p>Nghe đến đây, Minami Yuuki hết nhịn nổi, vung cây búa hơi trong tay gõ lên đầu Mayu.</p>
+<p>"Đừng có cậy các em còn bé chưa hiểu gì mà làm chuyện xấu! Rồi cũng đến ngày chúng nó hiểu, khi ấy nhớ lại thì tính sao!"</p>
+<p>"Đằng nào cũng là người một nhà, có sao đâu mà. Trẻ con đứa nào chẳng biết dăm ba chuyện xấu hổ của bố mẹ?"</p>
+<p>Mayu cười hì hì. Búa hơi gõ nhẹ hều, chẳng những không đau mà còn hơi thích. Ngoài búa, trong bể còn đủ cả đao thương kiếm búa bơm hơi. Touka và Mayuri đều khá hiếu thắng, thường dùng đám binh khí bơm hơi này đại chiến ba trăm hiệp.</p>
+<p>Dưới nắng, cây búa hơi trông hơi chói mắt. Mayu thôi ngửa đầu, cúi xuống nhìn Minami Yuuki, "Thế anh định đi đâu? Em vẫn thấy chơi trò nho nhỏ với mẹ Yuuko trước mặt bọn Miu là hay nhất đấy!"</p>
+<p>"Còn nữa?" Minami Yuuki xả hết hơi trong thuyền.</p>
+<p>"Còn nữa?" Mayu ngơ ngác. Cô bỏ sót ai à?</p>
+<p>"Còn Mayu đang ở trong bể bơi, mặc bộ đồ bơi đáng yêu lắm." Minami Yuuki nhìn cô.</p>
+<p>Nhặt hết đồ chơi trong bể, cậu chống hai tay lên thành bể. Mayu nhìn cơ bắp trên cánh tay cậu căng lên, thoắt cái cậu đã nhấc bổng mình, đặt chân lên bờ.</p>
+<p>Người đàn ông quay lại, chìa tay về phía cô.</p>
+<p>Cô nắm lấy bàn tay ấy, chỉ thấy một sức kéo chẳng cách nào cưỡng lại, người đã ra khỏi nước, chân đã đứng trên nền gạch.</p>
+<p>"Ra là Yuuki đang nhắm vào em." Cô vờ cảnh giác, "Muốn làm gì đấy, lặn xuống nước nhìn trộm à?"</p>
+<p>"Em lên bờ rồi còn gì!" Minami Yuuki lại gõ đầu cô một cái.</p>
+<p>Cây búa hơi dùng thuận tay lắm, lại chẳng phải lo lỡ tay đánh mạnh quá. Cậu thấy món này được đấy, sau phải sắm thêm mấy cái để trong nhà.</p>
+<p>"Em xuống nước lại cũng được mà." Mayu lấy kính lặn ra, "Muốn thử không, bố—— ơi——?"</p>
+<p>Mayu cố tình kéo dài hai tiếng cuối, giọng ngọt lịm khiến Minami Yuuki tê rần cả tai.</p>
+<p>"Tiếng bố là để gọi vào những lúc thế này đấy à!" Cậu nhéo má Mayu. Phạt bằng búa hơi đã chẳng đủ nữa rồi.</p>
+<p>Cậu hơi bực, chẳng bực Mayu mà bực chính mình. Khoảnh khắc nghe Mayu gọi như thế, tim cậu đã lỡ nhảy lên một nhịp.</p>
+<p>"Thế phải gọi lúc nào mới được? Bố dạy con đi?"</p>
+<p>"Đi mà hỏi mẹ con."</p>
+<p>"Đúng là câu trả lời cho qua chuyện kinh điển!"</p>
+<p>Mayu bĩu môi. Nhìn ra Minami Yuuki chẳng muốn nói tiếp chuyện này, cô đổi cách làm nũng.</p>
+<p>Xách túi đồ chơi bơm hơi lên, cô nhảy phốc lên lưng Minami Yuuki.</p>
+<p>"Đi nào, Yuuki, thẳng tiến phòng tắm!"</p>
+<p>Minami Yuuki đỡ lấy chân cô, cảm nhận được niềm vui rạo rực của cô. Ba lựa chọn vừa rồi dù chẳng phải cạm bẫy, cậu chọn cái nào cô cũng chẳng vui.</p>
+<p>Cậu nghĩ, Mayu rõ ràng muốn ở bên cậu, thế mà lại bày ra trước mắt cậu ba cảnh tượng cám dỗ nhường ấy. Hiểu chuyện đến thế chưa hẳn đã hay. Suy cho cùng, cái gọi là hiểu chuyện thường là chịu thiệt về mình cho người khác được toại nguyện.</p>
+<p>"Mau đi đi, Yuuki." Mayu quấn lấy Minami Yuuki như con bạch tuộc, giục cậu mau tiến lên.</p>
+<p>"Rõ, tàu Mayu khởi hành!"</p>
+<p>Minami Yuuki sải bước, đi nhanh về phía biệt thự.</p>
+<p>Bể bơi nằm sau biệt thự, từ cửa sau có lối đi thẳng đến phòng tắm dành riêng cho bể bơi. Minami Yuuki thả Mayu xuống đây, còn mình đi lên phòng tắm tầng hai.</p>
+<p>Nao và Mayuri đang ngâm mình trong bồn. Ở bể bơi chơi chưa đã, vào bồn tắm Mayuri lại nghịch nước tiếp, Nao ngồi trông con bé.</p>
+<p>Thấy Yuuki vào, Mayuri reo lên, gọi bố vào chơi cùng mình.</p>
+<p>Minami Yuuki nhận lời. Cậu đi tới bên Mayuri, ý chẳng ở con gái mà ở Nao.</p>
+<p>Bồn tắm hình bán nguyệt, năm sáu người ngồi nhích vào nhau cũng vừa. Mayuri đang ngồi trong lòng Nao, Minami Yuuki ngồi xuống bên Mayuri, thành thử cũng kề sát bên Nao.</p>
+<p>Nước chỉ hơi âm ấm, trong vắt thấy đáy. Ánh nước dập dềnh lấp loáng trên làn da trắng ngần của Nao khiến Minami Yuuki liên tưởng tới cảnh nắng xuyên qua kẽ mây rọi xuống núi Phú Sĩ.</p>
+<p>"Sao Mayuri chẳng chơi với bọn Miu?" Minami Yuuki chọc chọc má con gái.</p>
+<p>"Hừ, con chẳng thèm chơi với bọn nó." Mayuri vênh cái đầu nhỏ lên, "Toàn chơi mấy trò trẻ con."</p>
+<p>Nao vạch trần con bé, "Lúc lên khỏi bể bơi, Mizuki chia kem, trêu con bé một tí, đến giờ vẫn còn giận đấy."</p>
+<p>"Mẹ nói bừa!" Mayuri vội xoay người bịt miệng cô.</p>
+<p>Nao vốn ôm Mayuri trong lòng, lấy con bé che người. Mayuri thình lình đứng dậy, Nao mất tấm bình phong, liếc thấy hướng mắt Minami Yuuki đang nhìn, làn da cô ửng hồng, mặt đỏ bừng.</p>
+<p>Mayuri hết hồn, nhớ đến cảnh án mạng trên ti vi, tưởng mình bịt miệng làm mẹ ngạt thở, vội buông tay, ghé tới hôn Nao, làm "hô hấp nhân tạo" cho mẹ.</p>
+<p>Khó khăn lắm mới cứu được mẹ, Mayuri chưa kịp thở phào, ngoảnh lại đã thấy bố ngã chìm dưới nước. Cô bé lại cuống quýt vớt bố lên, làm hô hấp nhân tạo cho bố.</p>
+<p>Minami Yuuki bất đắc dĩ nhìn con gái cứ mổ liên hồi lên mặt mình. Cậu thật tình chẳng định lừa con gái hôn đâu. Chẳng qua chợt nhớ lời Mayu, cậu muốn lặn xuống nước, đổi góc ngắm cảnh tuyết trên núi Phú Sĩ mà thôi.</p>
+<p>Bình thường cậu vừa lặn xuống, Nao sẽ nhận ra ngay ý đồ của cậu mà chạy mất. Ban nãy Nao bị Mayuri khống chế, cậu mới kiếm được cơ hội.</p>
+<p>Giờ thì cơ hội đã tan thành mây khói.</p>
+<p>Có điều, không có cơ hội thì còn tạo được cơ hội.</p>
+<p>Minami Yuuki áp hai bàn tay hai bên đầu con gái, "Mayuri, bố con mình thi lặn một trận phân thắng bại đi!"</p>
+<p>Cái đầu nhỏ của Mayuri nào xử lý nổi bao hàm ý sau lời nói và hành động ấy. Cô bé chỉ biết bố vừa sống lại đã muốn thi với mình, vui vẻ nhận lời ngay.</p>
+<p>"Nào, Mayuri giữ mẹ lại, đếm cho bố trước nhé, đợi bố lên rồi đến lượt Mayuri."</p>
+<p>"Ơ? Sao không lặn cùng nhau ạ?" Mayuri muốn thi trực tiếp cho gọn, chẳng muốn so số đếm.</p>
+<p>"Nhỡ bố nhân lúc Mayuri không để ý, lén ngoi lên lấy hơi thì sao? Còn nữa, Mayuri nhớ kéo mẹ lại đếm cùng nhé, không thì bố lén bớt của con mấy giây con cũng chẳng biết đâu!"</p>
+<p>Nao linh cảm có chuyện chẳng lành, đỏ mặt định đứng dậy, bị Mayuri túm chặt, "Mẹ không được đi, mẹ phải làm trọng tài!"</p>
+<p>Minami Yuuki thò tay lên khỏi mặt nước, giơ ngón cái khen con gái.</p>
+<p>Con gái tiếp tay cho giặc, Nao chạy chẳng thoát, đành nén thẹn khép chặt hai chân.</p>
+<p>Mayuri đếm đến một trăm năm mươi, Minami Yuuki ngoi lên.</p>
+<p>"Đến con!" Cô bé hít một hơi thật sâu, vùi cái đầu nhỏ xuống nước.</p>
+<p>Nao đưa tay đỡ trán con bé, đề phòng nó sơ ý chúi cả người xuống.</p>
+<p>Nao tưởng lặn xong là trò khiến người ta xấu hổ của chồng cũng kết thúc. Cô đã đánh giá thấp Minami Yuuki.</p>
+<p>Minami Yuuki lại nhớ đến lời Mayu. Cậu ngó Mayuri một cái, quay sang cắn nhẹ môi Nao.</p>
+<p>Mayuri ở ngay trước mặt đấy! Nao mở to mắt.</p>
+<p>Vành tai cô đỏ lựng. Nếu trước mặt là Rikka hay Miu còn đỡ, đằng này Mayuri đâu phải con gái cô dứt ruột đẻ ra.</p>
+<p>Bị chồng trêu ngay trước mặt con gái nuôi… Tim cô đập thình thịch.</p>
+<p>Trẻ con hơi ngắn, chẳng bao lâu sau Mayuri đã ngẩng đầu lên, thở hổn hển.</p>
+<p>Minami Yuuki kịp buông tay, rời môi cô, "Giỏi lắm, Mayuri chỉ thiếu một giây nữa là thắng bố rồi!"</p>
+<p>"Còn thiếu một giây ạ?" Mayuri nhìn Nao.</p>
+<p>Trong đám con gái, ngoài Miu và Touka đã lờ mờ nhận ra đôi chút, ba cô nhóc còn lại chỉ biết mình có năm người mẹ, chẳng biết trên đời còn có từ "mẹ ruột".</p>
+<p>Mayuri thích tất cả các mẹ, song tin nhất là mẹ Nao và mẹ Reina. Ba người còn lại, mẹ Yuuko, mẹ Mizuki và mẹ Kazumi, ai cũng giỏi lừa trẻ con lắm.</p>
+<p>Nao chẳng biết chồng đang tính toán gì, chỉ tưởng cậu an ủi con gái, bèn gật đầu.</p>
+<p>Mayuri tin thật, thế là đâm ra không phục.</p>
+<p>"Ban nãy con hít ít hơi quá, con muốn làm lại!" Ánh mắt cô bé kiên định. Lần này nhất định phải vượt bố.</p>
+<p>"Có chí khí! Lặn đi con! Mẹ sẽ đếm thật kỹ cho con!" Minami Yuuki hết sức vui mừng.</p>
+<p>Nao còn chưa kịp hiểu ra, Mayuri đã lại vùi đầu xuống nước, bàn tay Minami Yuuki một lần nữa đặt lên vai cô.</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-251.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-253.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  $('btnSet').addEventListener('click', e => { e.stopPropagation(); $('panel').classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#panel')) $('panel').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('panel').classList.remove('open'); });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  let last = 0;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    $('topbar').classList.toggle('hide', y > last && y > 120 && !$('panel').classList.contains('open'));
+    $('totop').classList.toggle('show', y > 600);
+    last = y;
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo(0, p); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
