@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 33: Sự thật ba năm trước (Chương thêm) · Liên tục chinh phục các cô gái và cố không bị họ giết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Liên tục chinh phục các cô gái và cố không bị họ giết · Tác giả: Tiểu Nha Thê Hạn Đồng (小鸦栖旱桐)</p>
+    <h1>Chương 33: Sự thật ba năm trước (Chương thêm)</h1>
+    <div class="meta"><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Giang Nhiên biết mình không nhìn lầm, trong lòng Dade thực sự hiện ra tên "Elle".</p>
+<p>Elle, chị gái của Will, đã chết cách đây ba năm tại rừng Ella – thông tin này Giang Nhiên đã xác nhận nhiều lần, thậm chí Will cũng nghĩ vậy. Trước đó, khi cùng trùm làng đi săn, trùm còn nói với Giang Nhiên rằng Elle đã được anh ấy chôn cất tay, và đá tưởng nhớ được đặt tại khu nghĩa trang trong rừng Ella.</p>
+<p>Nhưng Dade và Beck không thể, cũng không cần thiết phải nói dối trong lòng Giang Nhiên, điều đó có nghĩa là, trưởng làng, Will, cụ Kana cùng hợp sức lừa người?</p>
+<p>(…Cũng không thể được.)</p>
+<p>Tình hình phức tạp hơn dự đoán của Giang Nhiên.</p>
+<p>“Anh Dade, anh Beck…”</p>
+<p>Giang Nhiên không rời đi, cậu bỏ qua việc Dade thúc đẩy, vội vàng bước vào xưởng.</p>
+<p>“Hôm qua tôi thấy hai người chạy ra từ trang trại quả, tôi biết rồi, hai người đã gặp Elle chứ?”</p>
+<p>Nghe thấy tên "Elle", chiếc búa trong tay Dade và Beken rơi xuống đồng thời, hai người nhìn Giang Nhiên với vẻ sợ hãi lẫn bối rối.</p>
+<p>“Cậu cũng đã thấy Elle rồi chứ?”, Dade dường như đã nhìn thấy đồng đội.</p>
+<p>“Không đúng đâu, cậu mới đến làng Ella cách đây vài ngày, làm sao lại biết Elle?”, Baken đã phát hiện ra lỗ hổng trong lời nói của Giang Nhiên.</p>
+<p>Giang Nhiên đương nhiên không biết Elle, cậu chỉ suy luận ra khả năng duy nhất dựa trên thông tin đã có.</p>
+<p>“Cháu không quen Elle, nhưng cháu biết cả làng Ella này chỉ có hai anh em các chú biết đến sự tồn tại của Elle. Hai chú kể cho cháu nghe chuyện của cô ấy được không?”</p>
+<p>——『kỹ năng chiến đấu nghề "lừa gạt - Lv1" đã được kích hoạt, đang hiệu lực…』</p>
+<p>Giang Nhiên biết rằng khoảnh khắc then chốt đã đến, theo nội dung Dade và Beken vừa nói, những đánh giá trước đây của cậu về làng Ella, về Will có thể bị phủ nhận hoàn toàn.</p>
+<p>Dade dường như đã bị Giang Nhiên thuyết phục, nhưng Beken vung tay ngăn lại anh.</p>
+<p>“Banning, đừng diễn ra vẻ thông minh hơn chúng ta khi nói chuyện, nhanh chóng rời đi, chúng ta chẳng có gì muốn nói với cậu cả.”</p>
+<p>Thất bại là điều hoàn toàn dự kiến, Giang Nhiên đã đọc được suy nghĩ của Beck, cảm thấy Giang Nhiên chỉ đến để đùa cợt họ, và chỉ cần biết điểm nào khiến đối phương kháng cự, thì Giang Nhiên có thể tiếp tục “cú tấn công”.</p>
+<p>“Dade chú, Béken chú, tôi biết trong ba năm nay các ông đã sống rất đau khổ, nhưng nếu bây giờ các ông không nói ra, thì sau này sẽ chẳng còn cơ hội nào nữa. Trong ba năm này, ai ngoài tôi đã từng chân thành hỏi đến chuyện đó chứ? Dân làng đều coi hai ông là người bị bệnh thần kinh chứ gì?”</p>
+<p>Với sự hỗ trợ của khả năng đọc tâm, mỗi câu nói của Giang Nhiên đều đập trúng điểm đau của Dade và Béken.</p>
+<p>Dade và Beken luôn muốn làm sáng tỏ sự thật, nhưng người dân thôn làm họ thành những kẻ điên, còn coi việc hai anh em sợ Will là điều vui nhộn. Sự thờ ơ của người dân khiến họ từ bỏ hy vọng, và giờ đây họ thậm chí muốn thấy người dân phải trả giá vì sự coi thường họ.</p>
+<p>Nhưng hiện tại, cậu bé tên Banning dường như đã mở ra một con đường khác.</p>
+<p>“Các cậu chắc chắn đã nghe nói về việc tôi đã đánh bại băng sơn tặc Xích Vân. Tin tôi đi, tôi có thể giúp các cậu thoát khỏi nỗi đau này.”</p>
+<p>Dưới sự thuyết phục liên tục của Giang Nhiên, nụ cười lạnh lẽo của Bê-ken cuối cùng cũng dần mềm lại, Dade cũng dùng ánh mắt để chỉ cho cậu biết nên nói ra sự thật, xem xét xem cậu có khác biệt so với trưởng làng và những người dân khác không.</p>
+<p>“Vậy thì, cậu cứ ngồi đi.”</p>
+<p>——『kỹ năng chiến đấu 'thiên tài lừa gạt - Lv1' đã bị tạm ngưng』</p>
+<p>Beken hít một hơi dài, rồi nói.</p>
+<p>“ Elle chưa chết, cô ấy đã trở thành ma, và vẫn 'sống' trong làng này.”</p>
+<p>·</p>
+<p>Để Banning hiểu rõ toàn bộ sự việc, Dade và Beken bắt đầu kể từ những chuyện xảy ra cách đây ba năm.</p>
+<p>Mùa thu năm trước, Elle như bao lần trước, không nghe theo lời khuyên của Will mà tự mình đi vào rừng Ella để thu hái thảo dược. Vì đã vượt qua ngày phân hàn, trời tối nhanh, khi Elle thu hái xong và muốn trở về làng, trời đã tối đen.</p>
+<p>Đêm sâu trong rừng là điều nguy hiểm, Elle đã bị bầy sói theo dấu vết bao vây, nhanh chóng không còn lối thoát nào. Dade và Banning cũng đang đi vào rừng vào ngày đó, họ nhìn từ xa thấy Elle bị bầy sói bao vây nhưng chẳng dám tiến gần, thay vào đó, vì sợ hãi đã bỏ chạy trốn đi...</p>
+<p>Sau đó, khi Dade và Banning cùng trưởng làng và mọi người trở lại rừng, xác của Elle đã bị bầy sói cắn nát đến mức không còn dạng người nào cả.</p>
+<p>Will đã chứng kiến cảnh này một cách trực tiếp, hình ảnh tàn khốc đã gây ra tổn thương tinh thần lớn lao cho cô, sau đó mới dần hồi phục đến nay, với vẻ ngoài bình thường này nhờ sự chăm sóc tận tình của cụ trưởng làng và cụ vợ.</p>
+<p>Dade và Baken đang cố gắng nghĩ ra cách bù đắp cho Will dưới sự thúc đẩy của nỗi hối hận, nhưng ban đầu Will hoàn toàn không muốn gặp hai người này, và đến khi Will dần hồi phục thì... Dade và Baken đã phát hiện ra Elle đã chết trong làng.</p>
+<p>Elle vốn nên chết và được chôn vùi trong rừng, nhưng nay lại xuất hiện ở giữa làng. Dưới ánh đêm, cô cầm một chiếc kéo khổng lồ, toàn thân đầy máu, tay kia còn đang vác một vật trông giống như một đùi người... Hình ảnh kinh hoàng này khiến Dade và Beken hoảng loạn, họ tưởng như đã gặp linh hồn, hoặc chỉ là do ám ảnh trong tâm trí.</p>
+<p>Qua vài tháng, chuyện tương tự không xảy ra thêm, chính lúc Dade và Beken gần như chắc chắn họ chỉ thấy những ảo ảnh, thì họ lại nhìn thấy cảnh Elle giết người trong làng vào ban đêm, lần này, họ rõ ràng thấy Elle dùng chiếc kéo khổng lồ cắt đầu một người dân trong làng. Nếu không vì hai người chạy nhanh, họ có thể đã chết vào đêm đó.</p>
+<p>Dade và Banning đã vội vã thức tỉnh trưởng làng và kể lại chuyện này, dù trưởng làng không quá tin, nhưng vẫn nghiêm túc dẫn người đi điều tra.</p>
+<p>Kết quả điều tra cho thấy, trong làng thực sự thiếu một người, nhưng người đó không bị giết mà đã tự rời khỏi làng, đồng thời còn để lại lá thư tạm biệt, chữ viết đúng là của chính người đó.</p>
+<p>Ngoài ra, để Dade và Beken tin tưởng, trưởng làng còn khám xét nhà Will. Trong nhà không có dấu hiệu ai sinh sống, cũng không có máu, không có xác người, rất trong sạch.</p>
+<p>“Trong nhà Will có một phòng bị khóa, các người lúc đó có vào kiểm tra chưa?" Giang Nhiên đột ngột hỏi.</p>
+<p>“Phòng nào bị khóa? Không có đâu, dù sao thì lúc đó đã kiểm tra hết mọi phòng, không bỏ sót gì cả.”</p>
+<p>Dade và Beken trả lời rất chắc chắn, khiến Giang Nhiên cảm thấy bối rối.</p>
+<p>(Có lẽ phòng "đó" mới bị khóa sau khi khám nghiệm vụ việc? Nhưng tôi nhớ lúc đó Will đã nói rằng...)</p>
+<p>━━━━━━━━━</p>
+<p>—— Will:(À, tôi thật sự là nói quá rồi, một người như Banning vậy, có lẽ không thể nào dũng cảm xông vào phòng bị khóa chứ…)</p>
+<p>—— Will:(Nhưng… trong phòng mà chị khóa kín đó, bên trong có phải là gì vậy? Khi nào tìm được chìa thì vào xem thử nhé.)</p>
+<p>━━━━━━━━━</p>
+<p>Giang Nhiên nhận ra vấn đề. Về căn phòng bị khóa, mốc thời gian trong hai lời kể không khớp nhau. Rốt cuộc là lúc ấy trưởng làng và mọi người không phát hiện ra căn phòng bị khóa, hay Elle đã “chết” rồi lại sống dậy khóa cửa phòng?</p>
+<p>Giang Nhiên ghi lại việc này, rồi để Dade và Beken tiếp tục nói.</p>
+<p>Dade và Beik nói, người trong làng đều không tin họ, và họ cũng không thể đưa ra bằng chứng, sau đó họ đã chọn không ra khỏi nhà vào ban đêm để sống sót, từ đó cũng không còn thấy Elle dùng kéo lớn giết người nữa, nhưng...</p>
+<p>“Elle đã học cách giả thành dáng vẻ của Will, cô ấy và Will ra ngoài luân phiên, nên không ai biết cô ấy là ma.”</p>
+<p>Beken nói từng câu, đồng thời luôn cảnh giác nhìn quanh, như thể Elle có thể xuất hiện bất cứ lúc nào.</p>
+<p>“Không thể nào, ngay cả là chị em cũng có thể phân biệt được chứ?!", Giang Nhiên phản biện.</p>
+<p>Lời nói hiện tại của Beken khiến Giang Nhiên cũng bắt đầu nghĩ rằng cậu là người bị rối loạn tâm thần, có lẽ hai người này vì cảm giác tội lỗi quá nặng nên đã xuất hiện những ảo tưởng.</p>
+<p>Lúc này, Baken mới nhớ ra có một việc Banning có thể chưa biết.</p>
+<p>“Không ai đã nói với cậu à, Banning?”</p>
+<p>“Đã nói với tôi điều gì?”</p>
+<p>“Elle và Will là hai chị em sinh đôi, hai người trông giống nhau đến từng chi tiết.”</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-032.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-034.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-033";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (false) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

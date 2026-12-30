@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 72: Golem đá hoa cương · Liên tục chinh phục các cô gái và cố không bị họ giết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Liên tục chinh phục các cô gái và cố không bị họ giết · Tác giả: Tiểu Nha Thê Hạn Đồng (小鸦栖旱桐)</p>
+    <h1>Chương 72: Golem đá hoa cương</h1>
+    <div class="meta"><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>(Cái này... hiện tại đang ngủ à...?)</p>
+<p>Nhìn vào tảng đá lớn nhô ra từ vách núi, Giang Nhiên thậm chí còn cảm nhận được tim mình đang "tác tác tác" đập nhanh.</p>
+<p>Cho đến giờ, tảng đá lớn được giám định là 『golem đá hoa cương』 kia vẫn chưa có động tĩnh gì. Nhưng Giang Nhiên biết rõ, chỉ cần nó cử động, cả cậu lẫn Will đang bám trên vách đá đều sẽ chết không có đất chôn thân.</p>
+<p>·</p>
+<p>Sự chênh lệch về con số thật sự quá lớn.</p>
+<p>·</p>
+<p>Khi vừa gặp Will, Giang Nhiên đã xác nhận thông tin bảng điều khiển của cô, và khi Will đang kiểm soát cơ thể, Giang Nhiên thấy thông tin bảng điều khiển là:</p>
+<p>━━━━━━━━━</p>
+<p>Will</p>
+<p>Sức sống: 30/30</p>
+<p>Sức bền: 16/23</p>
+<p>Sức mạnh ma pháp: 80/80</p>
+<p>━━━━━━━━━</p>
+<p>Và khi chuyển sang nhân cách Elle, Giang Nhiên thấy được:</p>
+<p>━━━━━━━━━</p>
+<p>Elle</p>
+<p>Sức sống: 60/60</p>
+<p>Khả năng chịu đựng: 49/56</p>
+<p>Sức mạnh phép thuật: 80/80</p>
+<p>━━━━━━━━━</p>
+<p>Dữ liệu bảng điều khiển của Elle mạnh hơn một chút ở sức sống và sức chịu đựng so với Giang Nhiên, nhưng sự chênh lệch này chưa đến mức có thể so sánh với cái golem đá hoa cương đang đứng trước mắt.</p>
+<p>Ngoài ra, Giang Nhiên còn nhận ra rằng nghề chiến đấu "thiên sứ sát nhân" của Elle đã tăng lên 1 cấp, so với thời gian cậu rời làng Ella, dường như Will và Elle cũng trải qua không ít chuyện.</p>
+<p>Bây giờ, Elle đã nghe theo chỉ đạo của Giang Nhiên và đã xuống mặt đất, Giang Nhiên cũng bắt đầu giảm dần, vừa nhìn chằm chằm vào golem đá hoa cương.</p>
+<p>(golem đá hoa cương …… Dường như con quái vật này chính là sinh vật trong "hình ảnh tử vong tương lai", và loại quái vật này, ít nhất thì còn một con nữa…)</p>
+<p>Chỉ nghĩ đến việc sẽ phải đối mặt cùng lúc hai con quái vật này, Giang Nhiên cảm thấy da gà lên trán.</p>
+<p>Nhưng điều đó vẫn chưa phải là toàn bộ sự kinh hoàng của hẻm núi Túi Cát.</p>
+<p>Giang Nhiên nhớ rất rõ, theo lời đội kỵ binh thị trấn Good, ma vật trong hẻm núi Túi Cát tên là Nham Ma Thạch Ảnh. Tên gọi cụ thể đến thế, rõ ràng nó và con golem đá hoa cương này là hai loài ma vật khác nhau.</p>
+<p>Ngoài ra, Giang Nhiên còn từng nhìn thấy một sinh vật dạng rắn khổng lồ vào ban đêm, có thể đó là sinh vật ma của đá bóng (shí yǐng yán má) không? Giang Nhiên không thể lạc quan nghĩ như vậy.</p>
+<p>Điều đó có nghĩa là, trong hẻm núi Túi Cát này, ít nhất vẫn ẩn nấp hai loại sinh vật ma.</p>
+<p>Nghĩ đến điều này, Giang Nhiên đã không chỉ cảm thấy da gà mà cả da đầu cậu đều đã mất rồi.</p>
+<p>“Elle, chúng ta tìm đường thoát khác, con vật kia trên vách đá không phải là thứ chúng ta có thể đánh thắng được.”</p>
+<p>“Dạ, đồng ý.”</p>
+<p>Rất hiếm khi, Elle đã đồng ý với lời đề xuất của Giang Nhiên, dù Giang Nhiên vẫn chưa cho cậu biết rằng tảng đá kỳ lạ kia là một sinh vật ma quái khủng khiếp đến đâu.</p>
+<p>·</p>
+<p>Giang Nhiên và Elle rời khỏi hiện trường một cách cẩn trọng, thật là may mắn khi golem đá hoa cương đang trong giấc ngủ.</p>
+<p>Là chi phí để tránh trận chiến, Giang Nhiên chỉ có thể tìm một con đường dốc hơn để dẫn Will (Elle) thoát khỏi thung lũng.</p>
+<p>“Banning, vừa nãy cậu nói cổng ra phía bắc của thung lũng cũng sụp lở, vậy thì Ryder họ có lẽ sẽ nhanh chóng quay lại không?”</p>
+<p>“Không thể loại trừ khả năng đó, nếu họ quan sát được địa hình thung lũng, thì có lẽ sẽ đi lại con đường cũ mà chúng tôi đã từng đi.”</p>
+<p>Khi Elle không còn cố chấp muốn giết mình nữa, Giang Nhiên phát hiện mình khá dễ nói chuyện với cô ấy.</p>
+<p>Elle khác Will, có phong cách rất lạnh lùng, khi nói chuyện giống như đang nói với một nữ sát tay.</p>
+<p>“Vậy thì... họ sẽ gặp phải sinh vật đá đó đúng không?" – Elle hỏi.</p>
+<p>“Đúng vậy.”</p>
+<p>“Không để lại chút manh mối cảnh báo họ một chút sao?”</p>
+<p>“……Cảnh báo điều gì?”</p>
+<p>Elle nở nụ cười ngưỡng mộ trước câu hỏi phản biện của Giang Nhiên, hai người nhìn nhau cười, không tiếp tục cuộc nói chuyện.</p>
+<p>Bởi vì cả hai đều hiểu rõ, nếu nói thêm, có thể khiến Will – người tốt bụng – phải gánh chịu những tâm lý không cần thiết.</p>
+<p>Giang Nhiên cũng nghĩ như Elle. Cả hai đều biết leo lên đỉnh vách đá phải mất một ngày. Trong lúc ấy, nếu con ma vật bằng đá kia tỉnh dậy rồi tới kiếm chuyện thì họ mất mạng chắc.</p>
+<p>Và nếu quân cỡ trấn Good trở lại, bỏ ngựa và tài nguyên để leo dọc theo vách núi có độ dốc nhẹ vừa nãy, họ chắc chắn sẽ làm thức tỉnh linh vật đá.</p>
+<p>Khi đó, nếu đội cung mã có thể thắng, thì đương nhiên là chuyện tốt, nhưng ngay cả khi thất bại, họ cũng có thể tạo ra thời gian để Giang Nhiên và Elle sống sót.</p>
+<p>Từ lúc đội cung mã đã bỏ rơi Rod và Will trong cơn sụp đổ núi, những người đó đã không còn đáng để cứu, đặc biệt là khi chỉ huy đội cung mã, Ryder, đã giết Rod.</p>
+<p>Ngoài ra, vì trong cảnh "hình ảnh cái chết trong tương lai" Ryder đã từng giết cậu một lần, nên Giang Nhiên hoàn toàn không muốn có sự tiếp xúc nào với Ryder.</p>
+<p>·</p>
+<p>Giang Nhiên nghĩ về Elle rất đẹp, nhưng thực tế thì không cho họ cơ hội dễ dàng.</p>
+<p>Chính lúc hai người đã leo lên khoảng mười mét, từ xa trong thung lũng vang lên tiếng động, đó là tiếng cung của đội cưỡi ngựa.</p>
+<p>(Cái gì vậy? Họ quay lại quá sớm à?)</p>
+<p>Theo tính toán của Giang Nhiên, đội cung mã đi một lần về một lần ít nhất cũng phải đến chiều mới có thể trở lại đây… Họ đang quay về khu vực này ngay bây giờ chỉ có thể có nghĩa là họ đã gặp chuyện ở nửa đường!</p>
+<p>“Có ý kiến nào không, Banning?”</p>
+<p>“Có một khe nhỏ trên vách đá kia, chúng ta hãy lẩn vào đó.”</p>
+<p>Trên vách đá, chỉ có một khe nhỏ đủ để người ta né tránh, Giang Nhiên khiến Elle vào trong trước, rồi cậu tựa vào người Elle đứng bên ngoài vách đá.</p>
+<p>Trong không gian nhỏ hẹp ấy, giữa hai người không có khoảng cách nào.</p>
+<p>Giang Nhiên có thể cảm nhận được vật mềm mại ở trước ngực Elle (Will) đang đè lên mình, cậu có thể ngửi thấy mùi thơm nhẹ trên người Elle, có thể cảm nhận nhịp tim của Elle, cảm nhận nhiệt độ da người ấy, và nhìn thấy đôi môi ẩm ướt của Elle chỉ cách mình vài bước.</p>
+<p>“Banning, nếu có chỗ nào trên người cậu phình ra, thì tôi sẽ dùng chiếc kéo lớn này cắt ngay.”</p>
+<p>Elle lạnh lùng nhìn Giang Nhiên.</p>
+<p>“Cậu nghĩ quá.”</p>
+<p>Giang Nhiên quay người, lưng đối với Elle, để cho thấy cậu đang muốn xem tình hình đội cung phong tại thị trấn Good.</p>
+<p>Về người thứ ba là Will, vừa nãy cô chỉ kiên trì được ba giây rồi ngại ngùng ngất đi.</p>
+<p>·</p>
+<p>Không lâu sau, Giang Nhiên đã thấy đội cưỡi ngựa lao vào, đập nát bụi đất.</p>
+<p>Ngựa đang chạy hết sức, điều đó có nghĩa đội cưỡi ngựa đang ở trong tình trạng khẩn cấp.</p>
+<p>(Trước đội cưỡi ngựa không có ai... Liệu họ không phải đang đuổi theo ai đó, mà đang bị một thứ 『điều gì đó』 đuổi theo?!)</p>
+<p>Nhanh chóng, Giang Nhiên đã thấy được câu trả lời.</p>
+<p>Một tảng đá khổng lồ đang đuổi theo phía sau đội cung binh, lăn nhanh như tốc độ ngựa, không hề chậm hơn!</p>
+<p>Nếu bị tảng đá này lăn qua, binh sĩ sẽ bị nén chết ngay lập tức, cả người lẫn ngựa!</p>
+<p>“Điểm này đã đến vùng trống rồi! Phải giãn hình thành để đối phó với nó!!”</p>
+<p>Ban đầu, Giang Nhiên không hiểu Ryder lớn tiếng kêu gọi mình là muốn nói gì.</p>
+<p>Nhưng, khi Giang Nhiên thấy hòn đá này có thể điều chỉnh hướng lăn chỉ bằng việc cử động tay thì cậu đã hiểu ra.</p>
+<p>Thực ra đây không phải là hòn đá, mà là một con quái vật golem đá hoa cương khác, đang đuổi giết đội cỡi!</p>
+<p>(Vâng... giờ cả hai đều xuất hiện rồi.)</p>
+<p>Giang Nhiên nghĩ một chút, quyết định tận dụng lúc hỗn loạn này, mang Elle tiếp tục leo lên trên, nhưng chính lúc cậu đưa đầu ra ngoài để kiểm tra con đường leo phía trên, một con golem đá hoa cương vốn nên đang ngủ ngon cách đó 50-60 mét đã bất ngờ xuất hiện ở phía trên họ.</p>
+<p>Và nó còn đang tỉnh táo.</p>
+<p>━━━ Lời tác giả khi truyện lên kệ ━━━</p>
+<p>?</p>
+<p>Chào các anh chị đọc truyện, tôi là tác giả ngốc nghếch Yaqi Hantong.</p>
+<p>(?o?o)??</p>
+<p>·</p>
+<p>Trước hết,</p>
+<p>Cảm ơn các bạn đọc đã ủng hộ;</p>
+<p>Cảm ơn biên tập viên Vân Lí đã công nhận;</p>
+<p>Cuốn sách này sẽ chính thức ra mắt vào ngày 22 tháng 10 năm 2022 (hôm nay).</p>
+<p>?(?&gt;?</p>
+<p>Rồi, tác giả ngu ngốc phải tự phê bình mình, trước khi mở sách thì không đi nghiên cứu các chủ đề đang hot, nên không viết những thể loại như hỏa táng, rút đội, phản diện để "lướt sóng".</p>
+<p>Kết quả là việc làm kín cửa đã khiến dữ liệu của cuốn sách này rơi xuống sàn nhà.</p>
+<p>(T?T)</p>
+<p>Nhưng!</p>
+<p>Tác giả ngốc nghếch dù ngốc nghếch!</p>
+<p>Tuy nhiên, không giống những tác giả thông minh khác, khi dữ liệu không tốt thì cắt, khi dữ liệu không tốt thì cắt.</p>
+<p>Tác giả ngốc nghếch vẫn muốn tiếp tục viết cuốn sách này.</p>
+<p>Vì các độc giả lớn lao vẫn đang công nhận cuốn sách này, ủng hộ cuốn sách này!</p>
+<p>Đúng vậy, tôi đang nói đến chính bạn đang đọc những dòng chữ này!</p>
+<p>Dù tác giả là một kẻ ngốc cũng chẳng sao, tôi chỉ cần tin rằng các bạn đọc lớn lao đều có trí tuệ thôi?</p>
+<p>Chỉ cần vẫn có các bạn đọc lớn lao đang xem, đang ủng hộ tôi, thì cuốn sách này vẫn có giá trị tồn tại.</p>
+<p>Dù dữ liệu không thành, tôi cũng không muốn theo đám đông viết những tiểu thuyết nhanh gọn, chỉ để ăn theo.</p>
+<p>Những tiểu thuyết khiến người đọc quên ngay sau khi đọc, thì đó là một sự khiếm khuyết đối với thời gian của các bạn đọc lớn lao.</p>
+<p>Tôi thực sự mong muốn, có thể dùng cuốn sách này kể nên câu chuyện của một thanh thiếu niên và các cô gái;</p>
+<p>Tôi thật lòng mong rằng, các anh chị em độc giả sau khi đọc xong cuốn sách này sẽ không cảm thấy đã bỏ lỡ thời gian, thậm chí còn có thể thu được một ít kiến thức;</p>
+<p>Vì vậy, kính mong các anh chị em độc giả không ngại đưa ra những lời phê bình, góp ý, tớ nghe vào, tâm ghi.</p>
+<p>·</p>
+<p>Cuối cùng, hy vọng các bạn đọc lớn lao có thể tiếp tục ủng hộ, nếu không chịu được và bỏ sách thì xin hãy cho tôi biết điểm nào không hợp lý.</p>
+<p>Tôi rất hiểu rằng một bộ phận các bạn đọc lớn lao có nhu cầu "nuôi sách", nhưng cũng xin kính mong các bạn lớn lao cứ đến đăng ký trước, rồi mới cùng nhau đọc sau khi đã "nuôi" sách đến mức "thuần thục".</p>
+<p>Bởi lẽ, nếu việc "nuôi sách" trở thành việc "đặt sách chờ chơi", thì sách có thể bị bỏ quên và dần dần biến mất.</p>
+<p>Tác giả ngu ngốc trước đây đã hoàn thành hai tác phẩm:</p>
+<p>《S.M.S - Tha con hoa》1,2 triệu chữ;</p>
+<p>《Khi một con gà con. Từ cơ bản đến chuyên sâu》280 vạn từ;</p>
+<p>Xin hãy tin rằng tác giả ngốc nghếch sẽ viết kỹ lưỡng câu chuyện "Lần lượt chiếm trọn các cô gái và cố gắng không bị chúng giết" đến khi kết thúc.</p>
+<p>·</p>
+<p>Lại cảm ơn anh đã đọc đến đây, cảm ơn anh đã ủng hộ.</p>
+<p>Tối nay lúc 0h sẽ đăng 10 chương, đừng cố thức khuya đợi nhé, xem ngày mai cũng được, vậy à?</p>
+<p>·</p>
+<p>Chóe đậu trên cây thông khô</p>
+<p>2022.10.21</p>
+<p>Cập nhật thông tin bản đồ</p>
+<p>Cảm ơn mọi người đã ủng hộ, cốt truyện sắp bước vào chương mới.</p>
+<p>Bản đồ lần này đã được vẽ lại, một số chi tiết có thể khác biệt so với bản đồ trước, đừng quan tâm.</p>
+<p>Thông tin bản đồ lần này gồm:</p>
+<p>1. Thêm vào hai thị trấn: Sunny và thị trấn Good;</p>
+<p>2. Thêm vào hai khu vực: San Bắc cỏ cằn và Rừng Sunny;</p>
+<p>3、 làng Luca đổi tên thành làng Luca phế truất;</p>
+<p>4、 hẻm núi Túi Cát thêm hai điểm sụp núi;</p>
+<p>·</p>
+<p>Các thông tin khác:</p>
+<p>1. Do kỹ năng của tác giả còn hạn chế, số lượng tài liệu miễn phí có thể sử dụng trên mạng cũng khá ít, nên trong bản đồ có thể xuất hiện một số thứ kỳ lạ (ví dụ như hai cổng thành của hai thị trấn), mọi người vui lòng tưởng tượng và hoàn thiện thêm.</p>
+<p>2. Khi vẽ bản đồ đã tuân theo một tỷ lệ nhất định, nhưng vẫn có thể không chính xác hoàn toàn, nên mọi người đừng quá chú ý đến tỷ lệ trên bản đồ.</p>
+<p>·</p>
+<p>Trên đây, lần nữa xin cảm ơn mọi người đã ủng hộ.</p>
+<p>Giang Nhiên (Banning)</p>
+<p>━━━━━━━━━</p>
+<p>Đã đến thời điểm</p>
+<p>Kết thúc chương hẻm núi Túi Cát</p>
+<p>Giang Nhiên (Banning)</p>
+<p>Dữ liệu màn hình như hình dưới đây</p>
+<p>━━━━━━━━━</p>
+<p>Tokini - hình ảnh nhân vật v1.0</p>
+<p>Tiểu đáng yêu Tokini đã đi một chuyến đến thị trấn Good, trở về thì phát hiện anh trai Banning đã rời đi, lòng rất buồn.</p>
+<p>Nhưng cũng không sao, vì đội thương gia đang định đi đến thị trấn Drix.</p>
+<p>Tokini tin rằng, không lâu nữa chắc chắn sẽ được gặp lại anh trai Banning!</p>
+<p>·</p>
+<p>Dưới đây là hình ảnh thiết lập nhân vật của Tokini, cám ơn anh chị "bé đến muộn" đã cung cấp.</p>
+<p>Hình ảnh thiết lập có thể khác biệt với hình ảnh mà các bạn tưởng tượng, do đó chỉ mang tính tham khảo. Hình ảnh được vẽ bằng bản thảo của chính "bé đến muộn", sau đó giao cho AI xử lý hậu kỳ để tạo thành.</p>
+<p>·</p>
+<p>·</p>
+<p>Viviana · Feiqi - hình ảnh nhân vật v1.0</p>
+<p>Từ khi bước vào trận chiến, Viviana luôn chiến đấu không biết mệt mỏi.</p>
+<p>Các đối thủ dần gọi cô là 『Vua ong bạc』, và sau đó rút gọn thành 『Vua ong bạc』.</p>
+<p>Điều này chính là minh chứng cho sự phát triển của sức mạnh của cô.</p>
+<p>Khi lần thứ hai bước vào trận chiến, Viviana vẫn chỉ là một "thần kỳ 52 cấp" thuộc loại 『Thiên kiếm sĩ』.</p>
+<p>Còn bây giờ, cô đã phát triển lên cấp 67, bước vào một giai đoạn mới.</p>
+<p>Ai có thể nghĩ được, cô gái bạc như một chiếc máy sát hại, đôi khi cũng sẽ nhớ đến một thiếu niên, hiện ra vẻ dịu dàng.</p>
+<p>·</p>
+<p>Dưới đây là hình ảnh thiết lập nhân vật của Viviana · Feiqi, cám ơn anh chị "bé đến muộn" đã cung cấp.</p>
+<p>Hình ảnh thiết lập có thể khác biệt với hình ảnh mà các bạn tưởng tượng, do đó chỉ mang tính tham khảo.</p>
+<p>Hình ảnh được vẽ bằng bản thảo của chính "bé đến muộn", sau đó giao cho AI xử lý hậu kỳ để tạo thành.</p>
+<p>·</p>
+<p>·</p>
+<p>19 tháng 12 thêm một bức ảnh, tác giả cũng là người đọc lớn lớn:『Bé đến muộn』</p>
+<p>Will và Elle - hình ảnh nhân vật v1.0</p>
+<p>Thời gian là khoảng năm sau, một ngày nào đó.</p>
+<p>Trong một trung tâm thương mại ở thế giới Trái Đất, Will đang đợi một người thanh thiếu niên, không, là thanh niên xuất hiện.</p>
+<p>“Cô Elle ơi, cậu nói... anh ấy sẽ đến đúng không?”</p>
+<p>—— (Haha, không biết được đâu, dù sao thì thời gian còn sớm, tôi đi thực hiện nhiệm vụ trước đã chứ?)</p>
+<p>“Nếu anh ấy đến sớm, thì chẳng tìm được chúng ta nữa chứ?”</p>
+<p>—— (Hừ, cậu nghĩ quá rồi, Will.)</p>
+<p>·</p>
+<p>·</p>
+<p>Một giờ sau, Elle hoàn thành nhiệm vụ, gửi tin nhắn cho một thanh niên, rồi ngồi yên tại hiện trường đợi.</p>
+<p>—— (Cô Elle, sao không đi chợ nhé? Sau này điểm hẹn là tại chợ mà.)</p>
+<p>“Cậu quá tốt bụng Will, cậu đã muộn nửa giờ rồi, đổi nơi cậu dám không đến à? Nếu không đến, tôi sẽ giết cậu đấy……”</p>
+<p>Nói xong, Elle lại lạnh lùng "hừ" một tiếng.</p>
+<p>Nhưng ánh mắt cô lại không có ý sát, chỉ có chút cô đơn và một ít mong đợi.</p>
+<p>·</p>
+<p>·</p>
+<p>·</p>
+<p>Ảnh nhân vật Will X Elle trên, cám ơn các bạn đọc lớn [trò chơi muộn] đã cung cấp.</p>
+<p>Ảnh nhân vật có thể khác biệt với hình ảnh các bạn tự nghĩ, do đó chỉ mang tính tham khảo.</p>
+<p>Hình ảnh được vẽ bằng bản thảo của [trò chơi muộn], sau đó giao cho AI xử lý hậu kỳ để tạo thành.</p>
+<p>Thực sự cảm ơn rất nhiều nỗ lực của anh ấy!</p>
+<p>·</p>
+<p>·</p>
+<p>Lại gửi một tấm ảnh hai trong một!</p>
+<p>·</p>
+<p>Bổ sung 6.77 hình minh họa</p>
+<p>Xin lỗi vì bận đêm qua, bổ sung hình minh họa (thực tế chỉ là tiết kiệm chữ)</p>
+<p>Chúc mừng năm thỏ!</p>
+<p>Hôm nay Tết Nguyên Đán khá bận, tác giả ngu ngốc phải giúp dọn dẹp, nấu bữa ăn năm mới...</p>
+<p>Vì vậy, chương hai sẽ chậm một chút, nhưng chắc chắn sẽ có!</p>
+<p>Các anh chị đọc truyện vui lòng yên tâm!</p>
+<p>Cậu đây, tác giả ngu ngốc chúc các bạn đọc vui vẻ đến Tết Nguyên đán, chúc mừng năm Chó!</p>
+<p>Chúc các bạn bình an, vui vẻ, mọi điều đều thuận lợi, mọi ước mơ và mong ước đều thành hiện thực!</p>
+<p>·</p>
+<p>Bốp, tác giả: Tiểu Nhã Trụ Hoàn Trúc</p>
+<p>2023.1.21</p>
+<p>Hình minh họa: Lính cung tuyết</p>
+<p>Xin lỗi, tay nhanh quên truyền hình rồi, đặc biệt bổ sung:</p>
+<p>[Ghi chú: Hình ảnh lấy từ mạng, đã được chỉnh sửa, xin miễn trừ nếu có vi phạm]</p>
+<p>(Bổ sung hình) 9.268 - Ghen tuông, tranh cãi</p>
+<p>[Ghi chú: Hình ảnh trên là thông tin mà Tetrodav biết về Shiinoki Ruri.]</p>
+<p>Bổ sung hình: Bản đồ lực lượng Vương quốc West</p>
+<p>·</p>
+<p>·</p>
+<p>Hình minh họa: Quy định tuyển chọn</p>
+<p>Xin lỗi, tác giả ngu ngốc đang vội cập nhật, đã quên gửi hình rồi</p>
+<p>Orz</p>
+<p>·</p>
+<p>·</p>
+<p>〔Ghi chú: Hình ảnh chụp văn bản quy định tuyển chọn được trích từ chương "10.18 - Quy định tuyển chọn"〕</p>
+<p>Hình bổ sung: Shiinoki Ruri trang bị và kỹ năng</p>
+<p>Quên chụp hình thật sự là kỹ năng truyền thống của tôi rồi</p>
+<p>Xin lỗi, xin lỗi</p>
+<p>QwQ</p>
+<p>Orz</p>
+<p>·</p>
+<p>·</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-071.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-073.html">Chương sau ›</a>
+</nav>
+
+<section class="notes">
+  <h2>Ghi chú của người dịch</h2>
+  <ul>
+    <li>Bản TRXS có lời tác giả và ghi chú bổ sung sau phần truyện. Một số hình minh họa được nhắc đến không có trong bản văn bản.</li>
+  </ul>
+</section>
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-072";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (false) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>

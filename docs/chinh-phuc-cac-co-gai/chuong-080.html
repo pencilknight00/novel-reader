@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 80: Hương ấm ngọc mềm (Chương thêm) · Liên tục chinh phục các cô gái và cố không bị họ giết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif:wght@400;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecd8; --paper:#fbf5e6; --ink:#3b2f20; --muted:#8a7a62; --line:#e2d6b9;
+  --accent:#b5651d; --sys-bg:#efe3c4; --sys-ink:#5a4220;
+  --fs:21px; --lh:1.85; --w:760px;
+  --font:"Literata","Noto Serif",Georgia,serif;
+}
+body[data-theme=light]{--bg:#eef0f2;--paper:#fff;--ink:#222;--muted:#777;--line:#e3e3e3;--accent:#c0392b;--sys-bg:#f3f5f8;--sys-ink:#2c4a6b}
+body[data-theme=green]{--bg:#cfe3cf;--paper:#e3efe1;--ink:#24361f;--muted:#5f7558;--line:#c2d6bf;--accent:#2f7a3a;--sys-bg:#d4e6d1;--sys-ink:#24502b}
+body[data-theme=dark]{--bg:#111315;--paper:#1b1e21;--ink:#c9c5bc;--muted:#7d7a73;--line:#2b2f33;--accent:#e0a35a;--sys-bg:#23282d;--sys-ink:#9ec3e6}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);transition:background .25s,color .25s}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* progress + toolbar (tap the page to show) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;transform:translateY(110%);transition:transform .2s}
+#bar.open,#bar:focus-within{transform:none}
+#bar .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+#bar a,#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;
+  border:0;background:transparent;color:inherit;text-decoration:none}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar a:hover,#bar button:hover,#bar [aria-expanded=true]{color:var(--accent)}
+
+/* chapter list drawer */
+#shade{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.4);display:none}
+#toc{position:fixed;top:0;bottom:0;left:0;z-index:45;width:min(380px,88vw);background:var(--paper);border-right:1px solid var(--line);
+  display:none;flex-direction:column;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
+#toc.open{display:flex}
+#toc.open + #shade{display:block}
+#toc .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+#toc .hd div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#toc .hd button{border:0;background:transparent;font-size:24px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#toc input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#toclist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#toclist a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.45}
+#toclist a:hover{color:var(--accent)}
+#toclist a[aria-current]{background:var(--sys-bg);color:var(--accent);font-weight:600}
+#toclist p{padding:16px;margin:0;color:var(--muted)}
+
+/* reading page */
+main{max-width:var(--w);margin:24px auto 40px;background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:48px clamp(18px,6vw,64px) 40px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+header.ch{text-align:center;margin-bottom:36px}
+.book{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 10px}
+h1{font-size:calc(var(--fs) * 1.45);line-height:1.3;margin:0 0 14px;font-weight:600}
+.meta{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:80px;height:1px;background:var(--line);margin:26px auto 0}
+
+article{font-size:var(--fs);line-height:var(--lh);text-align:justify;hyphens:auto}
+article p{margin:0 0 .9em;text-indent:2em}
+article p.sys{text-indent:0;text-align:left;background:var(--sys-bg);color:var(--sys-ink);
+  border-left:3px solid var(--sys-ink);border-radius:4px;padding:.35em .8em;margin:.55em 0;font-size:.92em;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.7}
+article p.sys + p.sys{margin-top:-.25em}
+article p.mem{font-style:italic;color:var(--muted)}
+article p.end{text-align:center;text-indent:0;color:var(--muted);margin-top:2em;font-size:.85em}
+
+/* chapter nav */
+.nav{max-width:var(--w);margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.nav .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);background:var(--paper);
+  border-radius:8px;padding:0 16px;color:inherit;text-decoration:none}
+.nav a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav span.btn{opacity:.45}
+
+.notes{max-width:var(--w);margin:0 auto 60px;padding:18px 22px;background:var(--paper);border:1px dashed var(--line);
+  border-radius:6px;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--muted)}
+.notes h2{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.notes ul{margin:0;padding-left:18px}
+
+/* settings drawer */
+#panel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;width:min(340px,calc(100vw - 32px));background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px;display:none}
+#panel.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row > span{color:var(--muted);flex:none;width:76px}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.opts button{border:1px solid var(--line);background:transparent;border-radius:6px;min-height:34px;min-width:38px;padding:0 10px}
+.opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)!important;padding:0!important;min-width:0!important}
+.sw.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)}
+.val{min-width:44px;text-align:center}
+
+
+/* annotation tooltips */
+.tip{border-bottom:1.5px dotted var(--accent);cursor:help;border-radius:2px}
+.tip:focus{outline:none;background:var(--sys-bg)}
+.tip::after{content:attr(data-n);font-size:.6em;vertical-align:super;color:var(--accent);margin-left:1px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#tipbox{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);
+  font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+#tipbox.show{display:block}
+.notes li:target{color:var(--ink)}
+
+#totop{position:fixed;right:16px;bottom:18px;z-index:20;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#bar.open ~ #totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+@media (max-width:600px){
+  main{margin:0;border:0;border-radius:0;padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-theme="sepia">
+<div id="progress"></div>
+
+<div id="bar" role="toolbar" aria-label="Thanh công cụ">
+  <div class="in">
+    <button id="btnSet" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Cài đặt</button>
+    <button id="btnToc" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Danh sách chương</button>
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a>
+  </div>
+</div>
+
+<aside id="toc" role="dialog" aria-label="Danh sách chương">
+  <div class="hd">
+    <div><b>Danh sách chương</b><button id="tocClose" aria-label="Đóng">×</button></div>
+    <input id="tocq" type="search" placeholder="Tìm số chương hoặc tên…" aria-label="Tìm chương">
+  </div>
+  <div id="toclist"></div>
+</aside>
+<div id="shade"></div>
+
+<div id="panel" role="dialog" aria-label="Cài đặt hiển thị">
+  <div class="row"><span>Nền</span>
+    <div class="opts" id="themes">
+      <button class="sw" data-v="light" style="background:#fff" title="Sáng"></button>
+      <button class="sw" data-v="sepia" style="background:#f4ecd8" title="Giấy cũ"></button>
+      <button class="sw" data-v="green" style="background:#cfe3cf" title="Xanh dịu"></button>
+      <button class="sw" data-v="dark" style="background:#1b1e21" title="Tối"></button>
+    </div>
+  </div>
+  <div class="row"><span>Phông</span>
+    <div class="opts" id="fonts">
+      <button data-v='"Literata","Noto Serif",Georgia,serif'>Literata</button>
+      <button data-v='"Noto Serif",Georgia,serif'>Noto Serif</button>
+      <button data-v='"Be Vietnam Pro",system-ui,sans-serif'>Không chân</button>
+    </div>
+  </div>
+  <div class="row"><span>Cỡ chữ</span>
+    <div class="opts"><button data-k="fs" data-d="-1">A−</button><span class="val" id="vfs"></span><button data-k="fs" data-d="1">A+</button></div>
+  </div>
+  <div class="row"><span>Giãn dòng</span>
+    <div class="opts"><button data-k="lh" data-d="-0.1">−</button><span class="val" id="vlh"></span><button data-k="lh" data-d="0.1">+</button></div>
+  </div>
+  <div class="row"><span>Khổ rộng</span>
+    <div class="opts"><button data-k="w" data-d="-40">−</button><span class="val" id="vw"></span><button data-k="w" data-d="40">+</button></div>
+  </div>
+</div>
+
+<main>
+  <header class="ch">
+    <p class="book">Liên tục chinh phục các cô gái và cố không bị họ giết · Tác giả: Tiểu Nha Thê Hạn Đồng (小鸦栖旱桐)</p>
+    <h1>Chương 80: Hương ấm ngọc mềm (Chương thêm)</h1>
+    <div class="meta"><span id="words"></span><span id="mins"></span></div>
+    <div class="divider"></div>
+  </header>
+
+  <article id="text">
+<p>Ngay khi chạm vào cơ thể thiếu niên, Viviana đã run nhẹ một chút.</p>
+<p>Cảm giác kỳ lạ lan đến từ môi, khiến cô cảm thấy run rẩy khắp người.</p>
+<p>—— (Thật vậy, môi của cậu bé là như thế này…)</p>
+<p>—— (Lần đầu tiên của tôi… không, tất cả đều vì chiến thắng.)</p>
+<p>Trong hốc hang dưới lòng đất, thân hình nhỏ nhắn của Viviana đè lên người thanh niên, cô cảm nhận được nhiệt độ và nhịp tim của chàng trai lạ này, cũng cảm nhận được nhịp tim của chính mình đang tăng tốc không kiểm soát được.</p>
+<p>Một cảm xúc chưa từng trải qua hiện nay đang lặng lẽ nảy mầm trong lòng, cô không biết nên gọi nó là gì, chỉ biết rằng chàng trai này dường như đang trở nên "rất đặc biệt".</p>
+<p>Tuy nhiên, nhanh chóng, sự tinh tế trong chiến đấu được rèn luyện qua hàng ngàn lần đã khiến Viviana nhớ lại hoàn cảnh của mình: cô phải hôn người thanh niên này để hồi phục sức mạnh phép thuật!</p>
+<p>Nhưng điều kỳ lạ là dù đã hôn xong, Viviana vẫn chẳng cảm nhận được chút năng lượng phép thuật nào đang trào dâng vào cơ thể mình.</p>
+<p>—— (Liệu tư thế của tôi có sai không? Nhưng sách lại rõ ràng ghi rằng……)</p>
+<p>·</p>
+<p>Mặt khác, Giang Nhiên bị áp xuống bởi thân hình mềm mại của Viviana cũng đã nhanh chóng trở lại lý trí, cậu kiểm tra nội tâm của Viviana và hiểu được lý do đằng sau hành động bất ngờ đó.</p>
+<p>Thực ra, sau khi rơi vào trạng thái suy giảm sức mạnh phép thuật, dù không thể hồi phục sức mạnh bằng cách ngủ hay dùng thuốc, nhưng vẫn có thể hấp thụ từ cơ thể người khác thông qua hôn.</p>
+<p>Nhưng động tác của Viviana rõ ràng không đúng cách, Giang Nhiên kiểm tra giá trị sức mạnh của hai người, hoàn toàn không thay đổi.</p>
+<p>Lúc này, Giang Nhiên nhớ tới cảnh trong bộ truyện anime "Fite Đêm Này Đừng Đi", anh nghĩ có lẽ giữa hai tình huống này có điểm chung, nên đã chuyển từ bị động sang chủ động, bắt đầu thử nghiệm hướng dẫn Viviana hấp thụ sức mạnh của mình.</p>
+<p>·</p>
+<p>“Nếu muốn bổ sung sức mạnh theo cách này, thì phải làm theo cách này mới được.”</p>
+<p>Trẻ trung đột nhiên mở miệng nói khiến Viviana giật mình, nhưng điều khiến cô kinh ngạc hơn còn đang chờ phía sau.</p>
+<p>Không kịp phản ứng, thanh niên đứng dậy đè Viviana xuống người, rồi lập tức cúi xuống hôn lên môi của Viviana.</p>
+<p>Ban đầu, Viviana chỉ cảm nhận được thanh niên đang hôn nhẹ môi mình.</p>
+<p>Cô cảm thấy như có một sức mạnh nhỏ đang trôi qua trong cơ thể mình, toàn thân đều cảm giác tê rần, ấm áp...</p>
+<p>Rồi nhân lúc Viviana không để ý, một thứ ấm ướt, mềm mại mà đầy sức mạnh lặng lẽ tách hai hàm răng cô, ngay sau đó quấn lấy thứ mềm mại trong miệng cô, như muốn hút trọn cả con người cô vào…</p>
+<p>Cả người Viviana mềm nhũn.</p>
+<p>Cô ngửi thấy mùi thơm dễ chịu trên người thanh niên;</p>
+<p>Cô cảm nhận được cơ thể thanh niên cường tráng;</p>
+<p>Dưới sự "dạy dỗ" của cậu, cô dường như đã hiểu cách nên phản ứng.</p>
+<p>Sau đó, dòng năng lượng ấm áp bắt đầu tràn ngập vào cơ thể cô.</p>
+<p>·</p>
+<p>·</p>
+<p>·</p>
+<p>Sau một lúc, môi dần tách ra.</p>
+<p>Viviana nhìn vào cậu thiếu niên đang hiện tại, nhớ lại cảm giác lưỡi mềm mại, trơn tru từng chút, nhớ lại lúc vừa nãy chạm vào tai, chạm vào mái tóc, cô không thể nào nhìn thẳng vào khuôn mặt cậu được nữa, ngoẹo đầu nhìn sang nơi khác, mặt đỏ ấm áp.</p>
+<p>Cậu thiếu niên rời khỏi người Viviana, ngồi nghiêng về một bên, cũng không nói gì.</p>
+<p>Hít thở của hai người vẫn còn hơi gấp gáp.</p>
+<p>“……Xin lỗi, tổng lượng sức mạnh ma pháp của tôi không nhiều, chỉ có thể cung cấp như vậy.”</p>
+<p>“Ừ? Không, không phải vậy, đã vượt xa kỳ vọng của tôi……”</p>
+<p>Sau khi bình tĩnh, Giang Nhiên là người phá vỡ sự im lặng, giọng nói của Viviana cũng dịu dàng hơn rất nhiều so với trước.</p>
+<p>Nếu không vì sau khi lực lượng ma pháp tan biến sẽ bị chóng mặt và không thể di chuyển, Giang Nhiên là người sẵn sàng cung cấp toàn bộ lực lượng ma pháp cho Viviana.</p>
+<p>Nhưng để đảm bảo kế hoạch được thực thi suôn sẻ, Giang Nhiên vẫn để lại một chút dư lượng, chủ động ngưng cuộc hôn nhân với Viviana.</p>
+<p>Hiện tại, Viviana có 145 điểm sức mạnh ma pháp có thể sử dụng, trong khi Giang Nhiên thì vẫn còn lại 15 điểm sức mạnh ma pháp.</p>
+<p>Lúc này, mặt đất hốc đá bắt đầu rung lắc nhẹ, Giang Nhiên và Viviana lập tức đứng dậy, bắt đầu chuẩn bị chiến đấu.</p>
+<p>Cuộc chiến này ai thắng, ai thua sẽ phụ thuộc vào đợt cuối cùng này...!</p>
+<p>·</p>
+<p>·</p>
+<p>“Haha haha, chạy nhanh thật đó các cậu, sao không chạy tiếp vậy?” (ngôn ngữ quái tộc, sau này đều như thế)</p>
+<p>Tiếng nói của Sư tử bóng đá – Swallerock cùng đội quân được triệu hồi của nó dần dần xuất hiện.</p>
+<p>Giang Nhiên lướt mắt qua đội hình khổng lồ này, gồm năm con golem đá hoa cương và ba con rắn đá đại lý có mắt tà, không thấy hình dáng của Swallerock, nên suy ra nó chắc chắn đã lại che vào bóng tối nào đó.</p>
+<p>“Không tìm thấy lối ra của hốc này, chẳng còn nơi nào để chạy nữa.”, Giang Nhiên mở miệng trả lời.</p>
+<p>Cậu và Viviana đứng cạnh nhau, trông như đã không còn lựa chọn nào khác ngoài việc chiến đấu đến cùng.</p>
+<p>“Haha haha, cậu cứ tiếp tục dùng chiêu trá tình trước đó đi, ngài ạ, dù không có điểm mạnh nào khác, thì ít nhất cũng cực kỳ kiên nhẫn.”</p>
+<p>Sự tự hào của Swallerock dường như đang tràn ra từ giọng nói, Giang Nhiên đang nghe thật nghiêm túc, trong lòng đã có kết luận.</p>
+<p>(Chỉ cần đạt được một chút thành tựu, liền tự hào đến mức độ không thể chịu được…)</p>
+<p>(Cảm thấy mình cao cao trên đỉnh, thích đặt mình lên trên người khác…)</p>
+<p>(Các vật phẩm được triệu hồi đều khổng lồ, đây chính là phản ứng của nó đối với sự tự ti về kích cỡ nhỏ bé của chính mình…)</p>
+<p>Giang Nhiên cho rằng, Swallerock có khả năng thuộc về kiểu "tâm lý" mang tính tự cao tự đại.</p>
+<p>Hiện tại, Swallerock đang chiếm ưu thế tuyệt đối, chỉ cần Giang Nhiên dẫn dắt một chút, người kia sẽ bắt đầu tự phô trương, nói không ngưng.</p>
+<p>——『Kỹ năng chiến đấu nghề nghiệp «Lừa gạt sư - Lv2» đã được kích hoạt, đang hiệu lực…』</p>
+<p>“Chúng ta đã từ bỏ việc thoát khỏi đây, nhưng như một chiến binh, dù chết cũng phải chết trong trận chiến... Trước khi chết, tôi muốn hỏi cậu một điều: hai lần sụp núi ở thung lũng có phải do cậu gây ra không?”</p>
+<p>——『kỹ năng nghề chiến đấu « lừa gạt sư - Lv2 » đã bị tạm ngưng »</p>
+<p>“Haha haha, dũng cảm thật đó, dũng cảm thật đó... Sụp núi, đúng là do tôi gây ra, nhưng có điều gì hơn thế này các cậu chưa biết đâu, haha haha.”</p>
+<p>Swallerock luôn cảm thấy mình là một thiên tài, nhưng lại không có đối tượng nào để tự hào về thành tích, giờ đây mới có cơ hội hiếm hoi, nó nhất định phải nói ra một cách thỏa mãn.</p>
+<p>“Gần đây, ở hẻm núi Túi Cát, cậu không gặp được ai có trình độ cao, cả những kẻ cướp núi hay đội cưỡi ngựa đều chỉ giết những người yếu, nếu vậy thì tôi không thể phát triển, thật là bực bội.”</p>
+<p>“Thật may mắn lần này, cuối cùng tôi cũng đã đợi đến một con cá lớn, đó chính là cậu đấy, cô bé.”</p>
+<p>“Không ngờ chứ, từ lúc cậu bước vào thung lũng, tôi đã có thể quan sát được cậu rồi, những người dân tộc tôi đã hút mất khá nhiều sức mạnh của cậu đấy, hahahaha!”</p>
+<p>“Tôi cũng rất rõ những điểm yếu của loài người, hiện tại cậu đã kiệt sức mạnh rồi phải không, trong một thời gian dài tới, cậu sẽ không còn sức mạnh nào cả phải không, hahahaha!”</p>
+<p>“Được rồi, được rồi... nói vậy đã đủ, giờ là lúc phải giết các ngươi.”</p>
+<p>Swallerock chẳng hay ý gì là nói quá, sợ sẽ nghĩ dài dòng, nó đã ra lệnh giết.</p>
+<p>Theo lệnh của nó, các vật bị triệu hồi bắt đầu hành động, nhưng lúc ấy, đồng thời xảy ra hai việc.</p>
+<p>Thứ nhất, Viviana vội vội chạy nhanh ra trước mặt quái vật, năm cây kiếm nhỏ bằng hồng ngọc hiện ra bên cạnh, bay lượn quanh, theo sát cô;</p>
+<p>Thứ hai, Giang Nhiên rút cung khỏi lưng, hoàn thành bước chuẩn bị cung, đặt tên, ném tên một cách mượt mà, rồi lập tức bắn một mũi tên.</p>
+<p>Mũi tên này bay thẳng hướng bóng dáng che giấu Swallerock, Giang Nhiên đã xác định vị trí kẻ thù thông qua việc nghe âm thanh và định vị kết hợp với năng lực nhận diện.</p>
+<p>Còn Viviana, sau khi nhìn thấy mũi tên bắn ra, lập tức điều chỉnh hướng chạy nhanh, đuổi theo sát sau.</p>
+<p>Trong khoảnh khắc chớp nhoáng, chiếc cung được chế tạo đặc biệt tại hiện trường phát ra ánh sáng mạnh, buộc Swallerock phải nhảy ra khỏi bóng tối mà nó đang ẩn nấp!</p>
+<p class="end">— Hết chương —</p>
+  </article>
+</main>
+
+<nav class="nav">
+  <a class="btn" id="prev" href="chuong-079.html">‹ Chương trước</a>
+  <a class="btn" href="index.html">Mục lục</a>
+  <a class="btn" id="next" href="chuong-081.html">Chương sau ›</a>
+</nav>
+
+
+
+<div id="tipbox" role="tooltip"></div>
+<button id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement, body = document.body;
+
+  // tag system-panel lines
+  const ps = [...$('text').querySelectorAll('p:not(.end)')];
+  ps.forEach(p => { if (/^【.*】$/.test(p.textContent.trim())) p.classList.add('sys'); });
+
+  // word count / reading time
+  const words = $('text').innerText.trim().split(/\s+/).length;
+  $('words').textContent = words.toLocaleString('vi-VN') + ' chữ';
+  $('mins').textContent = '~' + Math.max(1, Math.round(words / 230)) + ' phút đọc';
+
+  // settings, kept in localStorage
+  const KEY = 'novel-reader-settings';
+  let s = { theme: 'sepia', font: '"Literata","Noto Serif",Georgia,serif', fs: 21, lh: 1.85, w: 760 };
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const lim = { fs: [14, 32], lh: [1.3, 2.6], w: [480, 1100] };
+
+  function apply() {
+    body.dataset.theme = s.theme;
+    root.style.setProperty('--font', s.font);
+    root.style.setProperty('--fs', s.fs + 'px');
+    root.style.setProperty('--lh', s.lh);
+    root.style.setProperty('--w', s.w + 'px');
+    $('vfs').textContent = s.fs;
+    $('vlh').textContent = s.lh.toFixed(1);
+    $('vw').textContent = s.w;
+    document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.v === s.theme));
+    document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === s.font));
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  apply();
+
+  $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.theme = b.dataset.v; apply(); } });
+  $('fonts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s.font = b.dataset.v; apply(); } });
+  $('panel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, [lo, hi] = lim[k];
+    s[k] = Math.min(hi, Math.max(lo, +(s[k] + +b.dataset.d).toFixed(1)));
+    apply();
+  });
+
+  // toolbar: tap anywhere on the page to show/hide it
+  const bar = $('bar'), panel = $('panel'), toc = $('toc');
+  let barY = 0;
+  function setPanel(on) { panel.classList.toggle('open', on); $('btnSet').setAttribute('aria-expanded', on); }
+  function setBar(on) {
+    bar.classList.toggle('open', on); barY = scrollY;
+    if (!on) { setPanel(false); if (bar.contains(document.activeElement)) document.activeElement.blur(); }
+  }
+  $('btnSet').addEventListener('click', () => { const on = !panel.classList.contains('open'); setBar(true); setPanel(on); });
+
+  // chapter list: chapters.js is shared by all pages and loaded on first open
+  const here = "chuong-080";
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function fillToc() {
+    const list = $('toclist'), q = plain($('tocq').value.trim());
+    const hits = window.CHAPTERS.filter(([slug, t]) => !q || (/^\d+$/.test(q) ? String(+slug.split('-')[1]).startsWith(String(+q)) : plain(t).includes(q)));
+    list.replaceChildren(...hits.map(([slug, t]) => {
+      const a = document.createElement('a');
+      a.href = slug + '.html'; a.textContent = t;
+      if (slug === here) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    if (!hits.length) list.innerHTML = '<p>Không tìm thấy chương nào.</p>';
+    const now = list.querySelector('[aria-current]');
+    list.scrollTop = now && !q ? now.offsetTop - list.offsetTop - list.clientHeight / 2 : 0;
+  }
+  function openToc() {
+    setBar(false);
+    toc.classList.add('open'); $('btnToc').setAttribute('aria-expanded', true);
+    $('tocClose').focus();
+    if (window.CHAPTERS) return fillToc();
+    $('toclist').innerHTML = '<p>Đang tải…</p>';
+    const js = document.createElement('script');
+    js.src = 'chapters.js'; js.onload = fillToc;
+    js.onerror = () => { js.remove(); $('toclist').innerHTML = '<p>Không tải được danh sách. <a href="index.html">Mở trang mục lục</a></p>'; };
+    document.head.append(js);
+  }
+  function closeToc() { toc.classList.remove('open'); $('btnToc').setAttribute('aria-expanded', false); }
+  $('btnToc').addEventListener('click', openToc);
+  $('tocClose').addEventListener('click', closeToc);
+  $('shade').addEventListener('click', closeToc);
+  $('tocq').addEventListener('input', () => { if (window.CHAPTERS) fillToc(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,.tip,#tipbox,#bar,#panel,#toc,#shade')) return;
+    if (cur || !getSelection().isCollapsed) return; // this tap closes a note or belongs to a text selection
+    setBar(!bar.classList.contains('open'));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); setBar(false); } });
+
+  // progress bar, auto-hide top bar, back-to-top, remember position
+  const POS = 'novel-reader-pos:' + location.pathname;
+  // chapters of the first series used to live at the site root: carry the reading position over
+  if (false) try {
+    const old = 'novel-reader-pos:' + location.pathname.replace(/[^/]+\/([^/]+)$/, '$1'), y = localStorage.getItem(old);
+    if (y !== null) { if (localStorage.getItem(POS) === null) localStorage.setItem(POS, y); localStorage.removeItem(old); }
+  } catch (e) {}
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (bar.classList.contains('open') && !panel.classList.contains('open') && Math.abs(y - barY) > 80) setBar(false);
+    $('totop').classList.toggle('show', y > 600);
+    try { localStorage.setItem(POS, y); } catch (e) {}
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  // annotation tooltips: tap/click a dotted term to show its note
+  const box = $('tipbox');
+  let cur = null;
+  function hideTip() { box.classList.remove('show'); cur = null; }
+  function showTip(el) {
+    if (cur === el) return hideTip();
+    cur = el;
+    box.textContent = el.dataset.tip;
+    box.classList.add('show');
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = r.left + r.width / 2 - bw / 2 + scrollX;
+    x = Math.max(scrollX + 12, Math.min(x, scrollX + innerWidth - bw - 12));
+    let y = r.top + scrollY - bh - 8;
+    if (r.top - bh - 8 < 60) y = r.bottom + scrollY + 8;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.tip');
+    if (el) { e.stopPropagation(); showTip(el); }
+    else if (!e.target.closest('#tipbox')) hideTip();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tip')) { e.preventDefault(); showTip(e.target); }
+    if (e.key === 'Escape') hideTip();
+  });
+  addEventListener('resize', hideTip);
+
+  // ← → to change chapter
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const a = document.getElementById(e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '');
+    if (a && a.href) location.href = a.href;
+  });
+  $('totop').addEventListener('click', () => scrollTo({ top: 0 }));
+  try { const p = +localStorage.getItem(POS); if (p) scrollTo({ top: p, behavior: 'instant' }); } catch (e) {}
+  onScroll();
+}
+</script>
+</body>
+</html>
